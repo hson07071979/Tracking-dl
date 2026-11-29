@@ -429,34 +429,38 @@ const SPRINT_DAYS = [
     ["ifd-u2", "IF", "08:45", 120, "IF · Mỗi dạng bài tính 1 bài mới (bộ B)", "Q1, Q2, Q3, Q4 bộ B – mỗi bài 25–30 phút, bấm giờ. Chỉ mở lời giải sau khi xong cả bài. Mở bài: nút “Mở bài của buổi”."],
     ["ifd-u3", "IF", "10:45", 45, "IF · Làm lại các câu đã sai", "Danh sách tự gom từ mọi buổi trước. Làm lại, đọc lời giải. Mở bài: nút “Mở bài của buổi”."],
     ["ifd-u4", "IF", "11:30", 30, "IF · Đọc bẫy · nghỉ · đi thi", "Đọc danh sách bẫy trong trang bài tập 1 lượt. Không học nội dung mới. Mang bút, bút chì 2B, tẩy, thẻ SV; có mặt trước 12:30. Chiến thuật: MCQ 50′ → bài tính 30′/bài → soát 10′. Câu MCQ khó đánh dấu làm sau. Mở bài: nút “Mở bài của buổi”."],
-    ["bfn-theory", "BFN", "17:00", 75, "BM · Bắt đầu lại sau thi IF: Topic 1, 2, 7 + dạng lý thuyết", "Topic 1 (vì sao FI đặc biệt), Topic 2 (các loại rủi ro FI), Topic 7 (liability management: các nguồn vốn, chi phí vs rủi ro rút tiền). Luyện 4 dạng của 15 câu lý thuyết: MCQ, True/False, matching, jumbled sentence."],
-    ["bfn-irr", "BFN", "18:45", 90, "BM · Interest rate risk: GAP → ΔNII, duration → DGAP → ΔE, hedge", "Problems S3 + S4 + Topic 3. Repricing GAP/CGAP → ΔNII (ΔR bằng và khác nhau); D, modified D, DGAP = D_A − k·D_L, ΔE; forward rate từ 2 spot rate; số hợp đồng futures/forward để hedge. Mỗi bài 10–12 phút như “Calculation 2”."],
-    ["bfn-mkt", "BFN", "20:30", 75, "BM · Market risk: DEAR và VaR", "Problems S5 + Topic 4. Bond: giá → modified duration → %ΔP với shock (bp) → DEAR → 10-day VaR (√T). DEAR vị thế FX và equity. 10 phút/bài, ghi rõ khi nào nhân √T."],
-    ["bfn-liq1", "BFN", "21:50", 50, "BM · Liquidity risk I: stored vs purchased, liquidity index", "Topic 6 + Problems S6.1–S6.2. Vẽ 2 bảng cân đối sau cùng một khoản rút tiền; tính liquidity index theo trọng số."],
-    ["recall29", "BFN", "22:40", 20, "BM · Nhớ lại công thức trước khi ngủ", "Gấp tài liệu, viết lại GAP/ΔNII, D/DGAP/ΔE, forward rate, DEAR/VaR. Chỗ quên ghi vào nháp A4."],
   ]],
+  /* v5 (29/11 tối): IF đã thi xong. BM ôn 30/11–01/12 cả ngày theo file Word "BM Final · Tất cả dạng bài tập" (71 bài, Phần A–J).
+     Mỗi buổi: tự làm bài theo số trong file, che lời giải, bấm giờ; sai ghi error log. Năm có số ngày dùng 365 (khác IF). */
   ["2026-11-30", [
-    ["recall30", "BFN", "08:30", 20, "BM · Nhớ lại buổi sáng · chỗ đỏ", "Viết lại chỗ quên tối qua, rồi mới mở tài liệu."],
-    ["bfn-liq2", "BFN", "08:55", 115, "BM · Liquidity risk II: đủ các dạng tính", "Problems S6.3–S6.5: net liquidity position, financing gap vs financing requirement; LCR/NSFR nếu slide có. Mỗi bài bấm giờ 5 phút rồi chữa."],
-    ["bfn-capital", "BFN", "11:00", 75, "BM · Capital management + Basel (Topic 8)", "Basel I → II (3 trụ cột) → III. RWA, CET1 / Tier 1 / total capital ratio, leverage ratio, so với mức tối thiểu. Ít nhất 2 bài tính."],
-    ["bfn-credit", "BFN", "13:30", 90, "BM · Credit risk: khoản vay và danh mục", "Problems S6 + Topic 5. Return/lãi suất thực của khoản vay (phí, compensating balance, reserve), RAROC nếu slide có, Altman Z-score, linear probability model, ER và SD danh mục. 12 phút/bài."],
-    ["bfn-rates2", "BFN", "15:15", 90, "BM · Interest rate risk lượt 2 · bấm giờ, không xem lời giải", "1 bài GAP/ΔNII, 1 bài DGAP/ΔE, 1 bài forward rate, 1 bài hedge. 15 phút/bài. Đối chiếu lời giải sau."],
-    ["bfn-mc2", "BFN", "17:00", 75, "BM · Market + Credit lượt 2 · bấm giờ", "1 bài DEAR → VaR, 1 bài DEAR FX/equity, 1 bài return khoản vay, 1 bài Z-score, 1 bài danh mục. Ghi lỗi nhập số vào nháp A4."],
-    ["bfn-theory2", "BFN", "19:30", 45, "BM · 15 câu lý thuyết trong 15 phút · Topic 1–8", "Trộn MCQ, True/False, matching, jumbled sentence. Thi không cho quay lại: trả lời dứt khoát, không bỏ trống."],
-    ["bfn-a4", "BFN", "20:30", 90, "BM · Viết A4 hai mặt bản chính (viết tay)", "Mặt 1: công thức + 1 ví dụ số mỗi dạng IRR → Market → Credit → Liquidity → Capital. Mặt 2: stored/purchased, nguồn vốn Topic 7, Basel, bẫy nhập số. Viết tay trực tiếp, không in."],
+    ["bm5-recall1", "BFN", "08:30", 20, "BM · Khởi động: viết từ trí nhớ mọi công thức BM bạn nhớ", "Giấy trắng, không mở tài liệu. Sau đó so với Phần J (tờ công thức) trong file Word, tô đỏ dòng quên. Dòng đỏ là việc phải lấp trong 2 ngày."],
+    ["bm5-a1", "BFN", "08:55", 105, "BM · Phần A1 · Repricing gap → ΔNII (Bài 1–8)", "Bài 1–3 (8.1–8.3, file ôn ≈85% đề), Bài 4–7 (Problems thầy S3 Q1, Q3, Q5, Q2), Bài 8 (đọc bảng NII sensitivity). Mỗi bài 10 phút, che lời giải. Lỗi hay gặp: sai planning period, demand deposits không phải RSL, ΔR khác nhau thì không dùng GAP × ΔR."],
+    ["bm5-a2", "BFN", "10:55", 95, "BM · Phần A2 · Duration, MD, duration gap → ΔE (Bài 9–16)", "Bài 9–11 (duration bond/khoản vay nửa năm/zero), 12 (MD, %ΔP), 13 (immunization 9.4), 14 (GBI: duration danh mục), 15 (ΔE = −2.09m), 16 (9.6 nửa năm). Kẻ bảng t | CF | PV | PV×t cho mọi bài duration."],
+    ["bm5-a3", "BFN", "13:30", 60, "BM · Phần A3 + H · Forward rate, forward/futures hedge (Bài 17–20, 69)", "Bài 17 forward rate, 18 lỗ trái phiếu (−161,666.67), 19 số hợp đồng futures (D_F = 90/365 → ≈2,657), 20 forward theo ngày 365 + PD ẩn. Bài 69 (7.1 trái phiếu Thụy Sĩ, Topic 2)."],
+    ["bm5-b", "BFN", "14:45", 105, "BM · Phần B · Market risk: DEAR, VaR, ES (Bài 21–32)", "Làm đủ 12 bài, ưu tiên 21–28 (file ôn 12.1–12.9) rồi 29–31 (Problems thầy S5 Q6, Q5, Additional Q4). Bài 32 (Hiram) đọc lời giải là đủ. Nhớ: nhân giá trị thị trường; FX quy ra USD trước; 1.65σ = 95%, 2.33σ = 99%; VaR = DEAR × √N."],
+    ["bm5-c1", "BFN", "16:45", 105, "BM · Phần C1 · Credit: return, chi phí khoản vay, PD, Z-score (Bài 33–41)", "Bài 33–36 (E(r), true cost, k đầy đủ), 37–38 (p = (1+i)/(1+k), có γ), 39–40 (LPM, logit), 41 (Altman MNO + MC Bancorp). Thầy dặn: Z-score, linear regression, expected return và cost of a loan."],
+    ["bm5-c2", "BFN", "19:30", 75, "BM · Phần C2 + D1 · Mortality, Cp, RAROC, danh mục 2–3 khoản (Bài 42–50)", "Bài 42–46 (mortality, Cp + forward, RAROC, cost-plus, 5Cs) rồi 47–50 (concentration limit, σ danh mục 2 khoản, 3 khoản). Thầy dặn: 2 loans + 3 loans ⇒ ER và SD."],
+    ["bm5-d2", "BFN", "21:00", 50, "BM · Phần D2 · KMV, loan volume, loan loss ratio, kịch bản (Bài 51–54)", "Mỗi bài 8–10 phút. Xong đọc Phần I · Topic 5 (định nghĩa credit risk) 10 phút."],
+    ["bm5-recall2", "BFN", "22:00", 20, "BM · Nhớ lại trước khi ngủ", "Gấp tài liệu, viết lại: GAP/ΔNII, D/MD/ΔE, DEAR/VaR, k của khoản vay, p có γ, Z-score, σ danh mục. Chỗ quên tô đỏ, sáng mai làm lại trước tiên."],
   ]],
   ["2026-12-01", [
-    ["bfn-mock", "BFN", "13:00", 120, "BM · Mock đúng format: 39 câu, không quay lại", "15 câu lý thuyết + 13 bài tính ngắn + 11 bài tính dài từ BFN Final Focus, Bài tập ôn BM, Problems. Lý thuyết 15′, tính ngắn 40′, tính dài 55′, đệm 10′. Làm theo thứ tự, dùng A4. Mục tiêu ≥ 38/50."],
-    ["bfn-fix", "BFN", "15:15", 75, "BM · Chữa mock + sửa A4", "Làm lại từng câu sai vì dấu, số lẻ, %, bp, đơn vị. Bổ sung lên A4. Ghi tên + MSSV lên A4."],
-    ["bfn-weak", "BFN", "16:45", 75, "BM · Lấp 2 dạng tính sai nhiều nhất", "Mỗi dạng làm thêm 2–3 bài mới, bấm giờ."],
-    ["bfn-a4final", "BFN", "19:00", 60, "BM · A4 bản cuối + bẫy nhập số", "Hoàn thiện A4, rà dấu âm, dấu chấm thập phân, %, bp, nghìn/triệu."],
-    ["bfn-night", "BFN", "20:15", 45, "BM · Tối trước thi: chuẩn bị máy", "Kiểm tra laptop theo Exam Guideline (sạc, Ultra, trình duyệt). Soạn calculator, thẻ SV, A4. Ngủ trước 22:30."],
+    ["bm5-recall3", "BFN", "08:30", 20, "BM · Viết lại chỗ đỏ tối qua", "Viết lại từ trí nhớ rồi mới mở file. Chỗ nào vẫn quên: làm lại đúng bài đó trong file Word."],
+    ["bm5-e", "BFN", "08:55", 90, "BM · Phần E · Liquidity: tính + lý thuyết (Bài 55–61)", "Bài 55 net liquidity, 56 FG/FR, 57–58 liquidity index, 59 bán gấp khi bank run, 60 purchased vs stored vs mixed (vẽ bảng cân đối), 61 sources/uses. Sau đó đọc Phần I · Topic 6 (nguồn rủi ro, 2 cách quản lý + ưu nhược)."],
+    ["bm5-fg", "BFN", "10:40", 60, "BM · Phần F + G · Tài khoản séc, Tier 1/Total ratio, RWA, OBS, op risk (Bài 62–68)", "Bài 62–64 (implicit cost, phí séc mục tiêu, return có số dư tối thiểu), 65–68 (Tier 1 9.6%/Total 15.1%, RWA → vốn 8%, CCF ngoài bảng, op risk × 12.5). Bài 70–71 (put, TRS) chỉ đọc lướt: ngoài 8 topic."],
+    ["bm5-theory", "BFN", "11:45", 45, "BM · Phần I · Lý thuyết 8 topic + 15 câu luyện", "Đọc Topic 1, 2, 7, 8 trong Phần I (vai trò vốn, Basel II 3 pillars, các sản phẩm nợ theo xác suất rút tiền, rủi ro thanh khoản theo loại FI). Rồi làm MCQ/điền/ghép của BFN Final Focus: 15 câu trong 15 phút."],
+    ["bm5-mock", "BFN", "13:30", 120, "BM · MOCK đúng format: 39 câu, không quay lại", "Lý thuyết 15 câu (BFN Final Focus, chưa làm) 15′ → Calculation 1 (1đ): Bài 2, 12, 17, 21, 22, 26, 34, 37, 40, 47, 55, 56, 62 trong 35′ → Calculation 2 (2đ): Bài 3, 15, 19, 24, 28, 36, 41, 48, 58, 59, 65 trong 60′ → 10′ đệm. Che lời giải, làm theo thứ tự, không quay lại. Mục tiêu ≥ 36/50."],
+    ["bm5-fix", "BFN", "15:45", 75, "BM · Chữa mock + error log", "Chấm theo đáp án trong file Word. Mỗi câu sai ghi loại lỗi: công thức / nhập số (%, bp, dấu, đơn vị) / đọc đề / lý thuyết. Làm lại từ giấy trắng mọi câu sai."],
+    ["bm5-weak", "BFN", "17:15", 75, "BM · Lượt 2: 2–3 dạng sai nhiều nhất", "Mỗi dạng làm lại các bài cùng phần trong file Word mà chưa nằm trong mock (ví dụ A: Bài 4–7, 14, 16; B: Bài 27–29; C: Bài 33, 35, 38; D: Bài 49–50; E: Bài 57, 60). Bấm giờ như thi."],
+    ["bm5-a4", "BFN", "19:30", 90, "BM · Viết A4 hai mặt (viết tay trực tiếp)", "Mặt 1: chép Phần J + 1 ví dụ số mỗi dòng. Mặt 2: lý thuyết Topic 6–8 (purchased/stored, sản phẩm nợ, Basel II 3 pillars, vai trò vốn) + danh sách bẫy nhập số. Ghi tên + MSSV. Không in."],
+    ["bm5-night", "BFN", "21:15", 30, "BM · Chuẩn bị máy và đi ngủ", "Kiểm tra laptop theo Exam Guideline (sạc, Ultra, trình duyệt), máy tính, thẻ SV, A4. Ngủ trước 22:30."],
   ]],
   ["2026-12-02", [
-    ["bfn-day", "BFN", "07:30", 25, "Ngày thi BM · Rà A4 và bẫy nhập số", "Không quay lại được câu trước: nhập xong mới bấm tiếp; kẹt thì ước lượng hợp lý, không bỏ trống. Có mặt sớm kiểm tra laptop."],
+    ["bm5-day", "BFN", "07:30", 25, "Ngày thi BM 09:00 · Rà A4 và bẫy nhập số", "Đọc lại bẫy nhập số trên A4. Trong phòng thi: lý thuyết 15′ → Calculation 1 ≈ 2.5′/câu → Calculation 2 ≈ 5.5′/câu. Không quay lại được: kiểm tra dấu, %, bp, số thập phân rồi mới bấm Next; kẹt thì ước lượng hợp lý, không bỏ trống."],
   ]],
 ];
 
+const BM_DOC = 'study/bfn/BM_Final_Tat_ca_dang_bai.docx';
+const BM_DOC_LINK = `<a class="btn btn-xs" href="${BM_DOC}" download>File Word BM · 71 bài</a>`;
 const SPRINT_PREFIX = 'nsi-v3-';
 const sprintTaskId = key => SPRINT_PREFIX + key;
 const scheduledSprintIds = new Set(SPRINT_DAYS.flatMap(([, blocks]) =>
@@ -470,7 +474,7 @@ const EXAM_NOTES_V3 = {
 /* v3 (25/11): lịch ôn mới theo format thi chính thức. Buổi đã xong giữ nguyên trong lịch sử;
    buổi cũ chưa xong được lưu trữ vì nội dung đã gộp vào lịch mới. */
 function installStudySprint() {
-  if (state.studySprintNov27v4) return;
+  if (state.studySprintNov30v5) return;
   const previousIds = new Set(NSI_EXAM_TASKS.map(task => task.id));
   const byId = new Map(state.tasks.map(task => [task.id, task]));
   for (const task of state.tasks) {
@@ -497,6 +501,7 @@ function installStudySprint() {
   state.studySprintNov23v2 = true;
   state.studySprintNov25v3 = true;
   state.studySprintNov27v4 = true;
+  state.studySprintNov30v5 = true;
   save();
 }
 
@@ -512,11 +517,11 @@ function renderSprintPlan() {
     return name + ' ' + shortDate(e.date) + (e.time ? ' lúc ' + e.time : '') + (e.verified ? '' : ' (chờ xác nhận)');
   }).join(' · ');
   return `<section id="nsi-sprint-plan" class="card cardpad nsi-sprint">
-    <div class="section-head"><h2>Lịch ôn 27/11 – 02/12 · IF 18 tiếng → BM sau thi IF</h2><span class="pill done">${planned.filter(t => t.status === 'done').length}/${planned.length} buổi xong</span></div>
+    <div class="section-head"><h2>Lịch ôn BM 30/11 – 02/12 · IF đã thi xong 29/11</h2><span class="pill done">${planned.filter(t => t.status === 'done').length}/${planned.length} buổi xong</span></div>
     <p class="hintline">${esc(examText)}. Bấm vào từng ngày để xem buổi học; buổi nào lệch giờ thì sửa trong buổi đó.</p>
-    <p><a class="btn btn-xs" href="on-thi-if.html">IF · Bài tập theo buổi 27–29/11</a> <a class="btn btn-xs" href="on-thi-if.html#deco">★ Đề cô (toàn bộ)</a></p>
+    <p>${BM_DOC_LINK} <a class="btn btn-xs" href="on-thi-if.html">IF · Bài tập theo buổi 27–29/11 (đã thi)</a></p>
     <p><b>IF · 29/11 13:00</b> · giấy, không mang tài liệu · 30 MCQ × 1.67đ + 2 bài tính × 25đ. Lịch 27–29/11 (~18 tiếng): bài tính 25đ trước (Q1–Q4 Final Review), trắc nghiệm ★ theo mức cô chọn Ch.7 › 6 › 13 › 9 › 5 › 16, Ch.1, 2, 13, 14, 17 phụ họa; thi thử 22:00 ngày 28/11; sáng 29/11 ôn công thức. Bài tính chiếm 50% nên 4 dạng Final Review (Q1 vay ngoại tệ Ch.14, Q2/Q4 trade finance Ch.16, Q3 hedge Ch.10) được làm 3 lượt: số gốc → bộ A → bộ B. MCQ phủ đủ 12 chương qua 50 câu cô cho, đề giữa kỳ 2025 và Testbank.</p>
-    <p><b>BM · 02/12 09:00</b> · thi trên máy, không quay lại câu trước · 15 câu lý thuyết + 13 bài tính × 1đ + 11 bài tính × 2đ. Bài tính chiếm 35/50 điểm nên mỗi dạng (IRR, Market, Credit, Liquidity, Capital) được làm ít nhất 2 lượt; BM ôn sau khi thi IF xong: tối 29/11 → 01/12 (~22 tiếng), mỗi dạng tính 2 lượt + mock + A4.</p>
+    <p><b>BM · 02/12 09:00</b> · thi trên máy (Ultra), không quay lại câu trước · 15 câu lý thuyết × 1đ + 13 Calculation 1 × 1đ + 11 Calculation 2 × 2đ = 50đ; A4 viết tay 2 mặt + máy tính. Bài tính chiếm 35/50 nên lịch 30/11–01/12 (2 ngày học cả ngày) đi hết 71 bài trong file Word BM theo thứ tự Phần A → H (bài tính), rồi Phần I (lý thuyết 8 topic), mock đúng format chiều 01/12, chữa, lượt 2 dạng yếu, viết A4 (Phần J). Mục tiêu 70–75%: lý thuyết ≥ 10/15, bài tính ≥ 26/35. Bài có số ngày dùng năm 365 (khác IF 360).</p>
     <p><b>Cách học</b> · Sáng và tối có 20 phút viết lại công thức từ trí nhớ (nhớ lại chủ động). Mock bấm giờ đúng format, chữa bằng error log. Ngủ đủ trước hai ngày thi.</p>
     <div class="nsi-sprint-sources">
       ${studyLink('IF','practice','','Mở 4 câu IF Final Review')}
@@ -789,6 +794,25 @@ const RESOURCE_LINKS = {
   'bfn-weak':[['bm_questions','','Bài tập ôn BM']],
   'bfn-night':[['rules','','Format thi + A4']],
   'bfn-day':[['rules','','Rà quy tắc nhập số và A4']],
+  'bm5-recall1':[['bfn_final','','BFN Final · sơ đồ']],
+  'bm5-a1':[['bfn_problems','s3','Problems · S3 Repricing'],['bfn_focus','t3','Topic 3']],
+  'bm5-a2':[['bfn_problems','s4','Problems · S4 Duration'],['bfn_focus','t3','Topic 3']],
+  'bm5-a3':[['bfn_focus','t3','Topic 3 · Forward'],['bfn_focus','t2','Topic 2']],
+  'bm5-b':[['bfn_problems','s5','Problems · S5 Market risk'],['bfn_focus','t4','Topic 4']],
+  'bm5-c1':[['bfn_problems','s6','Problems · S6 Credit'],['bfn_focus','t5','Topic 5']],
+  'bm5-c2':[['bfn_problems','s6','Problems · S6 Credit'],['bfn_focus','t5','Topic 5']],
+  'bm5-d2':[['bfn_focus','t5','Topic 5']],
+  'bm5-recall2':[['bfn_final','','BFN Final · sơ đồ']],
+  'bm5-recall3':[['bfn_final','','BFN Final · sơ đồ']],
+  'bm5-e':[['bfn_problems','liquidity','Problems · Liquidity'],['bfn_focus','t6','Topic 6']],
+  'bm5-fg':[['bfn_focus','t7','Topic 7'],['bfn_focus','t8','Topic 8 · Basel']],
+  'bm5-theory':[['bfn_focus','t1','Topic 1–8 · MCQ/điền/ghép']],
+  'bm5-mock':[['bfn_focus','','Câu lý thuyết theo topic'],['rules','','Format thi']],
+  'bm5-fix':[['rules','','Format thi + A4']],
+  'bm5-weak':[['bfn_final','','BFN Final · bài giải']],
+  'bm5-a4':[['rules','','Format thi + A4'],['bm_keypoints','','Some important parts']],
+  'bm5-night':[['rules','','Format thi + A4']],
+  'bm5-day':[['rules','','Rà quy tắc nhập số và A4']],
 };
 const legacyStudyResource = file => file && ['bm_excel','bm_summary','bm_keypoints'].includes(file.id);
 const resourceURLs = new Map();
@@ -802,7 +826,7 @@ function taskResourceLinks(task, compact = false) {
   const key = task.id.slice(SPRINT_PREFIX.length);
   const track = normalizeTrack(task.track);
   if (!['IF','BFN'].includes(track)) return '';
-  const mcq = /^ifd-/.test(key) ? `<a class="btn btn-xs" href="on-thi-if.html#s=${key.slice(4)}">Mở bài của buổi</a>` : /^mcq/.test(key) ? '<a class="btn btn-xs" href="if-50.html">Mở 50 câu MCQ</a>' : '';
+  const mcq = /^ifd-/.test(key) ? `<a class="btn btn-xs" href="on-thi-if.html#s=${key.slice(4)}">Mở bài của buổi</a>` : /^mcq/.test(key) ? '<a class="btn btn-xs" href="if-50.html">Mở 50 câu MCQ</a>' : /^bm5-/.test(key) ? BM_DOC_LINK : '';
   const links = RESOURCE_LINKS[key] || [];
   if (compact) return mcq || (links.length ? studyLink(track, links[0][0], links[0][1], 'Mở bài học', 'btn btn-xs task-study-jump') : '');
   if (!mcq && !links.length) return '';
