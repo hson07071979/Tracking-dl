@@ -1,0 +1,89 @@
+/* Máy tính tài chính: thứ tự phím theo BA II Plus, chế độ AOS, P/Y = C/Y = 1 */
+class May {
+  constructor() { this.mem = Array(10).fill(0); this.tvm = { N: 0, IY: 0, PV: 0, PMT: 0, FV: 0 }; this.py = 1; this.cy = 1; this.bgn = 0; this.dec = 4; this.cf = [0]; this.f = [0]; this.npvI = 0; this.ic = { nom: 0, eff: 0, cy: 1 }; this.am = { p1: 1, p2: 1 }; this.X = []; this.Y = []; this.kieu = 'LIN'; this.xoa(); }
+  xoa() { this.v = 0; this.go = null; this.ngan = []; this.nhan = ''; this.hai = 0; this.cho = ''; this.ws = null; this.loi = ''; this.daNhap = 0; }
+  so() { return this.go !== null ? +this.go || 0 : this.v; }
+  dat(x, nhan = '') { if (!isFinite(x)) { this.loi = 'Error'; x = 0; } this.v = Math.abs(x) < 1e-10 ? 0 : x; this.go = null; this.nhan = nhan; this.daNhap = 1; }
+  hien() { if (this.loi) return this.loi; if (this.go !== null) return this.go.replace(/^(-?)(\d+)/, (_, a, b) => a + b.replace(/\B(?=(\d{3})+$)/g, ',')); const x = this.v; if (Math.abs(x) >= 1e10 || (x && Math.abs(x) < 10 ** -Math.min(this.dec, 8) / 2 && this.dec > 7)) return x.toExponential(5); return x.toLocaleString('en-US', { minimumFractionDigits: this.dec === 9 ? 0 : this.dec, maximumFractionDigits: this.dec === 9 ? 8 : this.dec }); }
+  /* phép tính: ưu tiên luỹ thừa, nhân chia, cộng trừ */
+  uu(o) { return { '(': 0, '+': 1, '−': 1, '×': 2, '÷': 2, 'y^x': 3, 'nCr': 4, 'nPr': 4 }[o]; }
+  tinh(a, o, b) { const gt = n => { let r = 1; for (let i = 2; i <= n; i++) r *= i; return r; }; return o === '+' ? a + b : o === '−' ? a - b : o === '×' ? a * b : o === '÷' ? (b === 0 ? NaN : a / b) : o === 'y^x' ? a ** b : o === 'nCr' ? gt(a) / gt(b) / gt(a - b) : gt(a) / gt(a - b); }
+  gop(p) { while (this.ngan.length && this.ngan[this.ngan.length - 1][1] !== '(' && this.uu(this.ngan[this.ngan.length - 1][1]) >= p) { const [a, o] = this.ngan.pop(); this.dat(this.tinh(a, o, this.v)); } }
+  toan(o) { this.v = this.so(); this.go = null; const c = this.ngan[this.ngan.length - 1]; if (!this.daNhap && c && c[1] !== '(') { this.ngan.pop(); this.v = c[0]; } this.gop(this.uu(o)); this.ngan.push([this.v, o]); this.daNhap = 0; this.nhan = ''; }
+  bang() { this.v = this.so(); this.go = null; while (this.ngan.length) { const [a, o] = this.ngan.pop(); if (o !== '(') this.dat(this.tinh(a, o, this.v)); } this.nhan = ''; this.daNhap = 1; }
+  /* TVM */
+  ky(iy = this.tvm.IY) { return (1 + iy / 100 / this.cy) ** (this.cy / this.py) - 1; }
+  pt(n, i, pv, pmt, fv) { if (Math.abs(i) < 1e-12) return pv + pmt * n + fv; const d = (1 + i) ** -n; return pv + pmt * (1 + i * this.bgn) * (1 - d) / i + fv * d; }
+  cptTvm(k) { const { N, PV, PMT, FV } = this.tvm, i = this.ky(), d = (1 + i) ** -N, a = Math.abs(i) < 1e-12 ? N : (1 + i * this.bgn) * (1 - d) / i; let r;
+    if (k === 'PV') r = -(PMT * a + FV * d); if (k === 'FV') r = -(PV + PMT * a) / d; if (k === 'PMT') r = -(PV + FV * d) / a;
+    if (k === 'N') { if (Math.abs(i) < 1e-12) r = -(PV + FV) / PMT; else { const c = PMT * (1 + i * this.bgn) / i; r = Math.log((c - FV) / (PV + c)) / Math.log(1 + i); } }
+    if (k === 'IY') { const g = x => this.pt(N, x, PV, PMT, FV); let r0 = null, t = -.99, ft = g(t); for (const u of [-.9, -.7, -.5, -.3, -.2, -.1, -.05, -.02, -.005, .0000001, .005, .01, .02, .03, .05, .08, .12, .2, .35, .6, 1, 2, 5, 10, 50]) { const fu = g(u); if (isFinite(ft) && isFinite(fu) && ft * fu <= 0) { let a1 = t, b1 = u, fa = ft; for (let z = 0; z < 200; z++) { const m = (a1 + b1) / 2, fm = g(m); if (fa * fm <= 0) b1 = m; else { a1 = m; fa = fm; } } r0 = (a1 + b1) / 2; if (u > 0 || r0 > -.5) break; } t = u; ft = fu; } r = r0 === null ? NaN : ((1 + r0) ** (this.py / this.cy) - 1) * this.cy * 100; }
+    if (!isFinite(r)) { this.loi = 'Error 5'; return; } this.tvm[k] = r; this.dat(r, k === 'IY' ? 'I/Y=' : k + '='); }
+  dong() { const o = [this.cf[0]]; for (let i = 1; i < this.cf.length; i++) for (let j = 0; j < (this.f[i] || 1); j++) o.push(this.cf[i] || 0); return o; }
+  npv(i) { return this.dong().reduce((s, c, t) => s + c / (1 + i) ** t, 0); }
+  irr() { let t = -.95, ft = this.npv(t); for (let u = -.9; u < 1000; u += u < 1 ? .01 : u < 20 ? .5 : 20) { const fu = this.npv(u); if (ft * fu <= 0 && ft !== fu) { let a = t, b = u, fa = ft; for (let z = 0; z < 100; z++) { const m = (a + b) / 2, fm = this.npv(m); if (fa * fm <= 0) b = m; else { a = m; fa = fm; } } if ((a + b) / 2 > -.9) return (a + b) / 2 * 100; } t = u; ft = fu; } return NaN; }
+  tke() { const lnx = /^(Ln|PWR)$/.test(this.kieu), lny = /^(EXP|PWR)$/.test(this.kieu), X = this.X.map(x => x === undefined ? x : lnx ? Math.log(x) : x), Y = this.kieu === '1-V' ? this.Y : this.Y.map(y => lny ? Math.log(y) : y), L = X.map((x, i) => i).filter(i => X[i] !== undefined), n = this.kieu === '1-V' ? L.reduce((s, i) => s + (Y[i] ?? 1), 0) : L.length, w = i => this.kieu === '1-V' ? (Y[i] ?? 1) : 1, mx = L.reduce((s, i) => s + X[i] * w(i), 0) / n, sxx = L.reduce((s, i) => s + w(i) * (X[i] - mx) ** 2, 0), my = L.reduce((s, i) => s + (Y[i] || 0), 0) / n, syy = L.reduce((s, i) => s + ((Y[i] || 0) - my) ** 2, 0), sxy = L.reduce((s, i) => s + (X[i] - mx) * ((Y[i] || 0) - my), 0), b = sxy / sxx; return { a: lny ? Math.exp(my - b * mx) : my - b * mx, b: this.kieu === 'EXP' ? Math.exp(b) : b, n, mx, Sx: Math.sqrt(sxx / (n - 1)), ox: Math.sqrt(sxx / n), my, Sy: Math.sqrt(syy / (n - 1)), oy: Math.sqrt(syy / n), r: sxy / Math.sqrt(sxx * syy) }; }
+  amort() { let b = this.tvm.PV, pr = 0, it = 0; const i = this.ky(); for (let k = 1; k <= this.am.p2; k++) { const l = this.bgn && k === 1 ? 0 : -b * i, g = this.tvm.PMT - l; b += g; if (k >= this.am.p1) { pr += g; it += l; } } return { b, pr, it }; }
+  /* bảng con: mỗi ô [tên, đọc, ghi, tính] */
+  o() { const s = this, W = s.ws; if (!W) return []; const nhap = (t, g, w) => [t, g, w]; switch (W.k) {
+    case 'CF': { const L = [nhap('CF0', () => s.cf[0], x => { s.cf[0] = x; })]; for (let i = 1; i <= Math.min(24, s.cf.length); i++) { L.push(nhap('C' + String(i).padStart(2, '0'), () => s.cf[i] || 0, x => { s.cf[i] = x; s.f[i] ||= 1; })); L.push(nhap('F' + String(i).padStart(2, '0'), () => s.f[i] || 0, x => { s.f[i] = Math.max(1, Math.round(x)); if (s.cf[i] === undefined) s.cf[i] = 0; })); } return L; }
+    case 'NPV': return [nhap('I', () => s.npvI, x => { s.npvI = x; }), ['NPV', () => W.npv || 0, null, () => W.npv = s.npv(s.npvI / 100)]];
+    case 'IRR': return [['IRR', () => W.irr || 0, null, () => W.irr = s.irr()]];
+    case 'PY': return [nhap('P/Y', () => s.py, x => { s.py = s.cy = Math.max(1, x); }), nhap('C/Y', () => s.cy, x => { s.cy = Math.max(1, x); })];
+    case 'BGN': return [[s.bgn ? 'BGN' : 'END', () => 0, null, null, () => { s.bgn = s.bgn ? 0 : 1; }]];
+    case 'FMT': return [nhap('DEC', () => s.dec, x => { s.dec = Math.max(0, Math.min(9, Math.round(x))); })];
+    case 'ICONV': return [['NOM', () => s.ic.nom, x => { s.ic.nom = x; }, () => s.ic.nom = ((1 + s.ic.eff / 100) ** (1 / s.ic.cy) - 1) * s.ic.cy * 100], ['EFF', () => s.ic.eff, x => { s.ic.eff = x; }, () => s.ic.eff = ((1 + s.ic.nom / 100 / s.ic.cy) ** s.ic.cy - 1) * 100], nhap('C/Y', () => s.ic.cy, x => { s.ic.cy = Math.max(1, x); })];
+    case 'AMORT': return [nhap('P1', () => s.am.p1, x => { s.am.p1 = Math.max(1, Math.round(x)); }), nhap('P2', () => s.am.p2, x => { s.am.p2 = Math.max(s.am.p1, Math.round(x)); }), ['BAL', () => s.amort().b], ['PRN', () => s.amort().pr], ['INT', () => s.amort().it]];
+    case 'DATA': { const L = []; for (let i = 0; i <= Math.min(49, s.X.length); i++) { const t = String(i + 1).padStart(2, '0'); L.push(nhap('X' + t, () => s.X[i] || 0, x => { s.X[i] = x; if (s.Y[i] === undefined) s.Y[i] = 1; })); L.push(nhap('Y' + t, () => s.Y[i] ?? (s.X[i] === undefined ? 0 : 1), x => { s.Y[i] = x; if (s.X[i] === undefined) s.X[i] = 0; })); } return L; }
+    case 'STAT': { const T = s.tke(), L = [[s.kieu, () => 0, null, null, () => { const K = ['LIN', 'Ln', 'EXP', 'PWR', '1-V']; s.kieu = K[(K.indexOf(s.kieu) + 1) % 5]; }], ['n', () => T.n], ['x̄', () => T.mx], ['Sx', () => T.Sx], ['σx', () => T.ox]]; const f = x => s.kieu === 'LIN' ? T.a + T.b * x : s.kieu === 'Ln' ? T.a + T.b * Math.log(x) : s.kieu === 'EXP' ? T.a * T.b ** x : T.a * x ** T.b, g = y => s.kieu === 'LIN' ? (y - T.a) / T.b : s.kieu === 'Ln' ? Math.exp((y - T.a) / T.b) : s.kieu === 'EXP' ? Math.log(y / T.a) / Math.log(T.b) : (y / T.a) ** (1 / T.b); if (s.kieu !== '1-V') L.push(['ȳ', () => T.my], ['Sy', () => T.Sy], ['σy', () => T.oy], ['a', () => T.a], ['b', () => T.b], ['r', () => T.r], ["X'", () => s.xd || 0, x => { s.xd = x; }, () => s.xd = g(s.yd || 0)], ["Y'", () => s.yd || 0, x => { s.yd = x; }, () => s.yd = f(s.xd || 0)]); return L; } } return []; }
+  mo(k) { this.ws = { k, i: 0 }; this.ngan = []; this.veO(); }
+  veO() { const x = this.o()[this.ws.i]; this.dat(x[1](), x[4] ? x[0] : x[0] + '='); this.daNhap = 0; }
+  bam(p) { if (this.loi && p !== 'CE/C' && p !== '2nd') return; if (this.cho) { const c = this.cho; if (c === 'STO' && ['+', '−', '×', '÷', 'y^x'].includes(p)) { this.cho = 'STO' + p; return; } this.cho = ''; if (/^\d$/.test(p)) { if (c.length > 3) { this.v = this.so(); this.go = null; this.mem[+p] = this.tinh(this.mem[+p], c.slice(3), this.v); this.daNhap = 1; } else if (c === 'STO') { this.v = this.so(); this.go = null; this.mem[+p] = this.v; this.daNhap = 1; } else this.dat(this.mem[+p]); return; } if (c === 'RCL' && ['N', 'I/Y', 'PV', 'PMT', 'FV'].includes(p)) { const k = p.replace('/', ''); this.dat(this.tvm[k], p + '='); return; } }
+    if (p === '2nd') { this.hai = this.hai ? 0 : 1; return; } if (this.hai) { this.hai = 0; const q = May.H[p]; if (!q) return; p = q; }
+    if (/^\d$/.test(p) || p === '.') { if (this.go === null) this.go = p === '.' ? '0.' : p; else if (p !== '.' || !this.go.includes('.')) { if (this.go.replace(/\D/g, '').length < 10) this.go = this.go === '0' && p !== '.' ? p : this.go === '-0' && p !== '.' ? '-' + p : this.go + p; } this.daNhap = 1; if (!this.ws) this.nhan = ''; return; }
+    switch (p) {
+      case 'CE/C': if (this.loi) { this.loi = ''; this.ngan = []; this.dat(0); } else if (this.go !== null) { this.go = null; this.v = 0; } else { this.ngan = []; if (this.ws) this.veO(); else this.dat(0); } return;
+      case '→': if (this.go !== null) this.go = this.go.slice(0, -1).replace(/^-?$/, '0'); return;
+      case '+/−': if (this.go !== null) this.go = this.go.startsWith('-') ? this.go.slice(1) : '-' + this.go; else { this.v = -this.v; this.daNhap = 1; if (this.ws) this.go = String(this.v); } return;
+      case '+': case '−': case '×': case '÷': case 'y^x': case 'nCr': case 'nPr': return this.toan(p);
+      case '=': return this.bang(); case '(': this.ngan.push([0, '(']); this.daNhap = 0; return; case ')': this.v = this.so(); this.go = null; this.gop(1); if (this.ngan.length) this.ngan.pop(); this.daNhap = 1; return;
+      case '√x': return this.mot(x => Math.sqrt(x)); case 'x²': return this.mot(x => x * x); case '1/x': return this.mot(x => 1 / x); case 'LN': return this.mot(x => Math.log(x)); case 'e^x': return this.mot(x => Math.exp(x)); case 'x!': return this.mot(x => { let r = 1; for (let i = 2; i <= x; i++) r *= i; return x < 0 || x % 1 ? NaN : r; });
+      case '%': { const c = this.ngan[this.ngan.length - 1]; return this.mot(x => c && (c[1] === '+' || c[1] === '−') ? c[0] * x / 100 : x / 100); }
+      case 'STO': case 'RCL': this.cho = p; return;
+      case 'N': case 'I/Y': case 'PV': case 'PMT': case 'FV': { const k = p.replace('/', ''); this.ws = null; if (this.cpt) { this.cpt = 0; return this.cptTvm(k); } this.bang(); const x = this.v; this.tvm[k] = x; this.dat(x, p + '='); return; }
+      case 'CPT': if (this.ws) { const x = this.o()[this.ws.i]; if (x[3]) { const r = x[3](); if (!isFinite(r)) this.loi = 'Error 5'; else this.dat(r, x[0] + '='); this.daNhap = 0; } } else this.cpt = 1; return;
+      case 'ENTER': if (this.ws) { const x = this.o()[this.ws.i]; if (x[2]) { this.bang(); x[2](this.v); this.dat(x[1](), x[0] + '='); this.daNhap = 0; } } return;
+      case 'SET': if (this.ws) { const x = this.o()[this.ws.i]; if (x[4]) { x[4](); this.veO(); } } return;
+      case '↓': case '↑': if (this.ws) { const n = this.o().length; this.ws.i = (this.ws.i + (p === '↓' ? 1 : n - 1)) % n; this.ngan = []; this.veO(); } return;
+      case 'CF': case 'NPV': case 'IRR': return this.mo(p); case 'P/Y': return this.mo('PY'); case 'BGN': return this.mo('BGN'); case 'FORMAT': return this.mo('FMT'); case 'ICONV': case 'AMORT': case 'DATA': case 'STAT': return this.mo(p);
+      case 'xP/Y': return this.mot(x => x * this.py); case 'QUIT': this.ws = null; this.ngan = []; this.dat(0); return;
+      case 'CLR TVM': for (const k in this.tvm) this.tvm[k] = 0; this.dat(0); return;
+      case 'CLR WORK': if (!this.ws) return; if (this.ws.k === 'CF') { this.cf = [0]; this.f = [0]; } if (this.ws.k === 'DATA') { this.X = []; this.Y = []; } if (this.ws.k === 'STAT') { this.kieu = 'LIN'; this.xd = this.yd = 0; } if (this.ws.k === 'ICONV') this.ic = { nom: 0, eff: 0, cy: 1 }; if (this.ws.k === 'AMORT') this.am = { p1: 1, p2: 1 }; if (this.ws.k === 'NPV') this.npvI = 0; this.ws.i = 0; this.veO(); return;
+    } }
+  mot(f) { this.dat(f(this.so())); if (this.ws) this.go = null; }
+  chay(ds) { for (const p of ds) this.bam(p); return this.so(); }
+}
+/* chữ phụ phía trên phím, bấm sau 2nd */
+May.H = { CPT: 'QUIT', ENTER: 'SET', 'CE/C': 'CLR WORK', FV: 'CLR TVM', 'I/Y': 'P/Y', N: 'xP/Y', PMT: 'BGN', PV: 'AMORT', LN: 'e^x', '+': 'nCr', '−': 'nPr', '×': 'x!', '7': 'DATA', '8': 'STAT', '2': 'ICONV', '.': 'FORMAT' };
+May.L = [['CPT', 'ENTER', '↑', '↓'], ['2nd', 'CF', 'NPV', 'IRR', '→'], ['N', 'I/Y', 'PV', 'PMT', 'FV'], ['%', '√x', 'x²', '1/x', '÷'], ['(', ')', 'y^x', '×'], ['LN', '7', '8', '9', '−'], ['STO', '4', '5', '6', '+'], ['RCL', '1', '2', '3', '='], ['CE/C', '0', '.', '+/−']];
+/* chuỗi phím viết tắt: "3 N, 5 I/Y" → từng phím */
+const tachPhim = s => s.split(/\s+/).flatMap(t => /^-?[\d.]+$/.test(t) ? [...t.replace('-', '')].concat(t[0] === '-' ? ['+/−'] : []) : t === 'e^x' ? ['2nd', 'LN'] : t === 'CLR_TVM' ? ['2nd', 'FV'] : t === 'CLR_WORK' ? ['2nd', 'CE/C'] : t === 'ICONV' ? ['2nd', '2'] : t === 'DATA' ? ['2nd', '7'] : t === 'STAT' ? ['2nd', '8'] : t === 'AMORT' ? ['2nd', 'PV'] : t === 'P/Y' ? ['2nd', 'I/Y'] : t === 'SET' ? ['2nd', 'ENTER'] : t === 'QUIT' ? ['2nd', 'CPT'] : t === 'nCr' ? ['2nd', '+'] : [t]);
+/* bài tập: đề, đáp số, chữ số lẻ, chuỗi phím, mẹo */
+const BTMAY = [
+  ['Giá trái phiếu', 'Trái phiếu 5 năm, mệnh giá 100, coupon 4% trả mỗi năm, YTM 5%. Tính giá.', -95.6705, 'CLR_TVM 5 N 5 I/Y 4 PMT 100 FV CPT PV', 'Kết quả mang dấu âm vì PV là tiền bỏ ra. Đáp án trong đề là 95.67.', 'fi-6'],
+  ['Trái phiếu trả nửa năm', 'Trái phiếu 10 năm, coupon 6% trả nửa năm, YTM 8%. Tính giá trên mệnh giá 100.', -86.4097, 'CLR_TVM 20 N 4 I/Y 3 PMT 100 FV CPT PV', 'Đổi hết về kỳ nửa năm: 20 kỳ, 4% mỗi kỳ, coupon 3 mỗi kỳ.', 'fi-6'],
+  ['YTM', 'Trái phiếu 3 năm, coupon 5% trả mỗi năm, giá 97. Tính YTM.', 6.1249, 'CLR_TVM 3 N -97 PV 5 PMT 100 FV CPT I/Y', 'PV phải âm, PMT và FV dương. Cùng dấu hết thì máy báo Error 5.', 'fi-6'],
+  ['Khoản trả góp', 'Vay 1,000, lãi 5% mỗi năm, trả đều 4 năm. Tính số trả mỗi năm.', -282.0118, 'CLR_TVM 4 N 5 I/Y 1000 PV 0 FV CPT PMT', 'Muốn xem gốc và lãi từng kỳ thì bấm tiếp 2nd AMORT.', 'fi-2'],
+  ['Tăng trưởng kép', 'Doanh thu từ 100 lên 133.1 sau 3 năm. Tính CAGR.', 10, 'CLR_TVM 3 N -100 PV 0 PMT 133.1 FV CPT I/Y', 'Dùng dãy TVM nhanh hơn bấm căn bậc ba.', 'eq-9'],
+  ['EAR', 'Lãi suất danh nghĩa 8%, ghép quý. Tính lãi suất hiệu dụng năm.', 8.2432, 'ICONV 8 ENTER ↑ 4 ENTER ↑ CPT', 'ICONV có ba ô NOM, EFF, C/Y. Đi bằng mũi tên, tới EFF thì bấm CPT.', 'quant-2'],
+  ['NPV', 'Bỏ ra 100, thu 60 mỗi năm trong 2 năm, chi phí vốn 10%. Tính NPV.', 4.1322, 'CF CLR_WORK -100 ENTER ↓ 60 ENTER ↓ 2 ENTER NPV 10 ENTER ↓ CPT', 'Dòng tiền giống nhau thì nhập một lần rồi đặt F01 bằng số lần.', 'corp-5'],
+  ['IRR', 'Bỏ ra 100, thu 60 mỗi năm trong 2 năm. Tính IRR.', 13.0662, 'CF CLR_WORK -100 ENTER ↓ 60 ENTER ↓ 2 ENTER IRR CPT', 'Sau khi tính NPV, bấm IRR rồi CPT là ra, không phải nhập lại.', 'corp-5'],
+  ['DDM hai giai đoạn', 'D1 = 2.00, D2 = 2.20, giá cuối năm 2 là 38.13, r = 10%. Tính giá hôm nay.', 35.1488, 'CF CLR_WORK 0 ENTER ↓ 2 ENTER ↓ ↓ 40.33 ENTER NPV 10 ENTER ↓ CPT', 'Cộng giá cuối kỳ vào cổ tức năm đó: 2.20 + 38.13 = 40.33.', 'eq-6'],
+  ['Độ lệch chuẩn mẫu', 'Lợi suất ba năm: 2, 4, 9. Tính độ lệch chuẩn mẫu.', 3.6056, 'DATA CLR_WORK 2 ENTER ↓ ↓ 4 ENTER ↓ ↓ 9 ENTER STAT CLR_WORK SET SET SET SET ↓ ↓ ↓', 'Bấm 2nd SET cho tới khi hiện 1-V. Sx chia cho n − 1, σx chia cho n; đề nói sample thì lấy Sx.', 'quant-5'],
+  ['Hồi quy', 'Ba cặp (X, Y): (1, 2), (2, 3), (3, 7). Tính hệ số góc b.', 2.5, 'DATA CLR_WORK 1 ENTER ↓ 2 ENTER ↓ 2 ENTER ↓ 3 ENTER ↓ 3 ENTER ↓ 7 ENTER STAT CLR_WORK ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓', '2nd CLR WORK trong STAT đưa về LIN. Bấm mũi tên xuống tới b=: a là hệ số chặn, b là hệ số góc, r là tương quan.', 'quant-10'],
+  ['Luỹ thừa', 'Giá forward: 200 × 1.03^0.5.', 202.9778, '1.03 y^x 0.5 × 200 =', 'Ở chế độ AOS máy tự làm luỹ thừa trước, rồi nhân chia, rồi cộng trừ.', 'der-4'],
+  ['e mũ', 'Giá hiện tại của 100 nhận sau 1 năm, lãi ghép liên tục 5%.', 95.1229, '0.05 +/− e^x × 100 =', 'e^x là phím phụ của LN, bấm 2nd trước.', 'quant-9'],
+  ['Forward rate', 'Lãi suất spot 1 năm 2%, 2 năm 3%. Tính 1y1y theo phần trăm.', 4.0098, '1.03 x² ÷ 1.02 − 1 = × 100 =', 'Tích luỹ 2 năm chia tích luỹ 1 năm, trừ 1.', 'fi-9'],
+  ['Tổ hợp', 'Chọn 3 trong 8. Có bao nhiêu cách?', 56, '8 nCr 3 =', 'nCr là phím phụ của dấu cộng.', 'quant-6'],
+  ['Annuity trả đầu kỳ', 'Nhận 100 mỗi đầu năm trong 5 năm, lãi 6%. Tính PV.', -446.5106, 'CLR_TVM 5 N 6 I/Y 100 PMT 0 FV CPT PV × 1.06 =', 'Tính như trả cuối kỳ rồi nhân 1 + r. Cách này không phải đổi máy sang BGN rồi quên đổi lại.', 'quant-4']];
+if (typeof module !== 'undefined') module.exports = { May, tachPhim, BTMAY };
