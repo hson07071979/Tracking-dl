@@ -28,7 +28,13 @@ const ZH = D.zh.flatMap(([n, ten, mt, v]) => v.map(([k, ky, t, p, h]) => ({ id: 
 const CF = D.cfa.map((L, i) => ({ id: 'cf:' + (i + 1), n: i + 1, t: L.map(l => `${l[0]}: ${l[2]}`).join(' · '), p: 120, u: W + 'cfa/' + L[0][1], bai: L.map(l => ({ m: l[0], h: l[1], t: l[2], vi: l[3], p: l[4], ph: l[5] })) }));
 const CFON = D.cfaOn.flatMap((t, i) => [1, 2, 3, 4, 5].map(j => ({ id: `cf:on${i + 1}-${j}`, t: `${t} (buổi ${j}/5)`, p: 120, u: W + 'cfa/#' + (i < 5 ? 'luyen-trongtam-20' : 'thi'), on: 1 })));
 
-const MOC = [['2027-01-08', 'Bắt đầu IELTS bằng bài thi chẩn đoán', 'ielts'], ['2027-02-04', 'Nghỉ Tết tới hết 10/2, chỉ giữ tiếng Trung và ôn thẻ', 'nghi'], ['2027-02-09', 'Mở đơn học bổng CFA Access', 'cfa', 'https://www.cfainstitute.org/en/programs/cfa/scholarships/access'], ['2027-02-22', 'Thi thử IELTS số 3. Đủ 7.0 thì đặt ngày thi thật', 'ielts'], ['2027-03-02', 'Hạn nộp học bổng CFA Access', 'cfa', 'https://www.cfainstitute.org/en/programs/cfa/scholarships/access'], [IELTS_THI, 'Thi IELTS, ngày dự kiến', 'ielts'], ['2027-04-12', 'Hạn đăng ký CFA phí sớm cho đợt tháng 11', 'cfa', W + 'cfa/#lich'], [ON_TU, 'CFA chuyển sang ôn vòng 2 và thi thử', 'cfa'], [CFA_THI, 'Thi CFA Level I, đợt 13–19/11', 'cfa']].map(([d, t, k, u]) => ({ d, t, k, u }));
+const VM = D.vimo.map((x, i) => ({ id: 'vm:' + (i + 1), n: i + 1, ...x, p: 75, u: '#vi-mo-' + (i + 1) }));
+/* giữa lúc học xong bài và vòng ôn: mỗi tuần một môn, làm câu chính thức của viện, vì trang chỉ có 447 câu */
+const LES = [['Fixed Income', 'fi'], ['FSA', 'fsa'], ['Equity', 'eq'], ['Quant', 'quant'], ['Ethics', 'eth'], ['Derivatives', 'der'], ['Portfolio', 'pc'], ['Corporate và Alternatives', 'corp'], ['Economics', 'econ'], ['FSA lần hai', 'fsa']], LES_TU = '2027-04-13';
+const cauLes = (d, id, n) => d < LES_TU ? { id, t: '30 câu bài trọng tâm, chữa ngay câu sai', p: 60, u: W + 'cfa/#luyen-trongtam-20' } : { id, t: `${n} câu trong LES, kho chính thức: câu chưa làm trước, rồi câu từng sai`, p: 60, u: W + 'cfa/#san-sang' };
+/* luyện thêm 15:30: xoay vòng theo thứ, nghe là kỹ năng thấp điểm nhất nên có mặt nhiều hơn */
+const THEM = { 1: [['Nghe một bài, chép lại câu sai', 35, 'ielts/#nghe'], ['Chép chính tả', 25, 'ielts/#chepta']], 2: [['Lập dàn ý hai đề Task 2', 40, 'ielts/#khung-viet'], ['Sửa câu', 20, 'ielts/#suacau']], 3: [['Nghe một bài, chép lại câu sai', 35, 'ielts/#nghe'], ['Chép chính tả', 25, 'ielts/#chepta']], 5: [['Viết một bài Task 1, 20 phút, rồi tự chấm', 40, 'ielts/#viet-1'], ['Ghép câu', 20, 'ielts/#ghepcau']] };
+const MOC = [['2027-01-08', 'Bắt đầu IELTS bằng bài thi chẩn đoán', 'ielts'], ['2027-02-04', 'Nghỉ Tết tới hết 10/2, chỉ giữ tiếng Trung và ôn thẻ', 'nghi'], ['2027-02-09', 'Mở đơn học bổng CFA Access', 'cfa', 'https://www.cfainstitute.org/en/programs/cfa/scholarships/access'], ['2027-02-22', 'Thi thử IELTS số 3. Đủ 7.0 thì đặt ngày thi thật', 'ielts'], ['2027-03-02', 'Hạn nộp học bổng CFA Access', 'cfa', 'https://www.cfainstitute.org/en/programs/cfa/scholarships/access'], [IELTS_THI, 'Thi IELTS, ngày dự kiến', 'ielts'], ['2027-04-12', 'Hạn đăng ký CFA phí sớm cho đợt tháng 11', 'cfa', W + 'cfa/#lich'], [ON_TU, 'CFA chuyển sang ôn vòng 2 và thi thử', 'cfa'], ['2027-10-17', 'Mở bảng Sẵn sàng: cần đạt đủ 5 mốc, thiếu mốc nào thì 4 tuần cuối dồn vào đó', 'cfa', W + 'cfa/#san-sang'], [CFA_THI, 'Thi CFA Level I, đợt 13–19/11', 'cfa']].map(([d, t, k, u]) => ({ d, t, k, u }));
 
 const LINK = { live: 'https://www.youtube.com/live_dashboard', yt: 'https://studio.youtube.com', tt: 'https://www.tiktok.com/tiktokstudio/upload', bao: 'https://cafef.vn', tim: 'https://www.linkedin.com/jobs/' };
 const on = (id, t, p, u) => ({ id, t, p, u: W + u });
@@ -61,13 +67,19 @@ function base(d) {
     if (d === '2027-01-10') clip(b, 'yt1', '14:00');   // bù vì sáng 5/1 dành ôn phỏng vấn
     if (w === 0 && !het) b('cfa', '09:00', 120, 'cfa', 'CFA Level I');
   }
+  /* lấp giờ trống từ 7/1/2027 */
+  if (!pvp && !het && d !== CFA_THI) {
+    if (THEM[w]) b('them', '15:30', 60, 'them', sau ? 'Luyện câu CFA' : 'Luyện thêm IELTS', { units: sau ? [{ ...on('them:' + d + ':1', '', 60, ''), ...cauLes(d, 'them:' + d + ':1', 30) }] : THEM[w].map(([t, p, u], i) => on('them:' + d + ':' + (i + 1), t, p, u)) });
+    if (w === 6) { b('cfa3', '14:30', 120, 'cfa', 'CFA Level I'); if (!IL.includes(d)) { const n = BU.includes(d) ? { neuBu: 1 } : {}; b('cfa2', '08:30', 120, 'cfa', 'CFA Level I', n); b('them', '10:30', 60, 'them', 'Luyện câu CFA', { ...n, units: [{ ...on('them:' + d + ':1', '', 60, ''), ...cauLes(d, 'them:' + d + ':1', 30) }] }); } }
+    if (w === 0 && d !== '2027-01-10') b('vimo', '14:00', 150, 'vimo', 'Vĩ mô và mô hình kinh doanh');
+  }
   if (d === CFA_THI) b('thi', '08:00', 210, 'thi', 'Thi CFA Level I, đợt 13–19/11');
   if (w === 0) b('tong', '13:15', 30, 'tong', 'Xem lại tuần, chọn chủ đề clip tuần sau');
   return o;
 }
 function clip(b, key, s, phu) { const yt = key[0] === 'y'; b(key, s, yt ? 120 : 90, yt ? 'yt' : 'tt', yt ? 'Clip YouTube ' + key[2] : 'Clip TikTok ' + key[2], { phu }); }
 
-const CUNG = { pv: 1, pv2: 1, ielts: 1, zh: 1, cfa: 1, live: 1, yt: 1, tt: 1, on: 1, bao: 1, tim: 1, tong: 1 };   // việc tick được
+const CUNG = { pv: 1, pv2: 1, ielts: 1, zh: 1, cfa: 1, live: 1, yt: 1, tt: 1, on: 1, them: 1, vimo: 1, bao: 1, tim: 1, tong: 1 };   // việc tick được
 function build(S, today) {
   const days = {}, all = [], done = id => S.done[id];
   for (let d = START; d <= END; d = add(d, 1)) days[d] = [];
@@ -85,22 +97,23 @@ function build(S, today) {
     const con = Q.filter(u => !done(u.id) || done(u.id) >= today); let i = 0;
     for (const b of A) { if (b.d < today) { if (!b.units) { b.units = cu[b.d] || []; cu[b.d] = []; } continue; } b.units = []; let c = b.dur; while (i < con.length && (con[i].p <= c + du || !b.units.length)) { c -= con[i].p; b.units.push(con[i++]); if (c <= 5) break; } }
     return con.length - i; };
-  const du = { pv: rai('pv', PV, 0), pv2: rai('pv2', PV2, 5), zh: rai('zh', ZH, 12) };
-  /* CFA: học hết bài rồi mới sang vòng ôn */
-  { const A = slots('cfa'), cu = {}; for (const u of [...CF, ...CFON]) if (done(u.id)) (cu[done(u.id)] ||= []).push(u); const con = CF.filter(u => !done(u.id) || done(u.id) >= today); let i = 0; const dem = {};
-    for (const b of A) { const tu = Math.floor(dd(ON_TU, b.d) / 7), j = dem[tu] = (dem[tu] || 0) + 1; if (b.d < today) { b.units = cu[b.d] || []; continue; } if (i < con.length) b.units = [con[i++]]; else if (tu >= 0 && tu < 14 && j <= 5) b.units = [CFON[tu * 5 + j - 1]]; else { b.units = [{ id: 'cf:luyen:' + b.id, t: '40 câu trộn mọi môn rồi chữa sổ lỗi', p: 120, u: W + 'cfa/#luyen-tron-15' }]; } }
-    du.cfa = con.length - i; du.cfaXong = i ? A.filter(b => b.units && b.units.some(u => u.n)).pop()?.d : ''; }
+  const du = { pv: rai('pv', PV, 0), pv2: rai('pv2', PV2, 5), vimo: rai('vimo', VM, 0), zh: rai('zh', ZH, 12) };
   /* IELTS: bài trễ nhảy vào thứ Bảy trống gần nhất */
   { const A = all.filter(b => b.kind === 'ielts'), tre = [], dl = L => L.v.filter(u => !done(u.id)); 
     for (const b of A) if (b.n) { const L = IE[b.n - 1]; b.units = L.v; b.t = 'IELTS ngày ' + L.n + '. ' + L.ten; if ((b.d < today || b.bo) && dl(L).length) tre.push(L); }
     const o = tre.slice(); for (const b of A) if (b.bu) { if (b.d < today) { b.an = 1; continue; } const L = o.shift(); if (L) { b.t = 'Bù IELTS ngày ' + L.n + '. ' + L.ten; b.units = L.v.filter(u => !done(u.id) || done(u.id) === today); } else b.an = 1; }
     du.ielts = o.length; }
+  for (const d of BU) { const co = days[d].some(b => b.kind === 'ielts' && b.bu && !b.an) || days[d].some(b => b.kind === 'ielts' && b.n && !b.bo); if (co) days[d] = days[d].filter(b => !b.neuBu); }
+  /* CFA: học hết bài rồi mới sang vòng ôn */
+  { const A = slots('cfa'), cu = {}; for (const u of [...CF, ...CFON]) if (done(u.id)) (cu[done(u.id)] ||= []).push(u); const con = CF.filter(u => !done(u.id) || done(u.id) >= today); let i = 0, lt = ''; const dem = {}, gd = {};
+    for (const b of A) { const tu = Math.floor(dd(ON_TU, b.d) / 7), j = dem[tu] = (dem[tu] || 0) + 1; if (b.d < today) { b.units = cu[b.d] || []; continue; } if (i < con.length) b.units = [con[i++]]; else if (tu >= 0 && tu < 14 && j <= 5) b.units = [CFON[tu * 5 + j - 1]]; else if (tu < 0) { const g = LES[(lt = lt || b.d, Math.floor(dd(lt, b.d) / 7)) % LES.length], z = (gd[g[0]] = (gd[g[0]] || 0) + 1), thu = z % 7 === 0; b.units = [{ id: 'cf:les:' + b.id, t: thu ? '45 câu trộn, bấm giờ 67 phút, rồi chữa' : `${g[0]}: 30 câu trong LES, chữa kỹ cả câu đoán đúng`, p: 120, u: W + 'cfa/#' + (thu ? 'thi' : 'mon-' + g[1]) }]; } else { b.units = [{ id: 'cf:luyen:' + b.id, t: '40 câu trộn, ưu tiên câu chưa làm trong LES, rồi chữa sổ lỗi', p: 120, u: W + 'cfa/#luyen-tron-15' }]; } }
+    du.cfa = con.length - i; du.cfaXong = i ? A.filter(b => b.units && b.units.some(u => u.n)).pop()?.d : ''; }
   for (const d in days) { days[d] = days[d].filter(b => !b.an); for (const b of days[d]) { if (!b.units && CUNG[b.kind]) { const k = b.kind; b.units = [{ id: 'b:' + b.id, t: S.topic[b.id] || { live: 'Mở phòng live', yt: 'Kịch bản, quay, dựng, đăng', tt: 'Kịch bản, quay, dựng, đăng', bao: 'Đọc tin sáng, chọn 1 tin làm clip', tim: 'Xem tin mới và trả lời email', tong: 'Đếm clip, live, buổi học; chọn chủ đề' }[k], p: b.dur, u: S.link[k] || LINK[k] || '#clip', o1: 1 }]; } b.xong = b.units && b.units.length ? b.units.every(u => done(u.id)) : false; } }
   return { days, du };
 }
 /* chỗ trống đầu tiên trong ngày, không bao giờ đè lên khung khác */
 function choTrong(B, d, s, dur, boqua) { const L = (B.days[d] || []).filter(b => b.id !== boqua && b.kind !== 'an').concat((B.days[d] || []).filter(b => b.id !== boqua && b.kind === 'an')).sort((a, b) => a.s - b.s); const thu = c => { for (const b of L) if (c < b.e && c + dur > b.s) return b.e; return -1; };
   for (const [tu, den] of [[s, 1440], [390, s]]) { let c = tu; while (c + dur <= 1440 && (tu === s || c < den)) { const k = thu(c); if (k < 0) return c; c = k; } } return -1; }
-const API = { START, END, PV_END, IELTS_THI, CFA_THI, IL, IE, ZH, CF, CFON, PV, PV2, MOC, LINK, CUNG, base, build, choTrong, iso, pd, add, dow, dd, mon, m, hm, trong: () => ({ v: 1, done: {}, mv: {}, skip: {}, tpl: {}, topic: {}, st: {}, link: {}, task: [] }) };
+const API = { LES, START, END, PV_END, IELTS_THI, CFA_THI, IL, IE, ZH, CF, CFON, VM, PV, PV2, MOC, LINK, CUNG, base, build, choTrong, iso, pd, add, dow, dd, mon, m, hm, trong: () => ({ v: 1, done: {}, mv: {}, skip: {}, tpl: {}, topic: {}, st: {}, link: {}, task: [] }) };
 if (typeof module !== 'undefined') module.exports = API; else G.KH = API;
 })(typeof window === 'undefined' ? globalThis : window);

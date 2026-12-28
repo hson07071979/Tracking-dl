@@ -60,3 +60,6 @@ details{border-bottom:1px solid var(--ke)}summary{cursor:pointer;min-height:54px
 
 .nhan.tt{background:var(--vang);color:#0f2529}
 .tongd>b{flex:none;width:auto;min-width:max-content}.tongd>p{min-width:0}@media(max-width:600px){.tongd{display:block}.tongd>b{display:block}.tongd>p{margin-top:6px}}
+
+/* mỗi lần một ý */
+.ychinh.tungy li:not(.nay){height:0;min-height:0;margin:0;padding-top:0;padding-bottom:0;border:0;overflow:hidden;visibility:hidden}.ychinh.tungy li.nay{font-size:1.15rem;line-height:1.65}
