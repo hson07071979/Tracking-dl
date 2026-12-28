@@ -35,26 +35,28 @@ const on = (id, t, p, u) => ({ id, t, p, u: W + u });
 function base(d) {
   const w = dow(d), o = [], b = (key, s, dur, kind, t, x) => o.push({ key, s: m(s), dur, kind, t, ...x });
   const pvp = d <= PV_END, tet = d >= '2027-02-04' && d <= '2027-02-10', le = d === '2027-01-01', thi = d === IELTS_THI, sau = d > IELTS_THI, het = d > CFA_THI;
+  /* ngày có live: live 07:45, đọc báo 08:45, việc chính 09:15 */
+  const lv = !le && !tet && !thi && [1, 3, 4, 5].includes(w), sang = lv ? '09:15' : '08:30', dai = lv && ((pvp && !le) || IL.includes(d));
   b('khoa1', '16:30', 150, 'lock', 'Giờ riêng'); b('khoa2', '22:00', 120, 'lock', 'Về nhà, nghỉ');
   b('antoi', '19:00', 45, 'an', 'Ăn tối'); b('zh', '19:45', 60, 'zh', 'Tiếng Trung HSK 4');
   if (pvp) b('pv2', '20:45', 45, 'pv2', 'Phỏng vấn, đọc nhẹ');
   else if (!het && d !== CFA_THI) b('on', '20:45', 30, 'on', sau ? 'Ôn nhẹ CFA' : 'Ôn nhẹ IELTS', { units: sau ? [on('on:' + d + ':1', 'Thẻ nhớ đến hạn', 15, 'cfa/#the-hom'), on('on:' + d + ':2', 'Chữa sổ lỗi', 15, 'cfa/#soloi')] : [on('on:' + d + ':1', 'Thẻ từ vựng đến hạn', 15, 'ielts/#tu'), on('on:' + d + ':2', 'Chữa sổ lỗi', 15, 'ielts/#soloi')] });
-  if (w !== 2) b('trua', '11:30', 90, 'an', 'Ăn trưa, chợp mắt 20 phút'); else { b('trua', '11:30', 30, 'an', 'Ăn trưa'); b('t3', '12:00', 210, 'fix', 'Lịch cố định thứ Ba'); }
+  if (w !== 2) b('trua', dai ? '12:15' : '11:30', dai ? 45 : 90, 'an', 'Ăn trưa, chợp mắt 20 phút'); else { b('trua', '11:30', 30, 'an', 'Ăn trưa'); b('t3', '12:00', 210, 'fix', 'Lịch cố định thứ Ba'); }
   if (tet) return o;
   if (thi) { b('thi', '08:00', 210, 'thi', 'Thi IELTS, ngày dự kiến'); return o; }
-  if (!le && [1, 3, 4, 5].includes(w)) { b('cb', '06:30', 30, 'an', 'Dậy, chuẩn bị live'); b('live', '07:00', 60, 'live', 'Livestream sáng'); }
-  if (!le && w >= 1 && w <= 5) b('bao', '08:00', 30, 'bao', 'Đọc báo');
+  if (lv) { b('cb', '07:15', 30, 'an', 'Dậy, xem số liệu, chuẩn bị live'); b('live', '07:45', 60, 'live', 'Livestream sáng'); }
+  if (!le && w >= 1 && w <= 5) b('bao', lv ? '08:45' : '08:00', 30, 'bao', 'Đọc báo');
   if (pvp) {
     const T = { '2026-12-29': [['08:30', 180]], '2026-12-30': [['08:30', 180], ['13:00', 60]], '2026-12-31': [['08:30', 180]], '2027-01-01': [['09:00', 90]], '2027-01-02': [['08:30', 180], ['13:00', 60]], '2027-01-03': [['09:00', 120]], '2027-01-04': [['08:30', 180], ['13:00', 60]], '2027-01-05': [['08:30', 180]], '2027-01-06': [['08:30', 180], ['13:00', 60]] }[d];
-    T.forEach(([s, n], i) => b('pv' + 'ab'[i], s, n, 'pv', 'Ôn phỏng vấn'));
+    T.forEach(([s, n], i) => b('pv' + 'ab'[i], s === '08:30' ? sang : s, n, 'pv', 'Ôn phỏng vấn'));
     const C = { '2026-12-30': ['tt1', '14:30'], '2026-12-31': ['yt1', '13:00'], '2027-01-01': ['tt2', '14:00'], '2027-01-02': ['tt3', '14:30'], '2027-01-03': ['yt2', '14:00'], '2027-01-04': ['tt1', '14:30'], '2027-01-06': ['tt2', '14:30'] }[d];
     if (C) clip(b, ...C);
   } else {
     const nang = w === 1 || w === 3 || w === 5, i = IL.indexOf(d);
-    if (!sau) { if (i >= 0) b('ielts', '08:30', 180, 'ielts', '', { n: i + 1 }); else if (BU.includes(d)) b('ielts', '08:30', 180, 'ielts', '', { bu: 1 }); }
+    if (!sau) { if (i >= 0) b('ielts', sang, 180, 'ielts', '', { n: i + 1 }); else if (BU.includes(d)) b('ielts', '08:30', 180, 'ielts', '', { bu: 1 }); }
     if (w === 2) { clip(b, 'yt1', '08:30'); b('tim', '10:45', 45, 'tim', 'Tìm việc, trả lời nhà tuyển dụng'); }
-    if (w === 4) { clip(b, 'yt2', '08:30'); if (!het) b('cfa', '13:00', 120, 'cfa', 'CFA Level I'); b('tim', '15:15', 45, 'tim', 'Tìm việc, trả lời nhà tuyển dụng'); }
-    if (nang) { if (sau && !het) b('cfa', '08:30', 120, 'cfa', 'CFA Level I'); clip(b, 'tt' + (w + 1) / 2, '13:00'); b('tim', '14:45', 45, 'tim', 'Tìm việc, trả lời nhà tuyển dụng'); }
+    if (w === 4) { clip(b, 'yt2', sang); if (!het) b('cfa', '13:00', 120, 'cfa', 'CFA Level I'); b('tim', '15:15', 45, 'tim', 'Tìm việc, trả lời nhà tuyển dụng'); }
+    if (nang) { if (sau && !het) b('cfa', sang, 120, 'cfa', 'CFA Level I'); clip(b, 'tt' + (w + 1) / 2, '13:00'); b('tim', '14:45', 45, 'tim', 'Tìm việc, trả lời nhà tuyển dụng'); }
     if (w === 6 && d !== CFA_THI) clip(b, 'tt4', '13:00', 1);
     if (d === '2027-01-10') clip(b, 'yt1', '14:00');   // bù vì sáng 5/1 dành ôn phỏng vấn
     if (w === 0 && !het) b('cfa', '09:00', 120, 'cfa', 'CFA Level I');
