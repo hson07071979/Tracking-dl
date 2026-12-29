@@ -80,7 +80,7 @@ const batDau = () => { if (!Kho.lay('hoso')) (Kho.san || Promise.resolve()).then
 /* bài trọng tâm: chọn theo tỷ trọng đề, số bài khác dựa vào nó và khả năng ra câu tính. Bài đổi 2027 theo thông báo của CFA Institute */
 const LOI1 = { eth: [2, 3, 4, 5, 6, 7, 8, 9, 10], quant: [1, 4, 5, 7, 8, 10], econ: [1, 2, 4, 8], fsa: [2, 3, 4, 5, 6, 7, 9, 11], corp: [4, 5, 6], eq: [3, 5, 6, 7, 8, 12], fi: [6, 7, 9, 10, 11, 12, 14, 19], der: [2, 5, 7, 8, 9, 10], alt: [1, 2, 3, 4], pc: [1, 2, 4, 5] }, DOI27 = { eth: [3, 4, 5, 6, 7, 8, 9], quant: [7, 8, 9, 11], eq: [8, 11, 12] };
 const laTT = (x, n) => LOI1[x].includes(+n), nhanBai = (x, n) => (laTT(x, n) ? ' <span class="nhan tt">Trọng tâm</span>' : '') + ((DOI27[x] || []).includes(+n) ? ' <span class="nhan">Đổi 2027</span>' : '');
-const HoSo = () => ({ batdau: ngayHom() < '2027-06-14' ? '2027-06-14' : ngayHom(), thi: '2027-11-13', gio: 14, moi: 10, ...Kho.lay('hoso', {}) });
+const HoSo = () => ({ batdau: ngayHom() < '2027-01-10' ? '2027-01-10' : ngayHom(), thi: '2027-08-15', gio: 12, moi: 10, ...Kho.lay('hoso', {}) });
 const luuBai = o => { const k = 'bai-' + Date.now(); Kho.dat(k, { ...o, luc: Date.now() }); return k; };
 const cacBai = ky => Kho.khoa('bai-').map(k => ({ k, ...Kho.lay(k) })).filter(b => !ky || b.ky === ky).sort((a, b) => a.luc - b.luc);
 const MAY = (() => { try { let m = localStorage.getItem('may-id'); if (!m) localStorage.setItem('may-id', m = Math.random().toString(36).slice(2, 6)); return m; } catch (e) { return 'x'; } })();   // mỗi máy cộng giờ riêng để gộp không đè nhau

@@ -77,7 +77,7 @@ class DongHo {
 const phut = s => `${s < 0 ? '-' : ''}${Math.floor(Math.abs(s) / 60)}:${String(Math.abs(s) % 60).padStart(2, '0')}`;
 /* ---------- hồ sơ học ---------- */
 /* hồ sơ của lộ trình 6 tháng cũ (chưa có v20) chỉ giữ lại pinyin và mức chấm; ngày bắt đầu và số từ theo lộ trình mới */
-const HoSo = () => { const s = Kho.lay('hoso', {}), c = s.v20 ? s : { ...(s.py !== undefined ? { py: s.py } : {}), ...(s.tier ? { tier: s.tier } : {}) }, H = { batdau: '2026-12-28', muc: 4, moi: 0, dot: '16/5', py: 1, ...c, v20: 1 }; H.tuDong = !H.moi; if (!H.moi) { const n = lech(H.batdau, ngayHom()); H.moi = n < 21 ? 29 : n < 56 ? 17 : n < 112 ? 21 : 10; } return H; };
+const HoSo = () => { const s = Kho.lay('hoso', {}), c = s.v20 ? s : { ...(s.py !== undefined ? { py: s.py } : {}), ...(s.tier ? { tier: s.tier } : {}) }, H = { batdau: '2026-12-28', muc: 4, moi: 0, dot: '26/6', py: 1, ...c, v20: 1 }; H.tuDong = !H.moi; if (!H.moi) { const n = lech(H.batdau, ngayHom()); H.moi = n < 21 ? 29 : n < 56 ? 17 : n < 112 ? 21 : 10; } return H; };
 const luuHoSo = o => { const s = Kho.lay('hoso', {}), H = HoSo(); if (H.tuDong) H.moi = 0; delete H.tuDong; void s; Kho.dat('hoso', { ...H, ...o }); };
 const luuBai = o => { const k = 'bai-' + Date.now(); Kho.dat(k, { ...o, luc: Date.now() }); return k; };
 const cacBai = ky => Kho.khoa('bai-').map(k => ({ k, ...Kho.lay(k) })).filter(b => !ky || b.ky === ky).sort((a, b) => a.luc - b.luc);
