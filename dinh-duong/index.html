@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="vi" data-ban="web"><head><meta charset="utf-8"><title>Sổ Gout &amp; Chuyển Hóa</title>
+<meta name="description" content="Sổ ăn uống cho người để ý gout và cân nặng">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17603c"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/192.png"><link rel="apple-touch-icon" href="icons/180.png"><meta name="apple-mobile-web-app-title" content="Sổ Gout"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@350..700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f6ec,#0f1611);--mat:light-dark(#fff,#182219);--lom:light-dark(#e6ecda,#223025);--ke:light-dark(#d5ddc6,#314034);
+--ink:light-dark(#17261b,#eaf1e4);--phu:light-dark(#4b5c4d,#a9baa8);
+--la:light-dark(#17603c,#1a4a31);--lachu:#fff;--laphu:light-dark(#d5ebd9,#bfdcc6);--nut:light-dark(#17603c,#8fd3a5);--nutchu:light-dark(#fff,#0c1a11);
+--lam:light-dark(#2b4c9b,#8fa9ea);--nghe:light-dark(#e9a713,#f0bc45);--ot:light-dark(#c23a1f,#ff8d73);--bep:light-dark(#8a5a00,#f3c25c);
+--okn:light-dark(#dcefdc,#1f3d2a);--okc:light-dark(#175735,#a5e0b8);--wan:light-dark(#fdeec4,#45360f);--wac:light-dark(#6d4700,#f7d583);--sto:light-dark(#fbdfd7,#4c2019);--stc:light-dark(#95280f,#ffb6a3);
+--su:#fdfdfb;--xanh:#2b4c9b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{height:100%;scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;font-weight:350;overflow-x:clip}
+h1,h2,h3,h4,p{margin:0}h1{font-size:clamp(26px,4.4vw,36px);line-height:1.25;font-weight:650}h2{font-size:21px;line-height:1.3;font-weight:600}h3{font-size:18px;line-height:1.35;font-weight:600}h4{font-size:16px;font-weight:600}
+b,strong{font-weight:600}small,.sub{font-size:14px;color:var(--phu)}.num{text-align:right;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
+input,select{width:100%;min-height:48px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--ke);background:var(--mat)}
+input[type=range]{padding:0;border:0;min-height:44px;background:none;appearance:none;-webkit-appearance:none;cursor:pointer;--nn:var(--lom)}
+input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:99px;background:var(--nn)}input[type=range]::-moz-range-track{height:12px;border-radius:99px;background:var(--nn)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-9px;border-radius:50%;background:#fff;border:7px solid var(--nut);transition:transform .15s}input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:7px solid var(--nut)}input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2)}
+#m_pain{--nn:linear-gradient(90deg,#7cc06c,#ecc648 45%,#cf4330)}#qr{--nn:linear-gradient(90deg,var(--nut) var(--p,0%),var(--lom) var(--p,0%))}
+:focus-visible{outline:3px solid var(--lam);outline-offset:2px}
+svg{display:block}[hidden]{display:none!important}
+.nut{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:999px;background:var(--nut);color:var(--nutchu);font-weight:600;transition:transform .15s,filter .15s}
+.nut:hover{filter:brightness(1.08)}.nut:active,.chon button:active,.dong:active{transform:scale(.97)}
+.nut.phu{background:var(--lom);color:var(--ink)}.nut.nho{min-height:44px;padding:8px 16px;font-size:15px}.nut.rong{width:100%}
+.nut:disabled{opacity:.45;cursor:default}
+.tron{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--lom);flex:none;transition:transform .15s}.tron:hover{transform:scale(1.06)}
+.nhan{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:500;white-space:nowrap}
+.ok{background:var(--okn);color:var(--okc)}.warn{background:var(--wan);color:var(--wac)}.stop{background:var(--sto);color:var(--stc)}
+.chon{display:flex;min-height:52px;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px;margin:0 -2px}.chon::-webkit-scrollbar{display:none}
+.chon button{flex:none;min-height:44px;padding:8px 16px;border-radius:99px;background:var(--mat);border:1.5px solid var(--ke);font-weight:500;font-size:15px;transition:background .2s,color .2s}
+.chon button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.the{background:var(--mat);border-radius:22px;padding:18px}
+.hang{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.giua{justify-content:space-between}
+.stack{display:grid;gap:16px}
+.card{background:var(--mat);border-radius:18px;padding:16px}.card.scroll{padding:0 14px}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}th{text-align:left;font-size:14px;font-weight:500;color:var(--phu)}td,th{padding:11px 8px;border-bottom:1px solid var(--ke);vertical-align:top}tr:last-child td{border-bottom:0}td.num,th.num{text-align:right;white-space:nowrap}
+.note{background:var(--lom);border-radius:18px;padding:16px;max-width:78ch}.note b:first-child{display:block;margin-bottom:4px}.note.stop{background:var(--sto);color:var(--stc)}.note.warn{background:var(--wan);color:var(--wac)}
+details{background:var(--mat);border-radius:18px;padding:4px 18px}summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:'';width:10px;height:10px;border:solid var(--phu);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .25s;flex:none;margin-right:4px}details[open]>summary::after{transform:rotate(225deg)}details>:last-child{margin-bottom:14px}
+/* khung */
+#khung{display:grid;min-height:100%}
+#tren{background:var(--la);color:var(--lachu)}
+main{padding-bottom:110px}
+.trong{max-width:1160px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+#menu{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;background:var(--mat);border-top:1px solid var(--ke);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+#menu button{flex:1;display:grid;justify-items:center;gap:2px;padding:6px 2px;min-height:54px;border-radius:14px;font-size:13px;font-weight:500;color:var(--phu)}
+#menu svg{transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
+#menu button[aria-current]{color:var(--nut);font-weight:600}#menu button[aria-current] svg{transform:translateY(-2px) scale(1.14)}
+#hieu{display:none}
+@media(min-width:960px){#khung{grid-template-columns:216px minmax(0,1fr)}
+#menu{position:sticky;top:0;height:100vh;flex-direction:column;border:0;border-right:1px solid var(--ke);padding:22px 14px;gap:4px}
+#menu button{flex:none;display:flex;gap:12px;justify-content:flex-start;padding:10px 14px;min-height:50px;font-size:16px}#menu button[aria-current]{background:var(--okn);color:var(--okc)}
+#hieu{display:block;font-size:19px;font-weight:650;line-height:1.3;padding:0 14px 18px}main{padding-bottom:48px}.trong{padding-inline:32px}#chan{margin-top:auto}}
+#chan{display:none;font-size:14px;color:var(--phu);padding:0 14px}@media(min-width:960px){#chan{display:block}}
+.muc{display:none;padding-top:22px}.muc.co{display:grid;gap:22px;animation:vao .35s ease-out}
+@keyframes vao{from{transform:translateY(14px)}}
+/* hôm nay */
+#ngayday{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:14px}
+#ngayday h1{font-size:clamp(23px,4vw,30px);flex:1}
+#tren .tron{background:#ffffff24;color:#fff}
+#bay{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding-top:12px}
+#bay button{display:grid;justify-items:center;min-height:58px;padding:6px 0;border-radius:14px;color:var(--laphu);font-size:13px;transition:background .2s}#bay b{font-size:18px;color:#fff;line-height:1.3}
+#bay button[aria-pressed=true]{background:#fff;color:#17603c}#bay button[aria-pressed=true] b{color:#17603c}
+#bay i{width:6px;height:6px;border-radius:9px;background:transparent}#bay .co i{background:#f6c64a}
+#nen{display:grid;gap:8px;justify-items:center;padding-block:14px 24px}
+#mam{position:relative;width:min(100%,360px);aspect-ratio:1}
+#mam>svg{width:100%;height:100%;overflow:visible}#vong{transition:stroke-dashoffset .9s cubic-bezier(.3,.9,.3,1),stroke .3s}
+#tam{position:absolute;inset:32%;display:grid;place-content:center;text-align:center;color:#17261b;border-radius:50%}#tam b{font-size:34px;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums;display:block}#tam span{font-size:14px;line-height:1.3;color:#4b5c4d}
+.bat{position:absolute;width:var(--c);height:var(--c);left:calc(var(--x)*1% - var(--c)/2);top:calc(var(--y)*1% - var(--c)/2);border-radius:50%;background:var(--su);border:2.5px solid var(--xanh);box-shadow:0 3px 0 #1c3527,0 0 0 3px var(--su) inset;display:grid;place-items:center;transition:left .5s cubic-bezier(.3,1.3,.5,1),top .5s cubic-bezier(.3,1.3,.5,1),transform .2s}
+.bat:hover{transform:scale(1.08) rotate(-4deg);z-index:2}.bat svg{width:74%;height:74%}
+.bat.moi{animation:roi .55s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--t,0s)}@keyframes roi{from{transform:translateY(-90px) scale(.3) rotate(-30deg);opacity:0}70%{transform:translateY(0) scale(1.12,.9)}}
+.bat em{position:absolute;right:-6px;top:-6px;background:var(--xanh);color:#fff;font:600 13px/22px Lexend,sans-serif;min-width:22px;padding:0 5px;border-radius:99px;text-align:center}
+.bat.cho{background:none;border:2px dashed #7f9a88;box-shadow:none;color:#17603c;font-size:24px}
+#loi{max-width:46ch;text-align:center;font-size:17px;line-height:1.5}
+#themto{background:#f6c64a;color:#2b1f00;font-size:17px;min-height:54px;padding-inline:30px}
+#haicot{display:grid;gap:18px}#thuoc{width:100%;color:var(--ink);margin-top:10px}
+.ong{height:16px;border-radius:99px;background:var(--lom);position:relative;overflow:hidden}.ong i{position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--m,var(--nut));border-radius:99px;transition:width .8s cubic-bezier(.3,.9,.3,1),background .3s}
+.ong i+i{opacity:.45;border-radius:0 99px 99px 0;left:var(--l)}
+.do{display:grid;gap:6px}.do .hang{gap:6px}.do span b{font-variant-numeric:tabular-nums}
+.ba{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.ba .ong{height:10px}
+.bua{display:grid;gap:4px}.bua>.hang{min-height:44px}.bua .tron{background:none;border:1.5px dashed var(--ke)}
+.mon{display:grid;grid-template-columns:50px minmax(0,1fr) auto;gap:12px;align-items:center;padding:7px 0;width:100%}.mon+.mon{border-top:1px solid var(--ke)}
+.mon .hinh,.hinh{width:50px;height:50px;border-radius:50%;background:var(--su);border:2px solid var(--xanh);display:grid;place-items:center;flex:none}.hinh svg{width:86%;height:86%}
+.mon .ten{display:block;font-weight:500;line-height:1.35}.mon small{display:block;line-height:1.4}
+.sl{display:flex;align-items:center;gap:2px}.sl b{min-width:34px;text-align:center;font-variant-numeric:tabular-nums}.sl .tron{width:44px;height:44px}
+#quay{display:grid;gap:12px}#may{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;min-height:84px}#may .hinh{width:72px;height:72px}#may.chay .hinh svg{animation:lac .18s linear infinite alternate}@keyframes lac{from{transform:translateY(-6px) rotate(-8deg)}to{transform:translateY(6px) rotate(8deg)}}
+#may.xong .hinh{animation:nay .5s cubic-bezier(.3,1.8,.5,1)}@keyframes nay{from{transform:scale(.6)}}
+.coc{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.coc button{min-height:48px;display:grid;place-items:center;transition:transform .2s}.coc button:active{transform:scale(.85)}.coc .nuoc{transform:scaleY(0);transform-origin:50% 100%;transform-box:fill-box;transition:transform .45s cubic-bezier(.3,1.4,.5,1)}.coc .day .nuoc{transform:none}
+.do2{display:grid;gap:22px}.do2>div{display:grid;gap:8px}#mat{transition:fill .3s}
+/* hộp */
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:100%;max-width:640px;max-height:94dvh;height:94dvh;margin:auto auto 0;border-radius:26px 26px 0 0;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column;animation:len .35s cubic-bezier(.2,.9,.3,1)}@keyframes len{from{transform:translateY(60%)}}
+dialog::backdrop{background:#0a140dcc}
+@media(min-width:700px){dialog{margin:auto;border-radius:26px;height:min(780px,90dvh)}}
+.dau{display:flex;align-items:center;gap:10px;padding:14px 16px 8px}.dau h2{flex:1}
+.than{overflow-y:auto;padding:4px 16px 20px;display:grid;gap:14px;align-content:start;grid-auto-rows:max-content;flex:1;overscroll-behavior:contain}
+.cuoi{padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--mat);border-top:1px solid var(--ke);display:flex;gap:10px}.cuoi .nut{flex:1}
+#ct{display:grid;gap:18px}#ctdau{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center}#ctdau .hinh{width:104px;height:104px;border-width:3px;animation:nay .5s cubic-bezier(.3,1.8,.5,1)}
+.cot{display:grid;grid-template-columns:88px minmax(0,1fr) 74px;gap:10px;align-items:center}.cot .ong{height:12px}
+.ss{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ss>div{display:grid;justify-items:center;text-align:center;gap:6px}
+.ss2{display:grid;gap:3px}.ss2 .hai{display:grid;grid-template-columns:1fr 1fr;gap:4px}.ss2 .ong:first-child{transform:scaleX(-1)}
+.o2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}label{display:grid;gap:4px;font-size:15px;font-weight:500}
+#bao{position:fixed;z-index:60;left:12px;right:12px;margin:auto;width:fit-content;bottom:96px;translate:0 30px;opacity:0;pointer-events:none;background:#17261b;color:#fff;border-radius:99px;padding:10px 12px 10px 20px;display:flex;align-items:center;gap:12px;transition:.3s;font-size:15px}#bao.co{opacity:1;translate:0 0;pointer-events:auto}#bao button{white-space:nowrap;color:#f6c64a;font-weight:600;min-height:36px;padding:0 10px}
+.bay{position:fixed;z-index:70;pointer-events:none;width:52px;height:52px}
+/* thư viện */
+#ds{display:grid;gap:0 28px}@media(min-width:760px){#ds{grid-template-columns:1fr 1fr}#ds .mon{border-top:0;border-bottom:1px solid var(--ke)}}
+/* thực đơn */
+#thu{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}#thu button{display:grid;justify-items:center;padding:8px 0;min-height:60px;border-radius:16px;background:var(--mat);font-size:14px;transition:.2s}#thu b{font-size:17px}#thu [aria-pressed=true]{background:var(--la);color:#fff}
+#buas{display:grid;gap:14px}@media(min-width:760px){#buas{grid-template-columns:1fr 1fr;align-items:start}}
+/* tiến độ */
+.so{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}@media(min-width:760px){.so{grid-template-columns:repeat(4,minmax(0,1fr))}}.so b{display:block;font-size:30px;font-weight:650;line-height:1.2}
+#bieu svg{width:100%;height:280px;touch-action:pan-y}
+#chang{display:grid;gap:0}#chang li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;padding-bottom:20px;position:relative}#chang{list-style:none;margin:0;padding:0}#chang li::before{content:'';width:26px;height:26px;border-radius:50%;background:var(--lom);border:3px solid var(--ke)}#chang li:not(:last-child)::after{content:'';position:absolute;left:12px;top:30px;bottom:4px;width:3px;background:var(--ke);border-radius:9px}#chang .qua::before{background:var(--nut);border-color:var(--nut)}#chang .nay::before{background:var(--nghe);border-color:var(--nghe);animation:tho 2.4s infinite}@keyframes tho{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--nghe) 25%,transparent)}}
+@media(min-width:960px){#haicot{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}#nen{grid-template-columns:380px minmax(0,1fr);justify-items:start;align-items:center;gap:6px 44px}#nen #mam{grid-row:span 3;width:380px}#thuoc{justify-self:stretch}#loi{text-align:left;font-size:22px;line-height:1.45;align-self:end}#themto{justify-self:start}#bay{max-width:560px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,*::backdrop{animation:none!important;transition:none!important}}
+.o3{align-items:end}@media(min-width:760px){.o3{grid-template-columns:repeat(3,1fr)}}
+</style></head><body>
+<div id="khung">
+<nav id="menu" aria-label="Mục chính"></nav>
+<main>
+<header id="tren"><div class="trong">
+ <div id="ngayday"><button class="tron" id="truoc" aria-label="Ngày trước"></button><h1 id="tieude">Hôm nay</h1><button class="tron" id="lich" aria-label="Chọn ngày"></button><button class="tron" id="sau" aria-label="Ngày sau"></button></div>
+ <input type="date" id="chonngay" hidden aria-label="Ngày cần xem" style="margin-top:10px;color:#17261b;background:#fff;color-scheme:light">
+ <div id="bay"></div>
+ <div id="nen"><div id="mam"></div><p id="loi"></p><button class="nut" id="themto"></button><div class="the stack" id="thuoc"></div></div>
+</div></header>
+<div class="trong">
+<div class="note" id="khach" hidden style="margin-top:18px"><b>Bạn đang dùng thử</b>Món bạn ghi chỉ lưu trên máy này, không đụng tới sổ của chủ trang.<br><button class="nut nho phu" id="nhanso" hidden style="margin-top:10px;background:var(--mat)">Mình là chủ sổ này</button></div>
+<section class="muc co" id="v-hom-nay"><div id="haicot">
+ <div class="the stack" id="bua"></div>
+ <div class="stack"><div class="the" id="quay"></div><div class="the do2" id="chiso"></div><p class="sub" id="luu" role="status"></p></div>
+</div></section>
+<section class="muc" id="v-mon-an"></section>
+<section class="muc" id="v-thuc-don"></section>
+<section class="muc" id="v-tien-do"></section>
+<section class="muc" id="v-cam-nang"></section>
+</div></main></div>
+<dialog id="hop" aria-label="Thêm món"></dialog>
+<div id="bao" role="status"><span></span><button hidden>Hoàn tác</button></div>
+<script>{
+/* Món thêm 12/2026: [mã, tên, khẩu phần, gram, kcal, đạm, tinh bột, béo, a=thịt cá p=thực vật d=sữa trứng c=có cồn, purine ước mỗi phần, nhóm, vùng, nguồn u=USDA n=Nutrihome f=FitArchive, đường g, natri mg] */
+const DL=[
+["u58151180","Sushi cuộn California","6 miếng",180,169,5.3,33.1,1.2,"a",9,"mon","nhat","u",3.8,770],
+["u58151200","Sushi cuộn cá hồi","6 miếng",180,185,12.4,27.5,2.3,"a",66,"mon","nhat","u",1.7,630],
+["u58151220","Sushi cuộn cá ngừ","6 miếng",180,175,13.3,27.5,0.5,"a",72,"mon","nhat","u",1.7,616],
+["u58151210","Sushi cuộn tôm","6 miếng",180,180,12.6,28.3,1.0,"a",71,"mon","nhat","u",1.7,644],
+["u58151190","Sushi cuộn lươn","6 miếng",180,209,10.7,27.5,5.4,"a",39,"mon","nhat","u",1.7,617],
+["u58151170","Sushi cuộn bơ","6 miếng",180,167,3.2,31.7,2.6,"p",null,"mon","nhat","u",2.2,650],
+["u58151230","Sushi cuộn rau","6 miếng",132,123,2.4,23.2,1.9,"p",null,"mon","nhat","u",1.6,477],
+["u58151420","Nigiri cá hồi","2 miếng",70,75,6.2,9.4,1.2,"a",36,"mon","nhat","u",0.6,222],
+["u58151440","Nigiri cá ngừ","2 miếng",70,70,6.8,9.4,0.2,"a",39,"mon","nhat","u",0.6,214],
+["u58151430","Nigiri tôm","2 miếng",70,72,6.4,9.7,0.5,"a",39,"mon","nhat","u",0.6,230],
+["u58151450","Nigiri trứng","2 miếng",100,119,7.3,10.2,5.2,"d",0,"mon","nhat","u",0.7,338],
+["u58407056","Ramen thịt và trứng","1 tô",600,762,42.8,84.0,27.4,"a",76,"mon","nhat","u",2.5,1998],
+["u58407042","Ramen gà","1 tô",600,756,42.2,92.4,23.2,"a",117,"mon","nhat","u",2.6,2124],
+["u58407038","Ramen bò","1 tô",600,822,40.9,92.4,31.1,"a",96,"mon","nhat","u",2.6,2118],
+["u58407052","Ramen chay","1 tô",600,648,24.1,93.6,20.0,"p",null,"mon","nhat","u",3.2,2064],
+["u58407030","Mì gói nấu nước","1 tô",440,290,6.7,39.8,11.6,"p",null,"mon","a","u",1.3,1241],
+["u41601070","Súp miso đậu hũ","1 chén",245,59,5.4,5.6,2.1,"p",null,"sup","nhat","u",1.9,1144],
+["u27450150","Tempura cá, đậu hũ, rau","1 chén",63,112,2.5,2.9,10.1,"a",7,"mon","nhat","u",1.0,14],
+["u75440200","Tempura rau củ","1 đĩa nhỏ",90,215,3.4,18.4,14.2,"p",null,"mon","nhat","u",1.3,11],
+["u27145000","Gà sốt teriyaki","1 phần",150,244,38.5,2.4,8.9,"a",184,"mon","nhat","u",2.2,1084],
+["u27115100","Bò sốt teriyaki","1 phần",150,297,43.3,2.9,12.4,"a",177,"mon","nhat","u",2.6,776],
+["u27150410","Tôm sốt teriyaki","1 phần",150,180,32.4,5.0,2.3,"a",221,"mon","nhat","u",2.6,872],
+["u58150100","Bibimbap (cơm trộn Hàn Quốc)","1 tô",450,342,24.8,36.5,11.0,"a",54,"mon","han","u",6.8,1958],
+["u58150520","Tokbokki (bánh gạo cay)","1 phần",250,328,10.3,49.0,10.1,"a",12,"mon","han","u",3.8,495],
+["u75502520","Kimchi","1 chén nhỏ",75,11,0.8,1.8,0.4,"p",null,"rau","han","u",0.8,374],
+["u58137230","Pad Thái gà","1 đĩa",300,462,24.4,43.2,22.5,"a",70,"mon","thai","u",12.2,1152],
+["u58137240","Pad Thái hải sản","1 đĩa",300,441,20.5,45.0,20.5,"a",82,"mon","thai","u",12.6,1047],
+["u58137250","Pad Thái thịt","1 đĩa",300,480,24.5,44.1,23.8,"a",51,"mon","thai","u",12.5,1011],
+["u58137220","Pad Thái chay","1 đĩa",300,495,17.4,48.9,27.6,"p",null,"mon","thai","u",14.0,1032],
+["u56205101","Cháo trắng kiểu Hoa","1 tô",350,136,2.8,29.4,0.3,"p",null,"mon","hoa","u",0.1,819],
+["u58157330","Cháo trứng","1 tô",350,210,10.9,24.2,7.2,"d",0,"mon","hoa","u",0.2,746],
+["u58157300","Cháo thịt hoặc hải sản","1 tô",350,203,15.2,24.5,4.5,"a",46,"mon","hoa","u",0.0,861],
+["u24302010","Vịt quay Bắc Kinh","1 phần",100,154,5.3,6.5,11.8,"a",23,"mon","hoa","u",4.4,287],
+["u27120060","Heo xào chua ngọt","1 đĩa",200,520,17.8,51.0,27.2,"a",48,"mon","hoa","u",20.6,608],
+["u27146100","Gà xào chua ngọt","1 đĩa",200,500,20.2,47.8,25.2,"a",79,"mon","hoa","u",23.0,492],
+["u27150170","Tôm xào chua ngọt","1 đĩa",200,344,11.8,32.4,18.4,"a",64,"mon","hoa","u",16.9,694],
+["u27146350","Gà sốt cam","1 đĩa",200,524,29.0,45.0,25.4,"a",122,"mon","hoa","u",27.2,1106],
+["u27146360","Gà sốt mè","1 đĩa",200,586,28.6,53.8,28.4,"a",117,"mon","hoa","u",32.0,964],
+["u27445150","Gà Tả Tông Đường","1 đĩa",200,590,25.8,48.0,32.8,"a",105,"mon","hoa","u",23.2,870],
+["u27445220","Gà Cung Bảo","1 đĩa",200,258,19.5,13.7,14.0,"a",88,"mon","hoa","u",6.1,804],
+["u27415170","Bò Cung Bảo","1 đĩa",200,432,35.8,9.1,28.8,"a",144,"mon","hoa","u",2.9,350],
+["u27450470","Tôm Cung Bảo","1 đĩa",200,346,27.8,10.6,21.4,"a",186,"mon","hoa","u",2.9,420],
+["u27415110","Bò xào bông cải xanh","1 đĩa",200,320,20.8,10.2,21.2,"a",82,"mon","hoa","u",2.5,880],
+["u27415130","Bò Tứ Xuyên","1 đĩa",200,210,14.2,14.6,10.6,"a",53,"mon","hoa","u",4.8,818],
+["u75403200","Đậu que xào Tứ Xuyên","1 đĩa",150,159,3.8,12.6,10.4,"p",null,"rau","hoa","u",3.4,339],
+["u58136160","Mì xào mềm gà","1 đĩa",300,390,27.5,48.6,9.4,"a",79,"mon","hoa","u",6.3,1239],
+["u58136150","Mì xào mềm bò","1 đĩa",300,387,29.2,48.6,8.3,"a",73,"mon","hoa","u",6.3,1074],
+["u58136130","Mì xào mềm tôm","1 đĩa",300,363,25.7,48.6,6.6,"a",105,"mon","hoa","u",6.2,1089],
+["u58136120","Mì xào mềm chay","1 đĩa",300,363,14.3,60.6,7.1,"p",null,"mon","hoa","u",7.9,1290],
+["u58135110","Hủ tiếu xào kiểu Hoa","1 đĩa",300,306,21.3,34.5,8.2,"a",53,"mon","hoa","u",3.3,486],
+["u58150320","Cơm chiên gà","1 đĩa",300,519,21.8,82.8,11.0,"a",51,"mon","a","u",1.6,1077],
+["u58150510","Cơm chiên tôm","1 đĩa",300,498,20.0,83.4,8.9,"a",65,"mon","a","u",1.6,972],
+["u58150340","Cơm chiên bò","1 đĩa",300,534,23.6,82.8,12.2,"a",49,"mon","a","u",1.6,939],
+["u58150110","Cơm chiên trứng rau","1 đĩa",300,522,11.5,97.5,9.6,"d",0,"mon","a","u",1.9,1083],
+["u58112510","Sủi cảo hấp","6 cái",150,170,10.4,16.6,6.9,"a",32,"mon","hoa","u",3.4,552],
+["u58111110","Sủi cảo chiên","6 cái",150,288,13.1,21.0,16.6,"a",40,"mon","hoa","u",4.4,700],
+["u58123110","Bánh bao kẹp thịt","1 cái",100,273,11.2,39.8,7.6,"a",17,"mon","hoa","u",5.9,354],
+["u58110120","Chả giò kiểu Hoa, nhân tôm","1 cuốn",90,232,6.0,24.4,12.2,"a",17,"mon","hoa","u",4.6,396],
+["u58110110","Chả giò kiểu Hoa, chay","1 cuốn",90,243,5.1,27.0,12.7,"p",null,"mon","hoa","u",5.1,417],
+["u27146150","Cà ri gà","1 tô",300,321,19.4,19.6,19.4,"a",86,"mon","ando","u",7.7,1128],
+["u27146155","Cơm cà ri gà","1 đĩa",400,464,19.8,60.4,16.0,"a",72,"mon","ando","u",6.2,1296],
+["u27116110","Cơm cà ri bò","1 đĩa",400,476,22.4,60.4,16.2,"a",72,"mon","ando","u",6.2,1256],
+["u27150320","Cà ri cá","1 tô",300,279,14.8,20.0,16.3,"a",86,"mon","ando","u",7.7,1053],
+["u75440600","Cà ri rau củ","1 tô",300,258,4.8,26.4,15.8,"p",null,"mon","ando","u",9.5,1164],
+["u41311030","Cà ri đậu lăng","1 tô",240,266,8.8,29.5,13.6,"p",null,"mon","ando","u",7.7,919],
+["u27243100","Cơm Biryani gà","1 đĩa",300,312,21.5,40.8,7.1,"a",70,"mon","ando","u",5.6,483],
+["u27213010","Cơm Biryani thịt","1 đĩa",300,435,25.5,36.6,20.4,"a",74,"mon","ando","u",5.1,294],
+["u58124500","Samosa","1 cái",100,310,5.1,33.2,17.5,"p",null,"mon","ando","u",1.3,388],
+["u51108100","Bánh naan","1 cái",90,280,10.0,45.2,6.6,"p",null,"tinhbot","ando","u",3.3,457],
+["u27516010","Bánh mì kẹp gyro (doner)","1 cái",200,368,22.4,37.6,13.5,"a",56,"mon","tay","u",3.5,646],
+["u41901030","Bánh kẹp falafel","1 cái",215,570,13.4,58.0,31.8,"p",null,"mon","tay","u",6.4,772],
+["u41205070","Hummus (đậu gà nghiền)","2 muỗng",30,73,2.2,4.5,5.1,"p",null,"dau","tay","u",0.1,131],
+["u58175110","Salad tabbouleh","1 chén",160,203,2.6,15.4,15.5,"p",null,"rau","tay","u",2.1,792],
+["u27350020","Paella hải sản","1 đĩa",300,429,24.1,49.2,14.3,"a",111,"mon","tay","u",2.8,1827],
+["u58130014","Lasagna thịt bò","1 miếng",232,429,25.1,26.4,24.8,"a",56,"mon","tay","u",7.3,1081],
+["u58130310","Lasagna chay","1 miếng",227,295,14.8,31.3,12.1,"d",0,"mon","tay","u",9.6,645],
+["u58146321","Mì Ý sốt cà thịt bằm","1 đĩa",350,623,19.0,61.9,32.4,"a",40,"mon","tay","u",7.9,1340],
+["u58146221","Mì Ý sốt cà","1 đĩa",350,560,11.9,64.4,27.9,"p",null,"mon","tay","u",9.5,1354],
+["u58146381","Mì Ý sốt kem","1 đĩa",350,714,13.0,54.6,49.0,"d",0,"mon","tay","u",2.3,2020],
+["u58146441","Mì Ý sốt kem hải sản","1 đĩa",350,707,18.9,54.9,44.8,"a",60,"mon","tay","u",2.1,2002],
+["u58146421","Mì Ý sốt kem gà","1 đĩa",350,721,20.4,53.9,46.6,"a",54,"mon","tay","u",2.1,1964],
+["u58131520","Ravioli phô mai sốt cà","1 đĩa",250,245,9.9,38.0,5.8,"d",0,"mon","tay","u",9.0,615],
+["u58122220","Gnocchi khoai tây","1 đĩa",190,256,4.6,32.7,12.0,"p",null,"tinhbot","tay","u",1.9,530],
+["u58145110","Nui phô mai (mac and cheese)","1 đĩa",230,513,20.0,53.1,24.1,"d",0,"mon","tay","u",5.6,823],
+["u58106210","Pizza phô mai","1 miếng",107,285,12.2,35.6,10.4,"d",0,"mon","tay","u",3.8,578],
+["u58106540","Pizza pepperoni","1 miếng",110,310,12.9,35.2,13.1,"a",14,"mon","tay","u",3.6,682],
+["u58108010","Calzone thịt phô mai","1/2 cái",180,617,26.6,56.3,31.9,"a",45,"mon","tay","u",1.1,781],
+["u27510553","Hamburger bò","1 cái",100,263,13.3,29.6,10.2,"a",36,"mon","tay","u",6.0,487],
+["u27510172","Cheeseburger","1 cái",115,310,15.5,29.3,14.8,"a",38,"mon","tay","u",6.0,722],
+["u27510389","Burger Big Mac","1 cái",215,561,25.6,46.2,30.3,"a",63,"mon","tay","u",7.0,1043],
+["u27510387","Cheeseburger hai lớp","1 cái",155,437,25.1,27.9,25.1,"a",66,"mon","tay","u",6.4,956],
+["u27510232","Burger bò lớn có phô mai","1 cái",200,538,30.4,39.4,28.8,"a",89,"mon","tay","u",7.2,1182],
+["u27510615","Burger Whopper","1 cái",290,655,32.8,50.2,36.0,"a",94,"mon","tay","u",11.6,992],
+["u24198729","Gà viên chiên (nugget)","6 viên",96,295,15.3,14.3,19.6,"a",68,"mon","tay","u",0.1,570],
+["u27540132","Burger gà","1 cái",185,520,22.6,50.9,25.0,"a",71,"mon","tay","u",5.7,1056],
+["u24168000","Cánh gà sốt cay","4 cái",120,326,20.2,7.4,24.2,"a",94,"mon","tay","u",2.7,1010],
+["u24162200","Cánh gà quay","2 cái",70,180,16.4,0.4,12.6,"a",78,"dam","","u",0.4,405],
+["u27510950","Sandwich Reuben","1 cái",200,564,20.0,32.8,38.8,"a",50,"mon","tay","u",7.0,1376],
+["u27540127","Sandwich club","1 cái",250,585,40.0,46.0,26.5,"a",122,"mon","tay","u",6.2,2035],
+["u27520260","Sandwich giăm bông phô mai","1 cái",200,420,29.2,39.4,16.1,"a",55,"mon","tay","u",5.0,1488],
+["u27550720","Sandwich cá ngừ","1 cái",180,392,17.7,32.9,21.2,"a",69,"mon","tay","u",5.7,772],
+["u14640000","Sandwich phô mai","1 cái",110,327,13.8,35.1,14.6,"d",0,"mon","tay","u",5.6,938],
+["u27564000","Hot dog","1 cái",110,326,11.9,26.1,19.1,"a",21,"mon","tay","u",4.3,749],
+["u34001430","Croissant kẹp trứng giăm bông","1 cái",155,440,19.1,29.1,27.6,"a",23,"mon","tay","u",7.7,763],
+["u32101500","Trứng Benedict","1 phần",220,634,30.4,18.7,48.6,"a",30,"mon","tay","u",2.6,1030],
+["u58102010","Taco bò","2 cái",200,498,31.0,30.6,27.8,"a",82,"mon","tay","u",0.7,750],
+["u58102210","Taco cá","2 cái",200,550,23.2,46.0,30.6,"a",89,"mon","tay","u",0.9,894],
+["u58102340","Burrito bò","1 cái",300,675,32.4,78.0,24.9,"a",64,"mon","tay","u",4.8,1395],
+["u58102540","Burrito gà","1 cái",300,627,33.3,78.0,19.4,"a",78,"mon","tay","u",4.8,1398],
+["u58102780","Cơm tô burrito gà","1 tô",400,580,52.0,42.4,21.8,"a",163,"mon","tay","u",0.9,1244],
+["u58104740","Quesadilla gà","1 cái",180,517,25.9,49.1,23.4,"a",63,"mon","tay","u",3.9,1082],
+["u58104710","Quesadilla phô mai","1 cái",150,474,20.1,42.9,24.3,"d",0,"mon","tay","u",3.6,1014],
+["u58102830","Enchilada gà","2 cái",240,427,24.0,35.0,21.6,"a",71,"mon","tay","u",1.9,1102],
+["u58104105","Nachos phô mai","1 phần",150,398,11.4,35.7,23.7,"d",0,"anvat","tay","u",0.6,732],
+["u63409010","Guacamole (bơ nghiền)","1/4 chén",60,93,1.2,5.1,8.5,"p",null,"rau","tay","u",0.4,206],
+["u27212350","Bò Stroganoff với mì","1 đĩa",300,387,23.3,27.0,20.4,"a",61,"mon","tay","u",3.0,948],
+["u27111200","Bò hầm vang đỏ","1 tô",300,444,55.5,12.6,18.0,"a",223,"mon","tay","u",4.3,1107],
+["u27111406","Chili bò đậu","1 tô",250,295,24.5,25.5,10.8,"a",55,"mon","tay","u",3.7,850],
+["u27113300","Thịt viên Thụy Điển sốt kem","1 phần",200,340,25.0,12.6,20.6,"a",98,"mon","tay","u",4.9,1074],
+["u27120030","Heo xé sốt BBQ","1 phần",150,339,26.4,18.3,17.0,"a",87,"mon","tay","u",15.0,904],
+["u22701000","Sườn heo nướng kiểu Tây","1 phần",120,305,19.4,14.5,18.1,"a",64,"mon","tay","u",11.9,814],
+["u27146250","Gà cordon bleu","1 phần",200,420,45.2,18.6,18.3,"a",168,"mon","tay","u",1.3,1178],
+["u27146300","Gà parmigiana","1 phần",200,348,32.4,16.6,16.7,"a",119,"mon","tay","u",3.4,828],
+["u27347100","Bánh nướng nhân gà","1 cái",250,638,23.1,60.0,33.8,"a",70,"mon","tay","u",8.3,938],
+["u27214100","Meatloaf (bò xay nướng)","1 miếng",115,229,20.1,8.3,12.3,"a",80,"mon","tay","u",2.1,478],
+["u27150230","Tôm sốt bơ tỏi","1 phần",150,288,23.1,3.4,19.5,"a",158,"mon","tay","u",0.2,252],
+["u26213140","Mực chiên giòn","1 đĩa",120,281,16.6,16.9,15.8,"a",137,"mon","tay","u",0.2,452],
+["u27250040","Bánh cua chiên","1 cái",60,128,8.6,2.7,9.0,"a",61,"mon","tay","u",0.4,258],
+["u26100270","Cá tẩm bột chiên","4 thanh",112,310,12.3,24.3,18.1,"a",67,"mon","tay","u",1.8,450],
+["u27151030","Ceviche (cá trộn chanh)","1 chén",250,158,26.2,8.9,1.9,"a",166,"mon","tay","u",3.4,372],
+["u26137123","Cá hồi áp chảo","1 miếng",120,311,31.1,0.0,19.8,"a",202,"ca","","u",0.0,346],
+["u26137100","Sashimi cá hồi","100 g",100,188,20.4,0.0,11.2,"a",133,"ca","nhat","u",0.0,63],
+["u26153100","Sashimi cá ngừ","100 g",100,109,24.4,0.0,0.5,"a",159,"ca","nhat","u",0.0,45],
+["u26137190","Cá hồi xông khói","3 lát",60,70,11.0,0.0,2.6,"a",71,"ca","tay","u",0.0,403],
+["u26151120","Cá hồi vân nướng","100 g",100,216,24.8,0.0,12.2,"a",161,"ca","","u",0.0,279],
+["u26109120","Cá tuyết nướng","100 g",100,126,19.0,0.0,5.0,"a",123,"ca","","u",0.0,351],
+["u26311110","Tôm hùm luộc","100 g",100,97,20.9,0.0,0.9,"a",144,"ca","","u",0.0,535],
+["u26313110","Vẹm xanh hấp","100 g",100,109,15.1,4.7,2.8,"a",162,"ca","","u",0.0,362],
+["u26317120","Sò điệp nướng","100 g",100,126,15.0,4.0,5.1,"a",162,"ca","","u",0.0,415],
+["u26315120","Hàu nướng","100 g",100,104,7.1,3.4,6.7,"a",75,"ca","","u",0.8,321],
+["u26309160","Tôm càng đất luộc","100 g",100,97,20.2,0.0,1.2,"a",139,"ca","","u",0.0,73],
+["u26203110","Đùi ếch","100 g",100,220,14.4,11.7,12.4,"a",65,"dam","","u",0.2,387],
+["u24403100","Chim cút nướng","1 con",80,181,20.0,0.0,11.2,"a",96,"dam","","u",0.0,171],
+["u22708020","Ba chỉ nướng","100 g",100,404,26.6,0.0,32.2,"a",93,"dam","","u",0.0,448],
+["u22210300","Thăn heo nướng","100 g",100,134,24.6,0.1,3.4,"a",86,"dam","","u",0.0,339],
+["u22101020","Sườn cốt lết nướng, bỏ mỡ","1 miếng",110,188,30.8,0.0,6.5,"a",108,"dam","","u",0.0,392],
+["u22707010","Chân giò heo","100 g",100,236,21.8,0.0,15.9,"a",76,"dam","","u",0.0,380],
+["u22600100","Thịt xông khói","3 lát",24,116,9.0,0.5,8.6,"a",31,"dam","tay","u",0.4,422],
+["u25221405","Xúc xích heo","1 cây",50,162,9.2,0.7,13.6,"a",32,"dam","tay","u",0.5,407],
+["u25220710","Xúc xích chorizo","1 cây",60,205,11.6,1.6,16.9,"a",40,"dam","tay","u",0.0,590],
+["u25221500","Salami","4 lát",40,151,8.4,0.3,12.6,"a",29,"dam","tay","u",0.1,704],
+["u21602100","Khô bò miếng","30 g",30,123,10.0,3.3,7.7,"a",40,"dam","","u",2.7,534],
+["u23101000","Sườn cừu nướng","100 g",100,264,27.4,0.0,16.3,"a",112,"dam","tay","u",0.0,387],
+["u24201000","Gà tây quay","100 g",100,139,28.8,0.0,2.1,"a",138,"dam","tay","u",0.0,467],
+["u31201000","Trứng vịt","1 quả",70,157,8.4,1.0,13.0,"d",0,"dam","","u",0.6,185],
+["u31108010","Lòng trắng trứng","3 lòng trắng",100,52,10.7,2.4,0.0,"d",0,"dam","","u",0.7,166],
+["u32130080","Trứng ốp cuộn kiểu Tây","2 trứng",110,211,12.8,1.0,17.4,"d",0,"dam","tay","u",0.2,251],
+["u75607060","Súp kem nấm","1 chén",250,185,5.2,14.2,11.9,"p",null,"sup","tay","u",4.3,605],
+["u73502000","Súp bí đỏ","1 chén",250,180,2.8,17.2,11.8,"p",null,"sup","tay","u",5.2,602],
+["u74601000","Súp cà chua","1 chén",250,48,1.6,9.1,1.0,"p",null,"sup","tay","u",5.0,610],
+["u75651000","Súp minestrone","1 chén",250,100,4.3,18.2,1.2,"p",null,"sup","tay","u",2.6,602],
+["u28355110","Súp kem nghêu","1 chén",250,232,7.8,23.1,12.0,"a",39,"sup","tay","u",2.4,618],
+["u58403040","Súp gà mì","1 chén",250,132,9.6,15.5,3.5,"a",28,"sup","tay","u",2.0,620],
+["u75608100","Súp hành kiểu Pháp","1 chén",250,270,13.6,29.5,11.2,"d",0,"sup","tay","u",6.2,945],
+["u41603010","Súp đậu lăng","1 chén",250,150,9.5,25.5,1.7,"p",null,"sup","tay","u",4.3,610],
+["u75601100","Súp củ dền borscht","1 chén",250,50,1.3,9.8,0.9,"p",null,"sup","tay","u",5.6,612],
+["u72302100","Súp bông cải phô mai","1 chén",250,205,10.6,15.2,11.3,"d",0,"sup","tay","u",2.6,822],
+["u72116150","Salad Caesar, chưa sốt","1 đĩa",150,116,6.0,11.2,5.1,"d",0,"rau","tay","u",1.8,357],
+["u75146000","Salad Hy Lạp, chưa sốt","1 đĩa",200,96,5.5,8.7,4.5,"d",0,"rau","tay","u",2.9,492],
+["u75148010","Salad Cobb, chưa sốt","1 đĩa",300,279,33.9,7.9,13.0,"a",96,"rau","tay","u",3.3,477],
+["u75141000","Bắp cải trộn sốt (coleslaw)","1 chén",150,176,1.4,15.6,12.0,"p",null,"rau","tay","u",11.2,420],
+["u71600950","Salad khoai tây trứng","1 chén",250,438,7.6,38.5,28.5,"d",0,"rau","tay","u",4.5,832],
+["u27450060","Salad cá ngừ mayonnaise","1 chén",200,388,20.2,5.8,31.6,"a",128,"mon","tay","u",4.1,836],
+["u83102000","Sốt Caesar","2 muỗng",30,163,0.7,1.0,17.3,"p",null,"giavi","tay","u",0.8,363],
+["u83107000","Sốt mayonnaise","1 muỗng",15,102,0.1,0.1,11.2,"p",null,"giavi","tay","u",0.1,95],
+["u74401010","Tương cà","1 muỗng",17,19,0.2,4.6,0.1,"p",null,"giavi","tay","u",3.7,158],
+["u71401030","Khoai tây chiên tiệm","1 phần vừa",117,365,4.0,48.4,17.2,"p",null,"anvat","tay","u",0.4,246],
+["u71404010","Hash brown","1 miếng",55,150,1.4,15.9,9.4,"p",null,"anvat","tay","u",0.3,311],
+["u71501000","Khoai tây nghiền","1 chén",250,285,5.4,44.0,10.2,"p",null,"tinhbot","tay","u",5.3,525],
+["u71508001","Khoai tây nướng cả vỏ","1 củ",170,158,4.2,35.7,0.2,"p",null,"tinhbot","tay","u",2.0,316],
+["u56130000","Mì Ý luộc","1 chén",140,220,8.1,43.0,1.3,"p",null,"tinhbot","tay","u",0.8,325],
+["u56204005","Hạt quinoa nấu","1 chén",170,204,7.4,36.0,3.2,"p",null,"tinhbot","tay","u",1.5,277],
+["u56203056","Cháo yến mạch nấu nước","1 chén",240,154,5.3,27.4,2.6,"p",null,"tinhbot","tay","u",0.4,168],
+["u51300110","Bánh mì nguyên cám","1 lát",32,81,3.9,13.8,1.1,"p",null,"tinhbot","tay","u",1.4,138],
+["u51121015","Bánh mì bơ tỏi","1 lát",45,157,3.8,18.7,7.5,"p",null,"tinhbot","tay","u",1.7,279],
+["u51180010","Bánh bagel","1 cái",105,277,11.1,55.0,1.4,"p",null,"tinhbot","tay","u",8.9,443],
+["u51166000","Bánh sừng bò (croissant)","1 cái",57,231,4.7,26.1,12.0,"p",null,"anvat","tay","u",6.4,171],
+["u55101000","Pancake","2 cái",80,226,5.9,28.2,9.7,"d",0,"anvat","tay","u",5.6,406],
+["u55201000","Bánh waffle","1 cái",75,280,6.5,31.1,14.1,"d",0,"anvat","tay","u",6.2,448],
+["u55301000","Bánh mì nướng kiểu Pháp","2 lát",130,355,13.5,42.0,14.8,"d",0,"anvat","tay","u",13.1,393],
+["u57134000","Ngũ cốc corn flakes","1 chén",28,102,1.8,22.3,0.4,"p",null,"tinhbot","tay","u",2.6,197],
+["u57227000","Granola","1/2 chén",55,231,5.4,37.1,7.2,"p",null,"tinhbot","tay","u",12.2,89],
+["u52302010","Muffin trái cây","1 cái",113,424,5.1,59.9,18.2,"d",0,"anvat","tay","u",35.6,380],
+["u53521110","Donut","1 cái",60,253,3.7,28.7,13.6,"p",null,"anvat","tay","u",13.7,190],
+["u53520160","Donut sô-cô-la","1 cái",70,289,3.8,35.7,15.9,"p",null,"anvat","tay","u",17.5,272],
+["u53520200","Churros","2 cái",52,218,3.1,25.4,11.5,"p",null,"anvat","tay","u",12.2,161],
+["u53510100","Bánh Danish trái cây","1 cái",71,263,3.8,33.9,13.1,"p",null,"anvat","tay","u",19.5,316],
+["u13252600","Tiramisu","1 miếng",120,424,6.8,35.3,28.7,"d",0,"anvat","tay","u",22.4,208],
+["u53104500","Cheesecake","1 miếng",125,499,6.6,43.5,33.1,"d",0,"anvat","tay","u",33.2,346],
+["u53116520","Bánh red velvet","1 miếng",100,355,2.8,54.4,14.6,"d",0,"anvat","tay","u",40.2,296],
+["u53104260","Bánh cà rốt","1 miếng",100,374,2.5,51.8,17.5,"d",0,"anvat","tay","u",38.5,288],
+["u53118100","Bánh bông lan","1 miếng",60,174,3.2,36.6,1.6,"d",0,"anvat","","u",22.0,374],
+["u53301000","Bánh táo nướng","1 miếng",130,385,3.5,48.9,19.9,"p",null,"anvat","tay","u",20.7,282],
+["u53206000","Bánh quy sô-cô-la chip","2 cái",32,157,1.6,20.9,7.9,"p",null,"anvat","tay","u",10.5,100],
+["u53204000","Brownie","1 miếng",50,202,2.4,31.9,8.2,"p",null,"anvat","tay","u",18.3,143],
+["u13210370","Crème brûlée","1 phần",120,136,4.9,21.4,3.4,"d",0,"anvat","tay","u",21.5,89],
+["u13210410","Pudding gạo","1/2 chén",130,140,4.2,23.9,2.8,"d",0,"anvat","tay","u",15.1,126],
+["u13110100","Kem vani","1 viên",66,137,2.3,15.6,7.3,"d",0,"anvat","tay","u",14.0,53],
+["u13110110","Kem sô-cô-la","1 viên",66,143,2.5,18.6,7.3,"d",0,"anvat","tay","u",16.8,50],
+["u13110460","Gelato","1 viên",75,187,2.6,16.7,12.1,"d",0,"anvat","tay","u",15.5,46],
+["u13150000","Kem trái cây (sherbet)","1 viên",74,107,0.8,22.5,1.5,"p",null,"anvat","tay","u",18.0,34],
+["u54403001","Bắp rang","3 chén",33,171,3.0,18.2,10.1,"p",null,"anvat","tay","u",0.2,252],
+["u71200100","Snack khoai tây","1 gói nhỏ",28,149,1.8,15.1,9.5,"p",null,"anvat","tay","u",0.1,148],
+["u53452120","Bánh trung thu nướng","1/4 cái",45,153,3.1,30.6,2.0,"p",null,"anvat","a","u",16.4,39],
+["u14104100","Phô mai Cheddar","1 lát",28,115,6.5,0.7,9.5,"d",0,"sua","tay","u",0.1,183],
+["u14107010","Phô mai Mozzarella","30 g",30,89,7.1,1.3,6.1,"d",0,"sua","tay","u",0.5,210],
+["u14104400","Phô mai Feta","30 g",30,82,5.9,1.7,5.7,"d",0,"sua","tay","u",0.5,309],
+["u14108020","Phô mai Parmesan","10 g",10,41,3.0,0.8,2.9,"d",0,"sua","tay","u",0.0,140],
+["u14200100","Phô mai cottage","1/2 chén",110,90,12.1,4.7,2.5,"d",0,"sua","tay","u",4.5,353],
+["u11411390","Sữa chua Hy Lạp không đường","1 hũ",170,114,17.3,6.1,2.3,"d",0,"sua","tay","u",5.5,61],
+["u11411420","Sữa chua Hy Lạp tách béo","1 hũ",170,100,17.5,6.2,0.6,"d",0,"sua","tay","u",5.6,61],
+["u11115400","Kefir","1 ly",240,125,8.6,18.0,2.3,"d",0,"sua","tay","u",16.6,91],
+["u81100500","Bơ lạt","1 muỗng",14,104,0.1,0.0,11.5,"p",null,"giavi","tay","u",0.1,73],
+["u95201200","Bột whey","1 muỗng",32,123,21.3,5.8,1.6,"d",0,"sua","tay","u",1.6,123],
+["u11350020","Sữa hạnh nhân không đường","1 ly",240,36,1.3,0.8,2.9,"p",null,"uong","tay","u",0.0,144],
+["u11360200","Sữa yến mạch","1 ly",240,108,1.6,12.9,5.6,"p",null,"uong","tay","u",4.9,103],
+["u41420020","Đậu nành Nhật luộc","1 chén",155,217,17.8,13.4,11.7,"p",null,"dau","nhat","u",3.3,197],
+["u41301990","Đậu gà nấu","1/2 chén",90,190,7.4,22.9,8.0,"p",null,"dau","tay","u",4.0,200],
+["u41304970","Đậu lăng nấu","1/2 chén",100,166,8.4,18.7,6.9,"p",null,"dau","tay","u",1.7,218],
+["u41101990","Đậu đen nấu","1/2 chén",90,163,7.4,19.8,6.3,"p",null,"dau","","u",0.3,195],
+["u41105990","Đậu thận đỏ nấu","1/2 chén",90,159,7.3,19.1,6.3,"p",null,"dau","tay","u",0.3,196],
+["u42116000","Hạt óc chó","1 nắm",28,204,4.1,3.1,19.5,"p",null,"dau","tay","u",0.7,0],
+["u42114130","Hạt dẻ cười","1 nắm",28,160,5.9,7.9,12.8,"p",null,"dau","tay","u",2.2,2],
+["u43108010","Hạt chia","1 muỗng",12,58,2.0,5.1,3.7,"p",null,"dau","tay","u",0.2,2],
+["u43102400","Hạt hướng dương","1 nắm",28,163,5.4,6.7,13.9,"p",null,"dau","","u",0.8,1],
+["u42202000","Bơ đậu phộng","1 muỗng",16,96,3.6,3.6,8.2,"p",null,"dau","tay","u",1.7,68],
+["u63101000","Táo Tây cả vỏ","1 quả",180,110,0.3,26.6,0.3,"p",null,"traicay","","u",21.8,0],
+["u63223020","Dâu tây","1 chén",150,54,1.0,11.9,0.3,"p",null,"traicay","","u",7.3,0],
+["u63203010","Việt quất","1 chén",145,93,1.0,21.2,0.4,"p",null,"traicay","","u",13.6,0],
+["u63115010","Cherry","1 chén",140,99,1.5,22.7,0.3,"p",null,"traicay","","u",19.5,0],
+["u63123000","Nho","1 chén",150,124,1.4,29.1,0.3,"p",null,"traicay","","u",25.0,8],
+["u63126500","Kiwi","1 quả",75,48,0.8,10.5,0.3,"p",null,"traicay","","u",6.7,4],
+["u63141010","Dứa (thơm)","1 chén",165,99,0.8,23.3,0.3,"p",null,"traicay","","u",18.8,0],
+["u63137010","Lê","1 quả",180,106,0.7,27.4,0.3,"p",null,"traicay","","u",17.5,5],
+["u63135010","Đào","1 quả",150,69,1.4,15.1,0.4,"p",null,"traicay","","u",12.6,20],
+["u63109010","Dưa lưới","1 chén",160,61,1.3,13.1,0.3,"p",null,"traicay","","u",12.6,48],
+["u63126510","Vải tươi","10 quả",95,63,0.8,15.7,0.4,"p",null,"traicay","","u",14.4,1],
+["u63145010","Lựu","1/2 quả",140,116,2.3,26.2,1.6,"p",null,"traicay","","u",19.2,4],
+["u63139010","Hồng giòn","1 quả",168,118,1.0,31.2,0.3,"p",null,"traicay","","u",21.0,2],
+["u73101010","Cà rốt sống","1 củ",75,33,0.7,7.3,0.2,"p",null,"rau","","u",3.6,56],
+["u73102211","Cà rốt luộc","1 chén",155,78,1.5,16.6,0.6,"p",null,"rau","","u",7.6,327],
+["u73201020","Bí đỏ nấu","1 chén",245,127,2.6,16.6,7.0,"p",null,"rau","","u",7.1,321],
+["u75217010","Cà tím luộc","1 chén",100,27,1.1,6.3,0.2,"p",null,"rau","","u",3.8,127],
+["u75220011","Đậu bắp luộc","1 chén",160,56,3.3,12.8,0.3,"p",null,"rau","","u",2.5,211],
+["u75205021","Đậu que luộc","1 chén",135,57,2.8,10.4,0.4,"p",null,"rau","","u",3.3,163],
+["u75113000","Xà lách","1 đĩa",70,14,0.6,2.6,0.1,"p",null,"rau","","u",0.8,16],
+["u72119190","Cải xoăn kale","1 đĩa",60,26,1.8,2.7,0.9,"p",null,"rau","tay","u",0.5,32],
+["u75102500","Củ dền sống","1 củ",80,34,1.3,7.6,0.1,"p",null,"rau","tay","u",5.4,62],
+["u75109000","Cần tây","2 cọng",80,14,0.4,2.7,0.1,"p",null,"rau","tay","u",1.1,78],
+["u75122100","Ớt chuông","1 quả",120,28,0.9,5.7,0.1,"p",null,"rau","","u",2.9,0],
+["u75115000","Nấm mỡ sống","1 chén",70,22,2.0,2.9,0.2,"p",null,"rau","","u",1.4,4],
+["u75109600","Bắp Mỹ","1 trái",100,86,3.3,18.7,1.4,"p",null,"tinhbot","","u",6.3,15],
+["u92101900","Latte","1 ly",350,150,9.8,15.2,5.6,"d",0,"uong","tay","u",14.2,122],
+["u92161000","Cappuccino","1 ly",240,65,4.1,6.6,2.4,"d",0,"uong","tay","u",5.9,55],
+["u92101904","Latte có si-rô","1 ly",350,192,9.5,26.2,5.5,"d",0,"uong","tay","u",25.3,119],
+["u92101610","Espresso","1 tách",60,5,0.1,1.0,0.1,"p",null,"uong","tay","u",0.0,8],
+["u92101925","Cà phê đá xay kem","1 ly",400,332,6.3,51.6,11.1,"d",0,"uong","tay","u",50.4,84],
+["u11512005","Ca cao nóng","1 ly",240,173,4.4,33.4,2.5,"d",0,"uong","tay","u",28.8,158],
+["u92308000","Trà đá có đường","1 ly",350,112,0.0,27.8,0.1,"p",null,"uong","","u",26.9,10],
+["u92306800","Trà nóng pha sữa","1 ly",240,122,3.8,21.5,2.5,"d",0,"uong","ando","u",20.9,48],
+["u92510960","Nước chanh đóng chai","1 ly",250,62,0.0,16.4,0.2,"p",null,"uong","tay","u",16.2,30],
+["u64104010","Nước ép táo","1 ly",250,120,0.2,28.2,0.6,"p",null,"uong","tay","u",25.2,12],
+["u74301100","Nước ép cà chua","1 ly",240,55,2.1,10.4,0.7,"p",null,"uong","tay","u",6.2,566],
+["u11553110","Sinh tố trái cây với sữa","1 ly",350,231,8.1,42.0,3.9,"d",0,"uong","tay","u",31.2,98],
+["u64134015","Sinh tố trái cây không sữa","1 ly",350,189,2.1,44.4,1.2,"p",null,"uong","tay","u",30.7,7],
+["u11541110","Milkshake sô-cô-la","1 ly",350,420,12.1,47.2,21.5,"d",0,"uong","tay","u",44.1,182],
+["u95321000","Nước thể thao","1 chai",500,130,0.0,32.1,0.0,"p",null,"uong","tay","u",26.2,195],
+["u95310600","Nước tăng lực Red Bull","1 lon",250,108,1.2,25.5,0.0,"p",null,"uong","tay","u",25.5,98],
+["u92410610","Nước gừng có ga","1 lon",330,112,0.0,28.9,0.0,"p",null,"uong","tay","u",29.4,23],
+["u92410510","Nước ngọt vị trái cây","1 lon",330,132,0.2,33.3,0.1,"p",null,"uong","tay","u",29.6,30],
+["u93401020","Rượu vang trắng","1 ly",150,123,0.1,3.9,0.0,"c",0,"uong","tay","u",1.4,8],
+["u93102000","Bia nhẹ","1 lon",330,96,0.8,5.4,0.0,"c",28,"uong","tay","u",0.3,13],
+["u93301100","Margarita","1 ly",240,293,0.2,38.6,0.2,"c",0,"uong","tay","u",38.6,490],
+["u93301125","Mojito","1 ly",240,146,0.2,5.9,0.1,"c",0,"uong","tay","u",4.4,36],
+["u93301060","Gin tonic","1 ly",240,202,0.0,15.8,0.0,"c",0,"uong","tay","u",15.8,22],
+["nbanh-bao-nhan-thit","Bánh bao nhân thịt","1 cái",null,328,16.1,48.1,7.9,"a",26,"mon","vn","n",null,null],
+["nbanh-bao-chay","Bánh bao chay","2 cái",null,220,10.5,34.0,4.7,"p",null,"mon","vn","n",null,null],
+["nbanh-bao-cade","Bánh bao cadé","1 cái",null,209,5.2,37.9,4.1,"d",0,"anvat","vn","n",null,null],
+["nbanh-beo","Bánh bèo","1 đĩa",null,358,13.3,44.9,13.9,"a",40,"mon","vn","n",null,null],
+["nbanh-beo-thap-cam","Bánh bèo thập cẩm","1 đĩa",null,609,15.6,88.0,21.6,"a",35,"mon","vn","n",null,null],
+["nbanh-bo","Bánh bò","2 cái",null,100,1.1,13.8,4.5,"p",null,"anvat","vn","n",null,null],
+["nbanh-bot-loc","Bánh bột lọc","1 đĩa",null,485,13.2,62.7,20.2,"a",40,"mon","vn","n",null,null],
+["nbanh-chung","Bánh chưng","1 cái",null,408,14.9,74.7,5.5,"a",12,"mon","vn","n",null,null],
+["nbanh-tet-nhan-man","Bánh tét nhân mặn","1 khoanh lớn",null,408,14.9,74.7,5.5,"a",12,"mon","vn","n",null,null],
+["nbanh-tet-nhan-chuoi","Bánh tét nhân chuối","1 cái",null,304,6.2,67.2,1.2,"p",null,"anvat","vn","n",null,null],
+["nbanh-chuoi-nuong","Bánh chuối nướng","1 miếng",null,506,4.3,90.9,13.9,"p",null,"anvat","vn","n",null,null],
+["nbanh-chuoi-chien","Bánh chuối chiên","1 cái lớn",null,139,1.0,11.5,9.9,"p",null,"anvat","vn","n",null,null],
+["nbanh-cuon","Bánh cuốn","1 đĩa",null,590,25.7,64.3,25.6,"a",58,"mon","vn","n",null,null],
+["nbanh-uot-cha","Bánh ướt chả","1 đĩa",null,749,22.9,120.9,19.3,"a",28,"mon","vn","n",null,null],
+["nbanh-da-lon","Bánh da lợn","1 miếng",null,364,3.6,60.6,11.9,"p",null,"anvat","vn","n",null,null],
+["nbanh-dau-xanh-nuong","Bánh đậu xanh nướng","1 miếng",null,405,13.6,62.4,11.2,"p",null,"anvat","vn","n",null,null],
+["nbanh-duc","Bánh đúc","100 g",null,52,0.9,11.3,0.3,"p",null,"tinhbot","vn","n",null,null],
+["nbanh-gio","Bánh giò","1 cái",null,215,9.3,28.5,7.1,"a",20,"mon","vn","n",null,null],
+["nbanh-it-nhan-dau","Bánh ít nhân đậu","1 cái",null,257,6.6,53.4,1.9,"p",null,"anvat","vn","n",null,null],
+["nbanh-it-nhan-dua","Bánh ít nhân dừa","1 cái",null,261,3.5,50.3,5.1,"p",null,"anvat","vn","n",null,null],
+["nbanh-khoai-mi-nuong","Bánh khoai mì nướng","1 miếng",null,392,2.8,62.5,14.5,"p",null,"anvat","vn","n",null,null],
+["nbanh-khot","Bánh khọt","1 đĩa 5 cái",null,154,5.8,16.8,7.1,"a",22,"mon","vn","n",null,null],
+["nbanh-patechaud-pate-so","Bánh patechaud (pate sô)","1 cái",null,373,10.5,37.3,20.2,"a",18,"anvat","vn","n",null,null],
+["nbanh-su-kem","Bánh su kem","1 cái",null,112,2.4,9.5,7.2,"d",0,"anvat","vn","n",null,null],
+["nbanh-tieu","Bánh tiêu","1 cái lớn",null,132,1.9,13.5,7.8,"p",null,"anvat","vn","n",null,null],
+["ngio-chao-quay","Giò cháo quẩy","1 cái đôi",null,117,3.2,16.3,4.3,"p",null,"anvat","vn","n",null,null],
+["nbanh-trang-tron","Bánh tráng trộn","100 g",null,300,5.0,32.5,16.3,"a",4,"anvat","vn","n",null,null],
+["nbanh-phong-tom","Bánh phồng tôm","1 đĩa 5 cái",null,169,0.4,8.5,14.8,"p",null,"anvat","vn","n",null,null],
+["nbanh-hoi-tuoi","Bánh hỏi tươi","100 g",null,112,2.3,25.0,0.3,"p",null,"tinhbot","vn","n",null,null],
+["nbot-chien","Bột chiên","1 đĩa",null,443,13.2,39.5,25.8,"d",0,"mon","vn","n",null,null],
+["nbanh-mi-sandwich","Bánh mì sandwich","1 lát vuông",null,88,2.6,16.8,1.2,"p",null,"tinhbot","vn","n",null,null],
+["nbanh-mi-ca-hop","Bánh mì cá hộp","1 ổ",null,399,15.1,53.8,13.7,"a",49,"mon","vn","n",null,null],
+["nbanh-mi-cha-bong","Bánh mì chà bông","1 ổ",null,332,18.4,53.7,4.8,"a",35,"mon","vn","n",null,null],
+["nbanh-mi-ngot","Bánh mì ngọt","1 ổ",null,303,9.5,55.3,4.9,"p",null,"anvat","vn","n",null,null],
+["nche-bap","Chè bắp","1 chén",null,352,4.7,60.5,10.1,"p",null,"anvat","vn","n",null,null],
+["nche-chuoi-chung","Chè chuối chưng","1 chén",null,333,3.5,55.7,10.7,"p",null,"anvat","vn","n",null,null],
+["nche-dau-den","Chè đậu đen","1 ly",null,419,13.0,69.8,9.8,"p",null,"anvat","vn","n",null,null],
+["nche-dau-trang","Chè đậu trắng","1 ly",null,412,12.0,68.8,9.9,"p",null,"anvat","vn","n",null,null],
+["nche-nep-khoai-mon","Chè nếp khoai môn","1 chén",null,385,4.7,66.8,11.0,"p",null,"anvat","vn","n",null,null],
+["nche-tao-xon","Chè táo xọn","1 chén",null,310,7.4,48.6,9.6,"p",null,"anvat","vn","n",null,null],
+["nche-thach-nhan","Chè thạch nhãn","1 ly",null,198,2.2,47.2,0.1,"p",null,"anvat","vn","n",null,null],
+["nche-thung","Chè thưng","1 chén",null,329,7.1,48.4,11.9,"p",null,"anvat","vn","n",null,null],
+["nche-troi-nuoc","Chè trôi nước","1 chén",null,513,11.7,89.6,12.0,"p",null,"anvat","vn","n",null,null],
+["nsam-bo-luong","Sâm bổ lượng","1 ly",null,268,6.4,59.5,0.5,"p",null,"anvat","vn","n",null,null],
+["ntao-pho-nuoc-duong","Tào phớ nước đường","1 chén 200 g",null,76,5.2,9.0,2.2,"p",null,"anvat","vn","n",null,null],
+["nkeo-dau-phong","Kẹo đậu phộng","30 g",null,135,3.1,19.4,5.0,"p",null,"anvat","vn","n",null,null],
+["nkeo-dua","Kẹo dừa","1 viên",null,31,0.1,5.7,0.9,"p",null,"anvat","vn","n",null,null],
+["ncanh-bap-cai","Canh bắp cải","1 chén",null,37,1.8,2.8,2.1,"p",null,"sup","vn","n",null,null],
+["ncanh-bau","Canh bầu","1 chén",null,30,1.2,1.5,2.1,"p",null,"sup","vn","n",null,null],
+["ncanh-bi-do","Canh bí đỏ","1 chén",null,42,1.2,4.6,2.1,"p",null,"sup","vn","n",null,null],
+["ncanh-cai-ngot","Canh cải ngọt","1 chén",null,30,1.7,1.1,2.1,"p",null,"sup","vn","n",null,null],
+["ncanh-he","Canh hẹ","1 chén",null,33,2.9,0.7,2.1,"p",null,"sup","vn","n",null,null],
+["ncanh-khoai-mo","Canh khoai mỡ","1 chén",null,51,1.5,8.7,1.1,"p",null,"sup","vn","n",null,null],
+["ncanh-kiem","Canh kiểm","1 tô",null,290,5.4,37.7,13.1,"p",null,"sup","vn","n",null,null],
+["ncanh-muop","Canh mướp","1 chén",null,31,1.4,1.6,2.1,"p",null,"sup","vn","n",null,null],
+["ncanh-rau-den","Canh rau dền","1 chén",null,23,0.9,0.1,2.1,"p",null,"sup","vn","n",null,null],
+["nchao-dau-do","Cháo đậu đỏ","1 tô",null,323,10.6,43.7,11.8,"p",null,"mon","vn","n",null,null],
+["nchao-goi-vit","Cháo gỏi vịt","1 tô",null,932,50.2,47.1,60.3,"a",223,"mon","vn","n",null,null],
+["nchao-huyet","Cháo huyết","1 tô",null,332,22.1,40.8,8.9,"a",66,"mon","vn","n",null,null],
+["nchao-suon","Cháo sườn","1 tô (300 g)",null,328,12.9,50.7,6.9,"a",31,"mon","vn","n",null,null],
+["ncom-tam-bi","Cơm tấm bì","1 phần",null,628,26.0,87.6,19.3,"a",66,"mon","vn","n",null,null],
+["ncom-tam-cha","Cơm tấm chả","1 phần",null,594,17.0,90.7,18.1,"a",34,"mon","vn","n",null,null],
+["nmi-an-lien-vat-kho","Mì ăn liền (vắt khô)","1 gói 75 g",null,326,7.3,41.3,14.6,"p",null,"tinhbot","vn","n",null,null],
+["npho-an-lien-vat-kho","Phở ăn liền (vắt khô)","1 gói 65 g",null,222,4.4,45.0,2.7,"p",null,"tinhbot","vn","n",null,null],
+["nmien-an-lien-vat-kho","Miến ăn liền (vắt khô)","1 gói 60 g",null,220,2.3,39.8,5.8,"p",null,"tinhbot","vn","n",null,null],
+["nbap-nuong-mo-hanh","Bắp nướng mỡ hành","1 trái",null,272,4.8,46.0,7.6,"p",null,"anvat","vn","n",null,null],
+["nbap-xao-bo-tep","Bắp xào bơ tép","1 đĩa",null,316,10.4,41.0,12.3,"a",25,"anvat","vn","n",null,null],
+["nkhoai-lang-chien","Khoai lang chiên","100 g",null,325,2.6,43.1,15.8,"p",null,"anvat","vn","n",null,null],
+["nca-phe-hoa-tan-sua","Cà phê hòa tan sữa","1 tách",null,82,1.0,14.0,2.4,"d",0,"uong","vn","n",null,null],
+["nnuoc-chanh-duong","Nước chanh đường","1 ly",null,149,0.1,37.2,0.0,"p",null,"uong","vn","n",null,null],
+["nnuoc-rau-ma","Nước rau má","1 ly",null,74,2.0,16.5,0.0,"p",null,"uong","vn","n",null,null],
+["nnuoc-sam","Nước sâm","1 ly",null,80,0.0,19.9,0.0,"p",null,"uong","vn","n",null,null],
+["ntra-dao-cam-sa","Trà đào cam sả","1 ly 240 ml",null,122,0.2,28.5,0.5,"p",null,"uong","vn","n",null,null],
+["nsua-chua-uong","Sữa chua uống","1 hộp nhỏ",null,140,2.8,28.0,1.9,"d",0,"sua","vn","n",null,null],
+["nsua-chua-nep-cam","Sữa chua nếp cẩm","1 hũ",null,104,2.9,18.5,2.1,"d",0,"sua","vn","n",null,null],
+["npho-mai-con-bo-cuoi","Phô mai Con bò cười","1 miếng",null,67,4.6,0.0,5.4,"d",0,"sua","vn","n",null,null],
+["nbau-xao-trung","Bầu xào trứng","1 đĩa",null,108,4.0,4.0,8.5,"d",0,"mon","vn","n",null,null],
+["nbo-bia","Bò bía","3 cuốn",null,93,5.8,7.7,4.3,"a",13,"mon","vn","n",null,null],
+["nbong-cai-xao-thap-cam","Bông cải xào thập cẩm","1 đĩa",null,142,6.7,14.6,6.3,"a",12,"mon","vn","n",null,null],
+["nca-bac-ma-chien","Cá bạc má chiên","1 con",null,134,13.1,0.0,9.1,"a",85,"mon","vn","n",null,null],
+["nca-bac-ma-kho","Cá bạc má kho","1 con",null,167,21.1,8.7,5.3,"a",133,"mon","vn","n",null,null],
+["nca-chep-chung-tuong","Cá chép chưng tương","1 con",null,157,16.4,7.9,6.6,"a",102,"mon","vn","n",null,null],
+["nca-chim-chien","Cá chim chiên","1 con",null,110,10.5,0.0,7.6,"a",68,"mon","vn","n",null,null],
+["nca-chua-don-thit","Cà chua dồn thịt","2 trái",null,131,7.3,9.2,7.2,"a",23,"mon","vn","n",null,null],
+["nca-com-lan-bot-chien","Cá cơm lăn bột chiên","1 đĩa",null,316,6.7,33.4,17.3,"a",60,"mon","vn","n",null,null],
+["nca-hu-kho","Cá hú kho","1 lát",null,184,15.6,8.7,9.7,"a",97,"mon","vn","n",null,null],
+["nca-loc-chien","Cá lóc chiên","1 lát",null,169,14.9,0.0,12.2,"a",97,"mon","vn","n",null,null],
+["nca-loc-kho","Cá lóc kho","1 lát",null,132,15.7,8.7,3.8,"a",98,"mon","vn","n",null,null],
+["nca-ngu-kho","Cá ngừ kho","1 lát",null,122,17.7,8.7,1.8,"a",111,"mon","vn","n",null,null],
+["nca-tim-nuong","Cà tím nướng","1 đĩa",null,33,1.5,6.8,0.0,"p",null,"rau","vn","n",null,null],
+["nca-tre-chien","Cá trê chiên","1 con",null,220,12.4,0.0,18.9,"a",81,"mon","vn","n",null,null],
+["nca-vien-kho","Cá viên kho","10 viên nhỏ",null,100,15.1,3.5,2.8,"a",67,"mon","vn","n",null,null],
+["ncha-ca-thac-lac-chien","Chả cá thác lác chiên","1 miếng",null,133,11.3,0.2,9.7,"a",73,"mon","vn","n",null,null],
+["ncha-lua-kho","Chả lụa kho","1 khoanh",null,102,11.7,3.5,4.6,"a",32,"mon","vn","n",null,null],
+["ncha-trung-chung","Chả trứng chưng","1 lát",null,127,10.8,9.4,5.1,"a",18,"mon","vn","n",null,null],
+["nchao-dau-hu-nhu","Chao (đậu hũ nhũ)","30 g",null,35,2.4,1.5,2.4,"p",null,"dau","vn","n",null,null],
+["nchim-cut-chien-bo","Chim cút chiên bơ","1 con",null,204,10.6,2.3,16.9,"a",50,"mon","vn","n",null,null],
+["ndau-hu-chien-sa","Đậu hũ chiên sả","1 miếng",null,148,11.6,0.7,11.0,"p",null,"mon","vn","n",null,null],
+["ndau-hu-don-thit","Đậu hũ dồn thịt","1 miếng",null,196,9.1,7.8,14.3,"a",18,"mon","vn","n",null,null],
+["ndui-ga-chien","Đùi gà chiên","1 cái",null,173,11.0,4.6,12.3,"a",51,"mon","vn","n",null,null],
+["nga-ro-ti","Gà rô ti","1 đùi",null,300,20.3,2.8,23.1,"a",96,"mon","vn","n",null,null],
+["nga-xao-sa-ot","Gà xào sả ớt","1 đĩa",null,272,20.4,4.7,19.1,"a",96,"mon","vn","n",null,null],
+["ngan-heo-xao","Gan heo xào","1 đĩa",null,200,24.8,3.4,9.7,"a",368,"noitang","vn","n",null,null],
+["ngoi-bap-chuoi","Gỏi bắp chuối","1 đĩa",null,123,5.1,11.3,6.4,"a",12,"mon","vn","n",null,null],
+["ngoi-bi-cuon","Gỏi bì cuốn","3 cuốn",null,116,10.3,10.6,3.6,"a",26,"mon","vn","n",null,null],
+["ngoi-kho-bo","Gỏi khô bò","1 đĩa",null,267,15.8,25.1,11.5,"a",51,"mon","vn","n",null,null],
+["ngoi-ngo-sen-tom-thit","Gỏi ngó sen tôm thịt","1 đĩa",null,286,12.2,38.4,9.3,"a",44,"mon","vn","n",null,null],
+["ngoi-cuon-tom-thit","Gỏi cuốn tôm thịt","3 cuốn",null,147,7.7,17.8,5.0,"a",30,"mon","vn","n",null,null],
+["nha-cao","Há cảo","1 đĩa",null,363,7.4,56.0,12.2,"a",16,"mon","vn","n",null,null],
+["nkho-qua-xao-trung","Khổ qua xào trứng","1 đĩa",null,113,4.6,4.6,8.5,"d",0,"mon","vn","n",null,null],
+["nbo-bit-tet-khoai-tay","Bò bít tết khoai tây","1 đĩa",null,246,12.4,20.2,12.9,"a",44,"mon","vn","n",null,null],
+["nlap-xuong-chien","Lạp xưởng chiên","1 cây",null,293,10.4,0.9,27.5,"a",36,"dam","vn","n",null,null],
+["nmam-chung","Mắm chưng","1 miếng",null,194,13.3,4.4,13.7,"a",59,"mon","vn","n",null,null],
+["nmam-thai","Mắm thái","1 đĩa",null,167,11.1,13.9,7.4,"a",52,"mon","vn","n",null,null],
+["nmang-kho-thap-cam","Măng kho thập cẩm","1 đĩa",null,141,8.9,12.5,6.2,"p",null,"mon","vn","n",null,null],
+["nmit-non-kho","Mít non kho","1 đĩa",null,100,3.7,10.0,5.0,"p",null,"mon","vn","n",null,null],
+["nmuc-xao-sa-ot","Mực xào sả ớt","1 đĩa",null,185,31.0,0.1,6.7,"a",279,"mon","vn","n",null,null],
+["nmuc-xao-thap-cam","Mực xào thập cẩm","1 đĩa",null,137,17.4,3.5,5.9,"a",154,"mon","vn","n",null,null],
+["nnam-rom-kho","Nấm rơm kho","1 đĩa",null,154,7.5,7.3,10.5,"p",null,"mon","vn","n",null,null],
+["nsuon-nuong","Sườn nướng","1 miếng",null,124,10.6,4.1,7.2,"a",36,"mon","vn","n",null,null],
+["ntau-hu-ky-chien","Tàu hủ ky chiên","1 đĩa",null,307,37.2,4.8,15.4,"p",null,"mon","vn","n",null,null],
+["ntep-rang","Tép rang","10 con",null,100,5.6,4.8,6.5,"a",36,"mon","vn","n",null,null],
+["nheo-quay","Heo quay","1 đĩa nhỏ",null,145,9.2,0.0,12.0,"a",32,"mon","vn","n",null,null],
+["nbo-xao-dau-que","Bò xào đậu que","1 đĩa",null,196,16.8,16.6,6.9,"a",54,"mon","vn","n",null,null],
+["nbo-xao-gia-he","Bò xào giá hẹ","1 đĩa",null,144,15.6,4.8,6.9,"a",53,"mon","vn","n",null,null],
+["nbo-xao-hanh-tay","Bò xào hành tây","1 đĩa",null,132,11.8,5.8,6.9,"a",42,"mon","vn","n",null,null],
+["nbo-xao-nam-rom","Bò xào nấm rơm","1 đĩa",null,152,13.5,2.9,9.6,"a",46,"mon","vn","n",null,null],
+["npha-lau-heo","Phá lấu heo","1 đĩa",null,241,13.9,1.6,19.9,"a",101,"noitang","vn","n",null,null],
+["nheo-xao-dau-que","Heo xào đậu que","1 đĩa",null,240,20.5,16.6,10.2,"a",57,"mon","vn","n",null,null],
+["nheo-xao-gia-he","Heo xào giá hẹ","1 đĩa",null,188,19.3,4.8,10.2,"a",56,"mon","vn","n",null,null],
+["ntom-lan-bot-chien","Tôm lăn bột chiên","1 đĩa",null,246,2.6,36.3,10.1,"a",0,"mon","vn","n",null,null],
+["nxiu-mai","Xíu mại","2 viên",null,104,11.9,4.6,4.2,"a",40,"mon","vn","n",null,null],
+["nbanh-canh-cua","Bánh canh cua","1 tô",null,378,21.4,54.3,8.4,"a",123,"mon","vn","n",null,null],
+["nbanh-canh-ga","Bánh canh gà","1 tô",null,345,12.8,48.5,11.1,"a",43,"mon","vn","n",null,null],
+["nbanh-canh-thit-heo","Bánh canh thịt heo","1 tô",null,322,12.8,48.5,8.5,"a",31,"mon","vn","n",null,null],
+["nbun-bo-hue-co-gio","Bún bò Huế có giò","1 tô",null,622,30.2,56.4,30.6,"a",105,"mon","vn","n",null,null],
+["nbun-mam","Bún mắm","1 tô",null,480,28.2,56.8,15.5,"a",154,"mon","vn","n",null,null],
+["nbun-mang","Bún măng","1 tô",null,485,20.9,56.4,19.5,"a",79,"mon","vn","n",null,null],
+["nbun-moc","Bún mọc","1 tô",null,513,28.1,56.5,19.4,"a",83,"mon","vn","n",null,null],
+["nbun-rieu-oc","Bún riêu ốc","1 tô",null,530,28.4,65.5,17.2,"a",229,"mon","vn","n",null,null],
+["nbun-thit-nuong-cha-gio","Bún thịt nướng chả giò","1 tô",null,598,24.0,77.9,21.2,"a",62,"mon","vn","n",null,null],
+["nbun-xao","Bún xào","1 đĩa",null,570,23.4,56.0,28.0,"a",66,"mon","vn","n",null,null],
+["ncanh-bun","Canh bún","1 tô",null,295,13.6,44.6,6.9,"a",58,"mon","vn","n",null,null],
+["nhoanh-thanh-nuoc","Hoành thánh nước","1 tô",null,243,12.3,31.7,7.4,"a",34,"mon","vn","n",null,null],
+["nhu-tieu-bo-kho","Hủ tiếu bò kho","1 tô",null,410,17.0,55.4,13.4,"a",52,"mon","vn","n",null,null],
+["nhu-tieu-gio-heo","Hủ tiếu giò heo","1 tô",null,637,29.0,55.9,33.0,"a",86,"mon","vn","n",null,null],
+["nhu-tieu-mi","Hủ tiếu mì","1 tô",null,410,16.7,56.9,12.9,"a",43,"mon","vn","n",null,null],
+["nhu-tieu-thit-heo","Hủ tiếu thịt heo","1 tô",null,361,14.4,47.8,12.5,"a",37,"mon","vn","n",null,null],
+["nhu-tieu-xao","Hủ tiếu xào","1 đĩa",null,646,41.4,62.8,25.5,"a",149,"mon","vn","n",null,null],
+["nmi-bo-vien","Mì bò viên","1 tô",null,456,19.5,62.1,14.4,"a",48,"mon","vn","n",null,null],
+["nmi-can-xao-sa","Mì căn xào sả","1 đĩa",null,299,7.7,53.9,5.8,"p",null,"mon","vn","n",null,null],
+["nmi-thit-heo","Mì thịt heo","1 tô",null,415,19.0,66.4,8.2,"a",48,"mon","vn","n",null,null],
+["nmi-vit-tiem","Mì vịt tiềm","1 tô",null,777,32.9,64.5,43.0,"a",133,"mon","vn","n",null,null],
+["nmi-xao-gion","Mì xào giòn","1 đĩa",null,639,42.2,51.6,29.3,"a",158,"mon","vn","n",null,null],
+["nmien-ga","Miến gà","1 tô",null,635,17.8,100.2,18.1,"a",47,"mon","vn","n",null,null],
+["nnui-chien","Nui chiên","1 đĩa",null,524,18.2,58.0,24.3,"a",33,"mon","vn","n",null,null],
+["nnui-thit-heo","Nui thịt heo","1 đĩa",null,399,17.5,61.4,9.3,"a",44,"mon","vn","n",null,null],
+["npho-bo-chin","Phở bò chín","1 tô",null,431,20.9,59.3,12.2,"a",66,"mon","vn","n",null,null],
+["npho-bo-vien","Phở bò viên","1 tô",null,430,16.3,59.6,14.1,"a",47,"mon","vn","n",null,null],
+["nhot-vit-muoi","Hột vịt muối","1 trái",null,91,6.4,0.5,7.0,"d",0,"dam","vn","n",null,null],
+["ntrung-bac-thao","Trứng bắc thảo","1 trái",null,90,6.0,0.0,7.3,"d",0,"dam","vn","n",null,null],
+["nnuoc-quyt-ep","Nước quýt ép","1 ly 250 ml",null,60,1.0,12.8,0.5,"p",null,"uong","vn","n",null,null],
+["nruou-nep-cai","Rượu nếp cái","100 g",null,167,4.0,37.7,0.0,"c",0,"uong","vn","n",null,null],
+["ncoc","Cóc","1 trái",null,34,1.0,7.4,0.0,"p",null,"traicay","vn","n",null,null],
+["nchuoi-say","Chuối sấy","1 đĩa nhỏ",null,254,1.8,37.5,10.7,"p",null,"anvat","vn","n",null,null],
+["nle-ta","Lê ta","1 trái",null,92,1.4,20.6,0.4,"p",null,"traicay","vn","n",null,null],
+["nman-do","Mận đỏ","3 trái",null,34,0.9,7.5,0.0,"p",null,"traicay","vn","n",null,null],
+["nmang-cau-ta-na","Mãng cầu ta (na)","1 trái",null,56,1.4,12.6,0.0,"p",null,"traicay","vn","n",null,null],
+["nmang-cau-xiem","Mãng cầu xiêm","1 miếng",null,40,1.4,8.6,0.0,"p",null,"traicay","vn","n",null,null],
+["nmang-cut","Măng cụt","3 trái",null,43,0.3,10.5,0.0,"p",null,"traicay","vn","n",null,null],
+["nmit","Mít","4 múi",null,45,1.2,10.0,0.0,"p",null,"traicay","vn","n",null,null],
+["nmit-say","Mít sấy","1 đĩa nhỏ",null,109,1.8,19.4,2.7,"p",null,"anvat","vn","n",null,null],
+["nchom-chom","Chôm chôm","5 trái",null,72,1.5,16.5,0.0,"p",null,"traicay","vn","n",null,null],
+["nquyt","Quýt","1 trái",null,28,0.6,6.4,0.0,"p",null,"traicay","vn","n",null,null],
+["nvu-sua","Vú sữa","1 trái",null,82,2.0,18.5,0.0,"p",null,"traicay","vn","n",null,null],
+["nkhe","Khế","1 trái",null,9,0.4,1.9,0.0,"p",null,"traicay","vn","n",null,null],
+["nxoi-bap","Xôi bắp","1 gói",null,313,8.2,51.3,8.3,"p",null,"mon","vn","n",null,null],
+["nxoi-dau-den","Xôi đậu đen","1 gói",null,552,17.4,95.6,11.1,"p",null,"mon","vn","n",null,null],
+["nxoi-dau-phong","Xôi đậu phộng","1 gói",null,660,19.9,81.4,28.3,"p",null,"mon","vn","n",null,null],
+["nxoi-dau-xanh","Xôi đậu xanh","1 gói",null,534,15.4,92.8,11.2,"p",null,"mon","vn","n",null,null],
+["nxoi-gac","Xôi gấc","1 gói",null,582,12.1,102.4,13.8,"p",null,"mon","vn","n",null,null],
+["nxoi-khuc","Xôi khúc","1 gói",null,396,10.4,65.0,10.5,"p",null,"mon","vn","n",null,null],
+["nxoi-la-cam","Xôi lá cẩm","1 gói",null,579,15.0,104.3,11.3,"p",null,"mon","vn","n",null,null],
+["nxoi-nep-than","Xôi nếp than","1 gói",null,516,13.5,90.8,11.0,"p",null,"mon","vn","n",null,null],
+["nxoi-vo","Xôi vò","1 gói",null,510,14.8,97.2,6.9,"p",null,"mon","vn","n",null,null],
+["fbun-bo-nam-bo","Bún bò Nam Bộ","1 tô 340 g",null,482,31.0,54.0,16.0,"a",98,"mon","vn","f",null,null],
+["fpho-xao-bo","Phở xào bò","1 đĩa 378 g",null,526,27.0,62.0,18.0,"a",81,"mon","vn","f",null,null],
+["fbun-ca","Bún cá","1 tô 741 g",null,545,35.0,65.0,16.0,"a",194,"mon","vn","f",null,null],
+["fbun-vit-mang-to-lon","Bún vịt măng, tô lớn","1 tô 773 g",null,680,32.0,65.0,31.0,"a",129,"mon","vn","f",null,null],
+["fcom-ga-com-ga-hai-nam-hoi-an","Cơm gà (cơm gà Hải Nam, Hội An)","1 đĩa 518 g",null,655,39.0,64.0,26.0,"a",163,"mon","vn","f",null,null],
+["fcom-ga-xoi-mo","Cơm gà xối mỡ","1 đĩa 398 g",null,692,46.0,71.0,23.0,"a",194,"mon","vn","f",null,null],
+["fcom-bo-luc-lac","Cơm bò lúc lắc","1 đĩa 435 g",null,634,43.0,63.0,22.0,"a",156,"mon","vn","f",null,null],
+["fcom-tam-suon-trung","Cơm tấm sườn trứng","1 đĩa 450 g",null,741,42.0,70.0,31.0,"a",102,"mon","vn","f",null,null],
+["fcom-tam-ga-nuong","Cơm tấm gà nướng","1 đĩa 360 g",null,547,31.0,64.0,17.0,"a",124,"mon","vn","f",null,null],
+["fcom-binh-dan-man-xao-canh","Cơm bình dân (mặn, xào, canh)","1 phần 614 g",null,610,34.0,85.0,13.0,"a",86,"mon","vn","f",null,null],
+["fxoi-ga","Xôi gà","1 gói 253 g",null,361,21.0,38.0,13.0,"a",86,"mon","vn","f",null,null],
+["fbanh-mi-thit-nuong","Bánh mì thịt nướng","1 ổ 208 g",null,418,28.0,54.0,10.0,"a",70,"mon","vn","f",null,null],
+["fbanh-mi-pate","Bánh mì pate","1 ổ 188 g",null,482,17.0,50.0,24.0,"a",78,"mon","vn","f",null,null],
+["fbanh-mi-chao","Bánh mì chảo","1 phần 288 g",null,657,30.0,50.0,37.0,"a",46,"mon","vn","f",null,null],
+["fnem-nuong-cuon-banh-trang","Nem nướng cuốn bánh tráng","1 phần 265 g",null,529,33.0,39.0,26.0,"a",105,"mon","vn","f",null,null],
+["fbo-kho-khong-banh-mi","Bò kho (không bánh mì)","1 tô 440 g",null,483,42.0,14.0,28.0,"a",168,"mon","vn","f",null,null],
+["fthit-heo-luoc-cham-mam","Thịt heo luộc chấm mắm","1 phần 110 g",null,263,26.0,0.0,17.0,"a",91,"mon","vn","f",null,null],
+["fcha-trung-chien-thit","Chả trứng chiên thịt","1 phần 116 g",null,216,13.0,1.0,18.0,"a",18,"mon","vn","f",null,null],
+["fbac-xiu","Bạc xỉu","1 ly 160 ml",null,158,6.0,21.0,6.0,"d",0,"uong","vn","f",null,null],
+["fsinh-to-bo","Sinh tố bơ","1 ly 240 ml",null,356,8.0,40.0,21.0,"d",0,"uong","vn","f",null,null],
+["fsinh-to-xoai","Sinh tố xoài","1 ly 230 ml",null,221,6.0,40.0,5.0,"d",0,"uong","vn","f",null,null],
+["fche-ba-mau","Chè ba màu","1 ly 160 g",null,301,7.0,51.0,9.0,"p",null,"anvat","vn","f",null,null]
+];
+const F = (n,u,g,k,p,c,f,pur,src,cat,note)=>({n,u,g,k,p,c,f,pur,src,cat,note});
+
+const FOODS=[
+// ---- TINH BỘT ----
+F("Cơm trắng","1 chén vơi",100,130,2.7,28.2,0.3,5.9,'p','tinhbot'),
+F("Cơm trắng","1 chén đầy",150,195,4.1,42.3,0.5,5.9,'p','tinhbot'),
+F("Cơm gạo lứt","1 chén vơi",100,123,2.7,25.6,1.0,37.4,'p','tinhbot'),
+F("Bún tươi","1 tô bún",150,165,2.6,38.6,0.1,8,'p','tinhbot',"purine ước từ cơm chín"),
+F("Bánh phở tươi","phần 1 tô",150,215,4.8,47.6,0.6,9,'p','tinhbot',"purine ước từ cơm chín"),
+F("Miến dong (đã nấu)","1 bát",150,128,0.3,31.5,0.1,0.6,'p','tinhbot'),
+F("Bánh mì không","1 ổ vừa",90,224,7.1,47.3,0.7,12.2,'p','tinhbot'),
+F("Khoai lang luộc","1 củ vừa",150,114,2.1,26.6,0.2,17.0,'p','tinhbot'),
+F("Khoai tây luộc","1 củ vừa",150,130,2.8,29.9,0.2,6.5,'p','tinhbot'),
+F("Yến mạch cán dẹt","50 g khô",50,195,8.5,33.2,3.5,40,'p','tinhbot',"purine ước, độ tin cậy thấp"),
+F("Xôi trắng","1 nắm",150,290,5.4,62.0,1.2,10,'p','tinhbot'),
+F("Bắp nếp luộc","1 trái",150,250,5.9,49.4,3.3,25,'p','tinhbot'),
+
+// ---- ĐẠM ĐỘNG VẬT ----
+F("Ức gà (bỏ da, áp chảo)","100 g",100,165,31.0,0,3.6,141.2,'a','dam',"USDA đo 289–369 — xem Cơ sở khoa học"),
+F("Đùi gà (bỏ da, nướng)","100 g",100,179,24.8,0,8.2,122.9,'a','dam'),
+F("Da gà","30 g",30,132,2.9,0.2,13.3,119.7,'a','dam'),
+F("Thịt heo nạc thăn (luộc)","100 g",100,145,26.0,0,4.0,90.9,'a','dam'),
+F("Thịt heo xay nạc","100 g",100,160,22.0,0,8.0,81.4,'a','dam'),
+F("Ba chỉ heo","100 g",100,420,14.0,0,40.0,75.8,'a','dam',"purine thấp nhưng béo rất cao"),
+F("Thịt bò thăn (nạc)","100 g",100,150,26.0,0,5.0,98.4,'a','dam'),
+F("Thịt bò bắp / gầu","100 g",100,175,24.0,0,8.5,106.4,'a','dam'),
+F("Trứng gà","1 quả",50,72,6.3,0.4,4.8,0.0,'d','dam',"purine bằng 0 — đạm tốt nhất cho gout"),
+F("Trứng cút","1 quả",10,14,1.2,0.1,1.0,0.0,'d','dam'),
+F("Vịt","100 g",100,200,19.0,0,13.0,null,'a','dam',"chưa có số đo HPLC"),
+
+// ---- CÁ & HẢI SẢN ----
+F("Cá diêu hồng / rô phi","100 g",100,128,26.2,0,2.7,185.8,'a','ca'),
+F("Cá basa / cá tra phi lê","100 g",100,125,17.9,0,5.6,205.2,'a','ca',"đo trên catfish nuôi (USDA)"),
+F("Cá lóc","100 g",100,97,18.2,0,2.7,null,'a','ca',"chưa có số đo; cá nước ngọt nạc thường 100–140"),
+F("Cá thu","100 g",100,166,18.2,0,10.3,139.3,'a','ca'),
+F("Cá hồi","100 g",100,180,22.0,0,10.0,119.3,'a','ca',"USDA đo 250 trên cá hồi nuôi"),
+F("Cá ngừ","100 g",100,144,23.3,0,4.9,157.4,'a','ca'),
+F("Cá nục","100 g",100,111,20.2,0,3.3,120,'a','ca',"ước theo cá thu nhỏ"),
+F("Cá chép","100 g",100,127,17.6,0,5.6,103.2,'a','ca'),
+F("Lươn","100 g",100,180,18.4,0,11.7,92.1,'a','ca'),
+F("Cá trích / cá mòi","100 g",100,160,20.0,0,8.5,210.4,'a','ca'),
+F("Cá cơm tươi","50 g",50,65,10.0,0,2.5,303.9,'a','ca'),
+F("Cá khô / cá cơm khô","30 g",30,100,20.0,0,2.0,1108.6,'a','ca',"cao nhất bảng — tránh"),
+F("Tôm (luộc/hấp)","100 g",100,99,24.0,0.2,0.3,166.5,'a','ca'),
+F("Tôm khô","20 g",20,60,12.0,0,1.0,749.1,'a','ca'),
+F("Mực tươi","100 g",100,92,16.3,3.0,1.0,160.5,'a','ca'),
+F("Bạch tuộc","100 g",100,82,16.4,2.2,1.0,137.3,'a','ca'),
+F("Cua biển","100 g",100,97,19.0,0,1.5,136.4,'a','ca',"còn chứa 32 mg acid uric có sẵn"),
+F("Nghêu / sò","100 g",100,86,14.7,3.6,1.0,145.5,'a','ca'),
+F("Hàu","100 g",100,81,9.5,4.9,2.3,184.5,'a','ca'),
+F("Ốc","100 g",100,90,16.0,2.0,1.4,182.2,'a','ca'),
+F("Da cá chiên giòn","30 g",30,150,6.0,2.0,13.0,700,'a','ca',"da cá 380–1400 tùy loài"),
+
+// ---- NỘI TẠNG ----
+F("Gan heo","100 g",100,134,20.4,2.5,3.6,284.8,'a','noitang'),
+F("Gan gà","100 g",100,119,16.9,0.7,4.8,312.2,'a','noitang'),
+F("Cật heo","100 g",100,100,16.5,0,3.2,195.0,'a','noitang'),
+F("Tim bò","100 g",100,112,17.7,0.1,3.9,185.0,'a','noitang'),
+F("Lòng bò / phèo","100 g",100,94,12.1,0,4.7,88.0,'a','noitang'),
+F("Lưỡi heo","100 g",100,224,15.3,0,17.2,104.0,'a','noitang'),
+
+// ---- ĐẬU & THỰC VẬT ----
+F("Đậu hũ trắng","1 miếng",100,95,10.9,0.7,5.4,31.1,'p','dau',"purine thực vật — an toàn"),
+F("Đậu hũ non","100 g",100,62,5.7,1.9,3.5,20.0,'p','dau'),
+F("Đậu hũ chiên","100 g",100,270,18.8,8.9,20.2,54.4,'p','dau'),
+F("Sữa đậu nành không đường","1 ly",250,70,7.8,4.0,4.0,22.0,'p','dau'),
+F("Đậu xanh / đậu đỏ nấu","100 g",100,120,7.5,20.0,0.5,60,'p','dau'),
+F("Đậu phộng rang","30 g",30,180,7.5,5.0,15.0,49.1,'p','dau'),
+F("Hạt điều / hạnh nhân","25 g",25,150,5.0,6.0,12.5,31.4,'p','dau'),
+
+// ---- SỮA ----
+F("Sữa tươi không đường","1 hộp",220,132,7.3,10.4,7.0,0.0,'d','sua',"nhóm duy nhất LÀM GIẢM acid uric"),
+F("Sữa tươi tách béo","1 hộp",220,75,7.5,11.0,0.5,0.0,'d','sua'),
+F("Sữa chua không đường","1 hộp",100,61,3.5,4.7,3.3,5.2,'d','sua'),
+F("Sữa chua có đường","1 hộp",100,105,3.3,18.5,2.5,5.2,'d','sua'),
+F("Sữa đặc có đường","1 muỗng",20,67,1.6,11.2,1.8,0,'d','sua',"đường rất cao"),
+F("Phô mai lát","1 lát",20,70,4.5,1.0,5.5,5.7,'d','sua'),
+
+// ---- RAU ----
+F("Rau muống luộc","1 đĩa",200,50,6.4,4.2,0.8,17,'p','rau'),
+F("Rau lang luộc","1 đĩa",200,46,5.2,5.0,0.6,17,'p','rau'),
+F("Cải thìa / cải ngọt","1 đĩa",200,34,2.8,4.8,0.4,20,'p','rau'),
+F("Bí đao","1 chén",200,24,1.2,4.8,0,7,'p','rau'),
+F("Bắp cải","1 đĩa",200,58,3.6,10.6,0.2,3.2,'p','rau'),
+F("Cà chua","1 quả",100,20,0.6,4.0,0.2,3.1,'p','rau'),
+F("Dưa leo","1 quả",150,24,1.2,4.4,0.2,9.4,'p','rau'),
+F("Giá đỗ","100 g",100,44,5.5,5.1,0.2,35.0,'p','rau'),
+F("Khổ qua","1 trái",150,24,1.4,4.2,0.3,9.9,'p','rau'),
+F("Măng tươi","100 g",100,27,2.6,4.1,0.3,63.3,'p','rau',"purine thực vật — vẫn ăn được"),
+F("Nấm rơm / nấm mỡ","100 g",100,28,3.1,3.4,0.3,49.5,'p','rau',"KHÔNG cần kiêng nấm tươi"),
+F("Nấm hương khô","10 g",10,30,2.0,6.0,0.1,379.5,'p','rau',"số/100 g cao nhưng chỉ dùng vài gram"),
+F("Rau bina / cải bó xôi","1 đĩa",200,46,5.8,7.2,0.6,51.4,'p','rau',"không làm tăng nguy cơ gout"),
+F("Măng tây","100 g",100,20,2.2,3.9,0.1,32,'p','rau'),
+F("Bông cải xanh","1 đĩa",150,51,4.2,9.0,0.5,70.0,'p','rau'),
+F("Súp lơ trắng","1 đĩa",150,38,2.9,7.5,0.3,57.2,'p','rau'),
+F("Rong biển khô","5 g",5,15,2.0,2.0,0.1,591.7,'p','rau',"nhẹ, dùng ít nên không đáng lo"),
+
+// ---- TRÁI CÂY ----
+F("Chuối","1 quả",100,90,1.2,21.0,0.2,3.0,'p','traicay'),
+F("Ổi","1 quả",150,70,1.5,13.5,0.6,10,'p','traicay'),
+F("Táo","1 quả",150,78,0.4,20.0,0.3,5,'p','traicay'),
+F("Cam","1 quả",150,70,1.1,16.5,0.2,5,'p','traicay'),
+F("Bưởi","3 múi",150,45,0.3,11.0,0,5,'p','traicay'),
+F("Thanh long","1/2 quả",200,80,2.6,17.4,0,5,'p','traicay'),
+F("Đu đủ chín","1 miếng",200,80,2.0,15.2,0.2,5,'p','traicay'),
+F("Dưa hấu","1 miếng",250,75,1.5,18.0,0.4,3,'p','traicay'),
+F("Xoài chín","1 quả nhỏ",200,124,1.2,28.2,0.6,3,'p','traicay'),
+F("Nhãn / vải","10 quả",100,48,0.8,10.5,0.2,3,'p','traicay',"đường cao, ăn ít"),
+F("Sầu riêng","2 múi",150,198,3.8,40.4,2.4,5,'p','traicay',"rất giàu năng lượng"),
+F("Bơ","1/2 quả",100,160,2.0,8.5,14.7,18.4,'p','traicay'),
+
+// ---- MÓN VIỆT HOÀN CHỈNH ----
+F("Phở bò tái","1 tô",null,414,17.9,59.3,11.7,null,'a','mon',"không uống hết nước dùng"),
+F("Phở gà","1 tô",null,484,21.3,59.3,17.9,null,'a','mon',"không uống hết nước dùng"),
+F("Bún bò Huế","1 tô",null,479,18.4,65.3,16.0,null,'a','mon',"nước dùng hầm xương lâu"),
+F("Bún riêu cua","1 tô",null,413,17.8,58.0,12.2,null,'a','mon',"cua + nước dùng — hạn chế"),
+F("Bún thịt nướng","1 tô",null,451,14.7,67.3,13.7,90,'a','mon'),
+F("Bún chả","1 suất",null,450,25.0,55.0,15.0,90,'a','mon'),
+F("Bún đậu mắm tôm","1 suất",null,700,35.0,60.0,38.0,null,'a','mon',"mắm tôm + chả chiên"),
+F("Hủ tiếu Nam Vang","1 tô",null,400,24.3,42.5,14.8,null,'a','mon'),
+F("Mì Quảng","1 tô",null,541,22.4,67.4,20.2,null,'a','mon'),
+F("Bánh canh giò heo","1 tô",null,483,19.0,48.6,23.6,null,'a','mon'),
+F("Cơm tấm sườn","1 phần",null,529,20.7,81.6,13.3,85,'a','mon'),
+F("Cơm chiên Dương Châu","1 đĩa",null,532,14.9,92.7,11.3,60,'a','mon'),
+F("Bánh mì thịt","1 ổ",null,461,17.8,55.3,18.7,80,'a','mon'),
+F("Bánh mì chả lụa","1 ổ",null,431,20.1,55.6,14.2,70,'a','mon'),
+F("Bánh mì trứng","1 ổ",null,450,18.0,53.0,18.0,10,'d','mon'),
+F("Bánh xèo","1 cái",null,517,15.0,70.9,19.3,90,'a','mon'),
+F("Gỏi cuốn","1 cuốn",null,53,3.4,4.9,2.0,60,'a','mon'),
+F("Chả giò / nem rán","1 cuốn",null,45,1.8,3.6,2.1,70,'a','mon'),
+F("Cháo gà xé","1 tô",null,360,20.0,45.0,8.0,70,'a','mon'),
+F("Cháo lòng","1 tô",null,412,30.8,41.7,13.5,null,'a','mon',"nội tạng + nước hầm"),
+F("Xôi mặn","1 gói",null,501,17.9,64.7,18.9,60,'a','mon'),
+F("Thịt kho tàu (thịt + trứng)","1 đĩa",null,315,19.8,7.5,22.9,60,'a','mon'),
+F("Thịt kho tiêu","1 đĩa",null,312,22.5,19.5,16.0,85,'a','mon'),
+F("Cá kho tộ","1 khúc",null,185,15.6,8.7,9.7,140,'a','mon'),
+F("Gà kho gừng","1 đĩa",null,301,21.9,10.3,19.1,125,'a','mon'),
+F("Sườn ram","1 miếng",null,156,10.9,2.6,11.3,76,'a','mon'),
+F("Tôm rim","1 đĩa",null,248,12.5,28.6,9.3,166,'a','mon'),
+F("Bò xào hành cần","1 đĩa",null,140,12.5,5.5,7.5,100,'a','mon'),
+F("Trứng chiên","1 quả",null,120,6.3,0.5,10.0,0,'d','mon'),
+F("Đậu hũ sốt cà","1 đĩa",null,239,18.1,11.0,13.6,31,'p','mon'),
+F("Rau muống xào tỏi","1 đĩa",null,140,6.0,6.5,10.0,17,'p','mon'),
+F("Canh chua cá","1 tô",null,170,18.0,14.0,5.0,120,'a','mon'),
+F("Canh rau ngót thịt bằm","1 chén",null,120,9.0,5.0,7.0,45,'a','mon'),
+F("Canh bí đao","1 chén",null,60,3.0,4.0,3.0,15,'p','mon'),
+F("Canh khổ qua nhồi thịt","1 chén",null,200,14.0,8.0,12.0,55,'a','mon'),
+F("Lẩu hải sản (phần ăn)","1 phần",null,650,40.0,45.0,30.0,200,'a','mon',"purine cao + nước lẩu cô đặc"),
+F("Gà rán (1 miếng)","1 miếng",null,290,22.0,10.0,18.0,120,'a','mon'),
+
+// ---- NƯỚC DÙNG & GIA VỊ ----
+F("Nước dùng phở / xương hầm","1 chén",200,40,3.0,2.0,2.0,null,'a','giavi',"purine dồn vào nước — cơ chế rõ, chưa có số đo"),
+F("Nước mắm","1 muỗng",10,4,0.5,0.4,0,93.1,'a','giavi',"88% là hypoxanthine"),
+F("Hạt nêm / viên súp","1 muỗng",5,10,0.5,1.5,0.2,180,'a','giavi',"bột nêm umami tới 685 mg/100 g"),
+F("Xì dầu","1 muỗng",10,5,0.6,0.7,0,45.2,'p','giavi'),
+F("Dầu hào","1 muỗng",15,20,0.4,4.0,0.1,134.4,'a','giavi'),
+F("Dầu ăn","1 muỗng",10,90,0,0,10.0,0,'p','giavi'),
+
+// ---- ĐỒ UỐNG & ĂN VẶT ----
+F("Nước lọc","1 ly",250,0,0,0,0,0,'p','uong'),
+F("Cà phê đen không đường","1 ly",240,3,0.3,0.5,0,0,'p','uong',"≥4 ly/ngày liên quan nguy cơ gout thấp hơn 40%"),
+F("Trà xanh không đường","1 ly",240,3,0,0.5,0,0,'p','uong'),
+F("Cà phê sữa đá","1 ly",null,93,2.0,15.0,3.0,0,'d','uong',"đường cao"),
+F("Coca-Cola thường","1 lon",330,139,0,34.7,0,0,'p','uong',"≥2 lon/ngày: nguy cơ gout ×1,85"),
+F("Coca-Cola Zero","1 lon",330,0,0,0,0,0,'p','uong',"nước ngọt ăn kiêng: KHÔNG tăng nguy cơ gout"),
+F("Trà sữa trân châu","1 ly M",null,480,8.0,70.0,18.0,0,'p','uong'),
+F("Nước mía","1 ly",350,260,0.7,70.0,0,0,'p','uong'),
+F("Nước cam ép","1 ly",250,110,1.7,25.0,0.5,0,'p','uong',"fructose: nguy cơ gout ×1,81 nếu ≥2 ly/ngày"),
+F("Nước dừa tươi","1 trái",300,60,1.5,12.0,0.5,0,'p','uong'),
+F("Bia (1 lon 330 ml)","1 lon",330,140,1.5,12.0,0,8.5,'a','uong',"×1,49 nguy cơ gout mỗi lon/ngày — tệ nhất"),
+F("Rượu mạnh","1 shot",30,70,0,0,0,0.2,'a','uong',"purine ~0 nhưng cồn vẫn cản thải urat"),
+F("Rượu vang đỏ","1 ly",120,100,0,3.0,0,1.2,'a','uong',"duy nhất không tăng nguy cơ trong Choi 2004"),
+F("Khoai tây chiên","1 phần",100,323,3.4,42.6,15.5,10,'p','uong'),
+F("Bánh flan","1 cái",null,66,1.7,11.3,1.6,3,'d','uong'),
+F("Chè đậu xanh","1 chén",null,358,13.2,53.4,10.2,50,'p','uong'),
+F("Sô-cô-la đen 70%","20 g",20,110,1.5,9.0,8.0,0,'p','uong'),
+];
+
+const PLAN=[
+ {m:0,kcal:2250,pro:135,tdee:2473,def:223,loss:0.3,w:106.7,bmi:34.8,wk:0.15,ph:0},
+ {m:1,kcal:2050,pro:140,tdee:2558,def:508,loss:1.5,w:105.3,bmi:34.4,wk:0.34,ph:1},
+ {m:2,kcal:2000,pro:140,tdee:2637,def:637,loss:1.8,w:103.4,bmi:33.8,wk:0.42,ph:2},
+ {m:3,kcal:2000,pro:140,tdee:2691,def:691,loss:2.0,w:101.5,bmi:33.1,wk:0.46,ph:2},
+ {m:4,kcal:1950,pro:140,tdee:2709,def:759,loss:1.7,w:99.8,bmi:32.6,wk:0.39,ph:2,brk:1},
+ {m:5,kcal:1950,pro:140,tdee:2718,def:768,loss:2.2,w:97.6,bmi:31.9,wk:0.51,ph:2},
+ {m:6,kcal:1900,pro:145,tdee:2725,def:825,loss:2.4,w:95.2,bmi:31.1,wk:0.55,ph:3},
+ {m:7,kcal:1900,pro:145,tdee:2693,def:793,loss:2.3,w:93.0,bmi:30.4,wk:0.53,ph:3},
+ {m:8,kcal:1900,pro:145,tdee:2706,def:806,loss:1.8,w:91.2,bmi:29.8,wk:0.41,ph:3,brk:1},
+ {m:9,kcal:1850,pro:145,tdee:2673,def:823,loss:2.4,w:88.9,bmi:29.0,wk:0.55,ph:3},
+ {m:10,kcal:1850,pro:150,tdee:2676,def:826,loss:2.4,w:86.5,bmi:28.2,wk:0.55,ph:3},
+ {m:11,kcal:1850,pro:150,tdee:2644,def:794,loss:2.3,w:84.2,bmi:27.5,wk:0.53,ph:3},
+ {m:12,kcal:1850,pro:150,tdee:2637,def:787,loss:1.7,w:82.5,bmi:26.9,wk:0.40,ph:4,brk:1},
+];
+const PHASES=[
+ {n:"Phase 0",t:"Đang gout cấp",d:"Nghỉ khớp, kê cao, chườm lạnh. Chỉ hụt ~220 kcal/ngày.",w:"2 tuần · 107 → 106,7 kg"},
+ {n:"Phase 1",t:"Vừa hết cơn",d:"Đi bộ 2×10 phút. 2 buổi tạ máy, ngồi, thân trên.",w:"Tháng 1 · → 105,3 kg"},
+ {n:"Phase 2",t:"Xây thói quen",d:"3 buổi tạ full body. Cardio low-impact 150–200 phút/tuần.",w:"Tháng 2–5 · → 97,6 kg"},
+ {n:"Phase 3",t:"Giảm cân & giữ cơ",d:"Hạ calo theo bậc. Tăng tải rõ rệt. Diet break định kỳ.",w:"Tháng 6–11 · → 84,2 kg"},
+ {n:"Phase 4",t:"Duy trì",d:"Reverse diet lên mức duy trì. Giữ 3 buổi tạ/tuần mãi mãi.",w:"Tháng 12+ · 82,5 kg · BMI 26,9"},
+];
+
+/* ============================================================
+   LỊCH TUẦN — 4 thực đơn xoay vòng A·B·C·D, mỗi tuần 7 ngày
+   Món tra theo TÊN trong FOODS; số là số phần.
+   ============================================================ */
+const fi = n => FOODS.findIndex(f => f.n === n);
+const M = (...a) => a.map(x => ({ i: fi(x[0]), q: x[1] }));
+const MENUS=[
+/* ---- TUẦN A ---- */
+[
+ {s:M(["Phở gà",1],["Trứng gà",3]), t:M(["Cơm trắng",0.75],["Ức gà (bỏ da, áp chảo)",0.5],["Rau muống luộc",1],["Canh bí đao",1]),
+  x:M(["Sữa chua không đường",2],["Ổi",1],["Hạt điều / hạnh nhân",0.8]),
+  o:M(["Cá diêu hồng / rô phi",0.5],["Cơm trắng",0.75],["Cải thìa / cải ngọt",1],["Đậu hũ trắng",3]),
+  u:M(["Sữa tươi không đường",1],["Cà phê đen không đường",1]), tip:"Phở: gọi ít bánh, thêm giá và rau, không uống hết nước dùng."},
+ {s:M(["Trứng gà",3],["Bánh mì không",0.5],["Cà phê đen không đường",1]), t:M(["Cơm tấm sườn",1],["Dưa leo",1],["Canh bí đao",1]),
+  x:M(["Sữa chua không đường",3],["Táo",1]),
+  o:M(["Canh chua cá",0.75],["Cơm trắng",0.75],["Đậu hũ trắng",3],["Rau lang luộc",1],["Trứng gà",2]),
+  u:M(["Sữa tươi không đường",2]), tip:"Cơm tấm: lọc bớt mỡ miếng sườn, không chan mỡ hành."},
+ {s:M(["Bún tươi",1],["Đùi gà (bỏ da, nướng)",0.5],["Giá đỗ",1],["Trứng gà",3]), t:M(["Cơm trắng",1.5],["Thịt heo nạc thăn (luộc)",0.75],["Rau lang luộc",1.2],["Canh bí đao",1]),
+  x:M(["Sữa chua không đường",1],["Chuối",1]),
+  o:M(["Đậu hũ sốt cà",1],["Cơm trắng",1],["Thịt heo xay nạc",0.5],["Bắp cải",1],["Đậu hũ trắng",1.5]),
+  u:M(["Sữa tươi không đường",1]), tip:"Đậu hũ là purine thực vật — ăn thoải mái, không cần kiêng."},
+ {s:M(["Yến mạch cán dẹt",0.75],["Sữa tươi không đường",1],["Chuối",0.5],["Trứng gà",3]), t:M(["Cơm trắng",0.75],["Ức gà (bỏ da, áp chảo)",0.5],["Bông cải xanh",1],["Cà chua",1]),
+  x:M(["Sữa chua không đường",3],["Ổi",1]),
+  o:M(["Gà rán (1 miếng)",0.75],["Bắp cải",1],["Dưa leo",1],["Coca-Cola Zero",1],["Đậu hũ trắng",1.5],["Trứng gà",2]),
+  u:M(["Trà xanh không đường",1],["Sữa tươi không đường",2],["Sữa tươi tách béo",1]), tip:"BỮA LINH HOẠT — đã nằm trong ngân sách calo, không phải ăn gian. Không khoai chiên, không nước ngọt có đường."},
+ {s:M(["Bánh mì trứng",1],["Cà phê đen không đường",1],["Trứng gà",3]), t:M(["Cơm trắng",0.75],["Cá basa / cá tra phi lê",0.5],["Rau muống xào tỏi",1]),
+  x:M(["Sữa tươi không đường",1],["Hạt điều / hạnh nhân",0.25],["Sữa chua không đường",2]),
+  o:M(["Ức gà (bỏ da, áp chảo)",0.5],["Nấm rơm / nấm mỡ",1],["Đậu hũ trắng",2.5],["Bún tươi",0.7],["Cải thìa / cải ngọt",1]),
+  u:M(["Sữa chua không đường",1],["Sữa tươi không đường",2]), tip:"Lẩu nấm đậu hũ tại nhà: ăn cái, chừa nước."},
+ {s:M(["Cháo gà xé",0.75],["Trứng gà",3]), t:M(["Bún thịt nướng",0.75],["Giá đỗ",1]),
+  x:M(["Sữa chua không đường",1],["Cam",1]),
+  o:M(["Cơm trắng",0.75],["Trứng chiên",2],["Thịt heo nạc thăn (luộc)",0.75],["Canh rau ngót thịt bằm",1],["Đậu hũ trắng",3]),
+  u:M(["Sữa tươi không đường",1]), tip:"Bún thịt nướng: bỏ chả giò và mỡ hành, nhiều rau sống."},
+ {s:M(["Trứng gà",3],["Khoai lang luộc",1],["Sữa tươi không đường",1]), t:M(["Cơm trắng",1],["Cá diêu hồng / rô phi",0.5],["Cải thìa / cải ngọt",1.2],["Canh chua cá",0.5]),
+  x:M(["Táo",1],["Sữa chua không đường",1]),
+  o:M(["Ức gà (bỏ da, áp chảo)",0.5],["Bắp cải",1],["Cà chua",1],["Dưa leo",1],["Bánh mì không",0.5],["Đậu hũ trắng",1.5],["Trứng gà",2]),
+  u:M(["Sô-cô-la đen 70%",1],["Sữa tươi không đường",2],["Sữa tươi tách béo",1]), tip:"Ngày nghỉ tập — nấu sẵn đạm cho cả tuần sau nếu tiện."},
+],
+/* ---- TUẦN B ---- */
+[
+ {s:M(["Phở bò tái",0.75],["Trứng gà",3]), t:M(["Cơm trắng",0.75],["Gà kho gừng",0.75],["Rau muống luộc",1]),
+  x:M(["Sữa chua không đường",3],["Thanh long",1]),
+  o:M(["Cá thu",0.5],["Cơm trắng",0.75],["Bông cải xanh",1],["Đậu hũ trắng",1.5],["Trứng gà",2]),
+  u:M(["Sữa tươi không đường",2],["Cà phê đen không đường",1],["Sữa tươi tách béo",1]), tip:"Cá thu giàu omega-3, tốt cho triglyceride."},
+ {s:M(["Trứng gà",3],["Bánh mì không",0.7]), t:M(["Cơm trắng",0.75],["Tôm rim",0.75],["Bí đao",1],["Rau lang luộc",1]),
+  x:M(["Sữa chua không đường",3],["Ổi",1]),
+  o:M(["Thịt kho tiêu",0.75],["Cơm trắng",0.75],["Cải thìa / cải ngọt",1.2],["Canh bí đao",1],["Đậu hũ trắng",1.5],["Trứng gà",2]),
+  u:M(["Sữa tươi không đường",2],["Sữa tươi tách béo",2]), tip:"Tôm purine 167 mg — 1 bữa/tuần là hợp lý, tránh hẳn nếu đang đau."},
+ {s:M(["Miến dong (đã nấu)",1],["Ức gà (bỏ da, áp chảo)",1],["Giá đỗ",1]), t:M(["Cơm trắng",1.5],["Cá lóc",2],["Rau muống xào tỏi",1]),
+  x:M(["Sữa tươi không đường",1],["Chuối",1]),
+  o:M(["Đậu hũ trắng",1.5],["Thịt heo xay nạc",1],["Cơm trắng",1],["Bắp cải",1]),
+  u:M(["Sữa chua không đường",1]), tip:"Miến dong purine 0,6 mg — thấp nhất trong nhóm tinh bột."},
+ {s:M(["Yến mạch cán dẹt",0.75],["Sữa tươi không đường",1],["Táo",0.5],["Trứng gà",3]), t:M(["Cơm gạo lứt",0.75],["Ức gà (bỏ da, áp chảo)",0.75],["Măng tây",1],["Cà chua",1]),
+  x:M(["Sữa chua không đường",2],["Đu đủ chín",0.7]),
+  o:M(["Bánh mì thịt",1],["Dưa leo",1],["Coca-Cola Zero",1],["Đậu hũ trắng",2.5],["Trứng gà",2]),
+  u:M(["Trà xanh không đường",1],["Sữa tươi không đường",2]), tip:"BỮA LINH HOẠT. Măng tây bị đồn kỵ gout — sai, purine thực vật không làm tăng nguy cơ."},
+ {s:M(["Bánh mì chả lụa",0.75],["Cà phê đen không đường",1],["Trứng gà",3]), t:M(["Cơm trắng",0.75],["Cá nục",0.5],["Bí đao",1],["Rau lang luộc",1]),
+  x:M(["Hạt điều / hạnh nhân",0.25],["Sữa tươi không đường",1],["Sữa chua không đường",2]),
+  o:M(["Bò xào hành cần",0.75],["Cơm trắng",0.75],["Súp lơ trắng",1],["Đậu hũ trắng",1.5],["Trứng gà",2]),
+  u:M(["Sữa chua không đường",1],["Sữa tươi không đường",2],["Sữa tươi tách béo",1]), tip:"Thịt bò 2–3 bữa/tuần, mỗi lần ~100 g phần nạc."},
+ {s:M(["Trứng gà",3],["Khoai lang luộc",1]), t:M(["Hủ tiếu Nam Vang",1],["Giá đỗ",1]),
+  x:M(["Sữa chua không đường",1],["Cam",1]),
+  o:M(["Cá diêu hồng / rô phi",1],["Cơm trắng",1.2],["Cải thìa / cải ngọt",1],["Đậu hũ trắng",2.25],["Trứng gà",2]),
+  u:M(["Sữa tươi không đường",2]), tip:"Hủ tiếu: chừa lại phần lớn nước dùng."},
+ {s:M(["Cháo gà xé",0.75],["Trứng gà",3]), t:M(["Cơm trắng",1.5],["Thịt heo nạc thăn (luộc)",0.75],["Rau muống luộc",1.2],["Canh khổ qua nhồi thịt",0.7]),
+  x:M(["Sữa chua không đường",1],["Thanh long",1]),
+  o:M(["Ức gà (bỏ da, áp chảo)",0.5],["Nấm rơm / nấm mỡ",1],["Bắp cải",1],["Bún tươi",0.7],["Đậu hũ trắng",1],["Trứng gà",1]),
+  u:M(["Sô-cô-la đen 70%",1],["Sữa tươi không đường",2]), tip:"Ngày nghỉ — đo cân, đo vòng eo, ghi vào tab Theo dõi."},
+],
+/* ---- TUẦN C ---- */
+[
+ {s:M(["Bún tươi",1],["Thịt heo nạc thăn (luộc)",0.5],["Giá đỗ",1],["Trứng gà",3]), t:M(["Cơm trắng",1.5],["Cá kho tộ",0.75],["Rau lang luộc",1.2]),
+  x:M(["Sữa chua không đường",2],["Ổi",1],["Sữa tươi tách béo",0]),
+  o:M(["Ức gà (bỏ da, áp chảo)",0.5],["Cơm trắng",1],["Bông cải xanh",1],["Canh bí đao",1],["Đậu hũ trắng",3],["Trứng gà",0]),
+  u:M(["Sữa tươi không đường",1],["Cà phê đen không đường",1],["Sữa tươi tách béo",0]), tip:"Cá kho: kho nhạt, ít đường, vớt bớt lớp mỡ nổi."},
+ {s:M(["Trứng gà",3],["Bánh mì không",0.7],["Cà phê đen không đường",1]), t:M(["Cơm gạo lứt",1.25],["Đùi gà (bỏ da, nướng)",0.5],["Cải thìa / cải ngọt",1.2]),
+  x:M(["Sữa chua không đường",3],["Chuối",1]),
+  o:M(["Đậu hũ sốt cà",1],["Cơm trắng",0.75],["Cá diêu hồng / rô phi",0.5],["Bắp cải",1],["Đậu hũ trắng",2],["Trứng gà",2]),
+  u:M(["Sữa tươi không đường",2]), tip:"Gạo lứt trộn gạo trắng 50/50 nếu ăn nguyên gạo lứt thấy khó."},
+ {s:M(["Xôi trắng",0.25],["Trứng gà",3]), t:M(["Cơm trắng",0.75],["Tôm (luộc/hấp)",0.5],["Rau muống xào tỏi",1],["Canh bí đao",1]),
+  x:M(["Sữa tươi không đường",1],["Táo",1],["Sữa chua không đường",1]),
+  o:M(["Thịt kho tiêu",1],["Cơm trắng",0.75],["Rau lang luộc",1.2],["Đậu hũ trắng",3.25]),
+  u:M(["Sữa chua không đường",1],["Sữa tươi không đường",2]), tip:"Tôm hấp thay vì rim để bớt đường và dầu."},
+ {s:M(["Yến mạch cán dẹt",0.75],["Sữa tươi không đường",1],["Chuối",0.5],["Trứng gà",3]), t:M(["Cơm trắng",0.75],["Cá basa / cá tra phi lê",0.5],["Măng tây",1],["Cà chua",1]),
+  x:M(["Sữa chua không đường",2],["Bưởi",1]),
+  o:M(["Bún chả",1],["Giá đỗ",1],["Coca-Cola Zero",1],["Đậu hũ trắng",2.5],["Trứng gà",2]),
+  u:M(["Trà xanh không đường",1],["Sữa tươi không đường",2]), tip:"BỮA LINH HOẠT. Nước chấm bún chả pha loãng, đừng húp hết."},
+ {s:M(["Bánh mì trứng",1],["Cà phê đen không đường",1],["Trứng gà",3]), t:M(["Cơm trắng",0.75],["Ức gà (bỏ da, áp chảo)",0.5],["Bí đao",1],["Súp lơ trắng",1]),
+  x:M(["Hạt điều / hạnh nhân",0.25],["Sữa chua không đường",2]),
+  o:M(["Canh chua cá",0.75],["Cơm trắng",0.75],["Đậu hũ trắng",2],["Cải thìa / cải ngọt",1],["Trứng gà",2]),
+  u:M(["Sữa tươi không đường",2]), tip:"Canh chua nấu nhạt, ăn cả cái lẫn rau."},
+ {s:M(["Trứng gà",3],["Khoai lang luộc",1]), t:M(["Mì Quảng",0.8],["Giá đỗ",1]),
+  x:M(["Sữa chua không đường",3],["Đu đủ chín",0.7]),
+  o:M(["Thịt bò thăn (nạc)",1.2],["Cơm trắng",1],["Bắp cải",1],["Nấm rơm / nấm mỡ",1],["Đậu hũ trắng",2.5]),
+  u:M(["Sữa tươi không đường",2]), tip:"Nấm tươi purine chỉ 20–50 mg — không nằm trong nhóm cần kiêng."},
+ {s:M(["Trứng gà",3],["Bánh mì không",0.6],["Sữa tươi không đường",1]), t:M(["Cơm trắng",0.75],["Gà kho gừng",0.75],["Rau muống luộc",1.2],["Canh rau ngót thịt bằm",0.75]),
+  x:M(["Sữa chua không đường",3],["Thanh long",1]),
+  o:M(["Cá diêu hồng / rô phi",0.5],["Cơm trắng",0.75],["Cải thìa / cải ngọt",1],["Dưa leo",1],["Đậu hũ trắng",0.5],["Trứng gà",2]),
+  u:M(["Sô-cô-la đen 70%",0.25],["Sữa tươi không đường",2],["Sữa tươi tách béo",1]), tip:"Ngày nghỉ hoàn toàn — nghỉ là một phần của chương trình."},
+],
+/* ---- TUẦN D ---- */
+[
+ {s:M(["Phở gà",0.75],["Trứng gà",3]), t:M(["Cơm trắng",0.75],["Ức gà (bỏ da, áp chảo)",0.5],["Rau lang luộc",1.2],["Canh bí đao",1]),
+  x:M(["Sữa chua không đường",2],["Cam",1]),
+  o:M(["Cá thu",0.5],["Cơm trắng",0.75],["Bông cải xanh",1],["Đậu hũ trắng",2.25],["Trứng gà",2]),
+  u:M(["Sữa tươi không đường",2],["Cà phê đen không đường",1]), tip:"Cà phê đen: ≥4 ly/ngày liên quan nguy cơ gout thấp hơn 40% (Choi 2007)."},
+ {s:M(["Trứng gà",3],["Khoai lang luộc",1],["Cà phê đen không đường",1]), t:M(["Cơm trắng",1.5],["Thịt heo nạc thăn (luộc)",1],["Cải thìa / cải ngọt",1.2],["Cà chua",1]),
+  x:M(["Sữa chua không đường",2],["Ổi",1]),
+  o:M(["Đậu hũ trắng",2.5],["Cá diêu hồng / rô phi",0.5],["Cơm trắng",1],["Bắp cải",1],["Trứng gà",2]),
+  u:M(["Sữa tươi không đường",2]), tip:"Khoai lang thay cơm buổi sáng — chỉ số đường huyết thấp hơn."},
+ {s:M(["Bánh mì chả lụa",1]), t:M(["Cơm gạo lứt",1.5],["Cá lóc",2],["Rau muống xào tỏi",1],["Bí đao",1]),
+  x:M(["Sữa tươi không đường",1],["Chuối",1]),
+  o:M(["Thịt kho tàu (thịt + trứng)",1],["Cơm trắng",0.75],["Rau lang luộc",1.2],["Đậu hũ trắng",3]),
+  u:M(["Sữa chua không đường",1]), tip:"Thịt kho tàu: thay ba chỉ bằng nạc vai để bớt ~150 kcal."},
+ {s:M(["Yến mạch cán dẹt",0.75],["Sữa tươi không đường",1],["Táo",0.5],["Trứng gà",3]), t:M(["Cơm trắng",0.75],["Đùi gà (bỏ da, nướng)",0.75],["Súp lơ trắng",1],["Dưa leo",1]),
+  x:M(["Sữa chua không đường",2],["Thanh long",1]),
+  o:M(["Cơm tấm sườn",1],["Dưa leo",1],["Coca-Cola Zero",1],["Đậu hũ trắng",2],["Trứng gà",2]),
+  u:M(["Trà xanh không đường",1],["Sữa tươi không đường",2]), tip:"BỮA LINH HOẠT — món bạn thích, có kế hoạch, không phải phá kế hoạch."},
+ {s:M(["Trứng gà",3],["Bánh mì không",0.5]), t:M(["Cơm trắng",1],["Tôm rim",0.5],["Rau muống luộc",1.2],["Canh bí đao",1]),
+  x:M(["Hạt điều / hạnh nhân",1],["Sữa chua không đường",2]),
+  o:M(["Ức gà (bỏ da, áp chảo)",0.5],["Nấm rơm / nấm mỡ",1],["Đậu hũ trắng",3],["Bún tươi",0.7],["Trứng gà",2]),
+  u:M(["Sữa tươi không đường",2],["Sữa tươi tách béo",1]), tip:"Trứng purine bằng 0 — nguồn đạm an toàn nhất cho gout."},
+ {s:M(["Cháo gà xé",1],["Trứng gà",3]), t:M(["Bún thịt nướng",0.75],["Giá đỗ",1]),
+  x:M(["Sữa chua không đường",3],["Bưởi",1]),
+  o:M(["Cá basa / cá tra phi lê",0.5],["Cơm trắng",0.75],["Cải thìa / cải ngọt",1],["Cà chua",1],["Đậu hũ trắng",1.5],["Trứng gà",2]),
+  u:M(["Sữa tươi không đường",2],["Sữa tươi tách béo",2]), tip:"Cá basa purine 205 mg — ngon và rẻ, nhưng đừng ăn 2 ngày liền."},
+ {s:M(["Trứng gà",3],["Xôi trắng",0.25],["Sữa tươi không đường",1]), t:M(["Cơm trắng",0.75],["Bò xào hành cần",0.75],["Bắp cải",1],["Canh khổ qua nhồi thịt",0.7]),
+  x:M(["Sữa chua không đường",2],["Đu đủ chín",0.7]),
+  o:M(["Ức gà (bỏ da, áp chảo)",0.5],["Cơm trắng",0.75],["Bông cải xanh",1],["Đậu hũ trắng",1.75],["Trứng gà",2]),
+  u:M(["Sô-cô-la đen 70%",0.75],["Sữa tươi không đường",2],["Sữa tươi tách béo",1]), tip:"Ngày nghỉ — chuẩn bị đồ ăn cho tuần sau."},
+],
+];
+
+const DAYNAMES=["Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy","Chủ Nhật"];
+const MON1=new Date('2026-09-07T00:00:00');   // Thứ Hai của tuần 1
+
+/* --- buổi tập theo tuần và theo phase --- */
+function trainDay(week,d){
+  const ph = week<=2?0 : week<=6?1 : week<=22?2 : week<=48?3 : 4;
+  if(ph===0){
+    return d===1||d===4
+      ? {t:"Nghỉ khớp + thân trên nhẹ",d:"Kê chân cao hơn tim 20–30 phút × 3 lần. Chườm lạnh 15–20 phút có lót khăn. Nếu HOÀN TOÀN không đau: 10 phút gập tay tạ nhẹ và đẩy vai khi ngồi, chân không chịu lực.",k:"nghỉ"}
+      : {t:"Nghỉ khớp hoàn toàn",d:"Kê chân cao, chườm lạnh, uống 3 lít nước. KHÔNG đi bộ như một buổi tập — ở 107 kg mỗi bước dồn tải lớn lên khớp đang viêm.",k:"nghỉ"};
+  }
+  if(ph===1){
+    const w=[10,15,20,20][week-3]||20, wl=[15,20,30,35][week-3]||35;
+    return [
+      {t:`Đi bộ 2 × ${w} phút`,d:"Mặt phẳng, giày mũi rộng đế êm, tốc độ vẫn nói chuyện được. Kiểm tra bàn chân sau 24 giờ.",k:"cardio"},
+      {t:"Gym — Buổi A",d:"Thân trên + core, toàn bài ngồi và máy. 6 bài × 2 hiệp × 12 rep, RPE 5–6, nghỉ 90 giây.",k:"tạ"},
+      {t:`Đi bộ 2 × ${w} phút`,d:"Nếu bàn chân có bất kỳ khó chịu nào, giữ nguyên mức tuần trước thay vì tăng.",k:"cardio"},
+      {t:"Gym — Buổi B",d:"Thêm chân nhẹ bằng máy (leg press, leg curl, leg extension) — CHỈ khi bàn chân hết đau hoàn toàn.",k:"tạ"},
+      {t:`Đi bộ 2 × ${w} phút`,d:"Có thể thay bằng xe đạp tĩnh tại 15 phút, kháng lực nhẹ, đạp bằng giữa bàn chân.",k:"cardio"},
+      {t:`Đi bộ dài ${wl} phút`,d:"Buổi dài nhất tuần. Đi liên tục, không cần nhanh.",k:"cardio"},
+      {t:"Nghỉ hoàn toàn",d:"Nghỉ là một phần của chương trình, không phải lười. Cân và đo vòng eo hôm nay.",k:"nghỉ"},
+    ][d];
+  }
+  if(ph===2) return [
+    {t:"Gym — Full body",d:"7 bài × 3 hiệp × 10–12 rep, RPE 6–7, nghỉ 60–90 giây. Ghi lại tạ và reps để tăng tải đúng.",k:"tạ"},
+    {t:"Đi bộ 35 phút hoặc bơi 30 phút",d:"Bơi là lựa chọn tốt nhất cho bạn — nước gánh gần hết trọng lượng.",k:"cardio"},
+    {t:"Gym — Full body",d:"Cùng chương trình. Cố thêm 1 rep so với buổi trước ở mỗi bài.",k:"tạ"},
+    {t:"Bơi hoặc xe đạp tĩnh tại 35 phút",d:"Ngày nhẹ nhất cho khớp trong tuần.",k:"cardio"},
+    {t:"Gym — Full body",d:"Buổi thứ ba. Nếu mệt, giảm 1 hiệp thay vì bỏ buổi.",k:"tạ"},
+    {t:"Đi bộ 40 phút",d:"Có thể đi cùng bạn bè. Mục tiêu mềm 7.000–8.000 bước — KHÔNG bắt buộc 10.000.",k:"cardio"},
+    {t:"Nghỉ hoàn toàn",d:"Cân, đo vòng eo, ghi vào tab Theo dõi. Chuẩn bị đồ ăn cho tuần sau.",k:"nghỉ"},
+  ][d];
+  if(ph===3) return [
+    {t:"Gym — Thân trên",d:"Đẩy ngực, kéo xô, chèo, đẩy vai, core. 4 hiệp × 8–12, RPE 7–8.",k:"tạ"},
+    {t:"Đi bộ hoặc bơi 40 phút",d:"Giữ nhịp tim ở mức nói chuyện được đứt quãng.",k:"cardio"},
+    {t:"Gym — Thân dưới",d:"Leg press hoặc goblet squat, Romanian deadlift, hip thrust, leg curl. Chỉ thêm bài đứng khi khớp đã ổn định 3 tháng liền.",k:"tạ"},
+    {t:"Xe đạp tĩnh tại hoặc bơi 40 phút",d:"Có thể thêm 1 buổi interval nhẹ nếu khớp hoàn toàn ổn.",k:"cardio"},
+    {t:"Gym — Full body",d:"Buổi tổng hợp, ưu tiên các bài đang tiến bộ nhanh nhất.",k:"tạ"},
+    {t:"Đi bộ 45 phút",d:"Hoặc bất kỳ hoạt động low-impact nào bạn thấy vui.",k:"cardio"},
+    {t:"Nghỉ hoàn toàn",d:"Đo và ghi số liệu tuần.",k:"nghỉ"},
+  ][d];
+  return [
+    {t:"Gym — Full body",d:"Giữ 3 buổi tạ/tuần vĩnh viễn — đây là thứ giữ cơ và giữ chuyển hóa sau khi đã giảm cân.",k:"tạ"},
+    {t:"Đi bộ 30 phút",d:"Duy trì nền cardio, không cần cố.",k:"cardio"},
+    {t:"Gym — Full body",d:"Giữ tải, không cần tăng liên tục nữa.",k:"tạ"},
+    {t:"Bơi hoặc đạp xe 30 phút",d:"Ngày nhẹ cho khớp.",k:"cardio"},
+    {t:"Gym — Full body",d:"Buổi thứ ba trong tuần.",k:"tạ"},
+    {t:"Hoạt động tự do",d:"Đá bóng nhẹ, đi bộ với bạn, leo núi — thứ bạn thấy vui và muốn duy trì.",k:"cardio"},
+    {t:"Nghỉ hoàn toàn",d:"Cân, đo, và nhìn lại cả tuần.",k:"nghỉ"},
+  ][d];
+}
+
+const TRAIN=[
+ {h:"Phase 0 · Đang gout cấp",cond:"Điều kiện: đang có cơn. Mục tiêu là KHÔNG làm cơn nặng thêm.",kind:"stop",
+  rows:[["Đi bộ như buổi tập","KHÔNG","Ở 107 kg mỗi bước dồn tải lớn lên khớp đang viêm"],
+        ["Chạy, nhảy, leo cầu thang","KHÔNG","—"],
+        ["Squat, deadlift, leg press, đạp xe","KHÔNG","—"],
+        ["Cardio mọi hình thức","KHÔNG","—"],
+        ["Bài thân trên khi NGỒI (tạ nhẹ, dây kháng lực)","Được, nếu hoàn toàn không đau","Chân kê cao, không chịu lực"],
+        ["Dead bug, bird dog","Được, nếu không tì mũi chân đau","—"],
+        ["Kê chân cao hơn tim 20–30 phút × vài lần/ngày","Bắt buộc","—"],
+        ["Chườm lạnh 15–20 phút, có lót khăn","2–3 lần/ngày","Không đắp đá trực tiếp lên da"]]},
+ {h:"Phase 1 · Tuần 1–4 sau khi hết cơn",cond:"Điều kiện vào: hết đau HOÀN TOÀN và hết sưng, giữ 3–5 ngày liên tiếp.",kind:"ok",
+  rows:[["Tuần 1","Đi bộ 2 × 10 phút/ngày","Mặt phẳng, giày mũi rộng đế êm. Kiểm tra chân sau 24 giờ"],
+        ["Tuần 2","2 × 15 phút + bắt đầu 2 buổi tạ","Buổi A và B bên dưới"],
+        ["Tuần 3","30 phút/ngày × 5 ngày + 2 buổi tạ","Có thể thêm xe đạp tĩnh tại 15 phút"],
+        ["Tuần 4","30–35 phút + 2 buổi tạ","Bắt đầu bơi nếu có điều kiện"]]},
+ {h:"Phase 2–3 · Tháng 2 trở đi",cond:"Điều kiện vào: đi bộ 30 phút liên tục không đau, đã tập tạ đều 4 tuần.",kind:"ok",
+  rows:[["Bơi / đi bộ dưới nước","Tốt nhất cho bạn","Nước gánh gần hết trọng lượng — khớp gần như không chịu tải"],
+        ["Xe đạp tĩnh tại","30–40 phút","Yên đủ cao, đạp bằng giữa bàn chân"],
+        ["Đi bộ","Mục tiêu mềm 7.000–8.000 bước","KHÔNG bắt buộc 10.000 — đó là rủi ro không cần thiết"],
+        ["Gym","3 buổi/tuần full body","Chương trình bên dưới"],
+        ["Chạy bộ","Chưa đặt ra","Cân nhắc lại khi dưới 90 kg và 6 tháng không có cơn gout"]]},
+];
+const GYM=[
+ {t:"Buổi A · Thân trên + core (tuần 1–4) — 2 hiệp, RPE 5–6, nghỉ 90 giây",
+  r:[["Chest press máy","2","12","Ngồi, lưng tựa"],["Lat pulldown (kéo xô)","2","12","Không giật"],["Seated row máy","2","12","Siết bả vai"],["Shoulder press ngồi","2","12","Thở ra khi đẩy"],["Dead bug","2","10 mỗi bên","Lưng áp sàn"],["Bird dog","2","10 mỗi bên","Chống gối"]]},
+ {t:"Buổi B · Thêm chân nhẹ (tuần 1–4) — chỉ khi bàn chân hết đau",
+  r:[["Leg press máy","2","12","Tải RẤT nhẹ, không khóa gối"],["Leg curl máy","2","12","—"],["Leg extension máy","2","12","Chậm, có kiểm soát"],["Chest press máy","2","12","—"],["Seated row máy","2","12","—"],["Plank chống tay / dead bug","2","20–30 giây","Đổi nếu tì mũi chân đau"]]},
+ {t:"Full body × 3 buổi/tuần (tuần 5 trở đi) — 3 hiệp, RPE 6–7, nghỉ 60–90 giây",
+  r:[["Leg press (hoặc Goblet squat)","3","10–12","Biên độ vùng thoải mái"],["Chest press / đẩy ngực tạ đôi","3","10–12","—"],["Lat pulldown","3","10–12","—"],["Romanian deadlift tạ đôi / Hip thrust","3","10–12","Học kỹ thuật với tải rất nhẹ"],["Seated row","3","10–12","—"],["Shoulder press ngồi","3","10–12","—"],["Core: Plank / Pallof press","3","30–45 giây","Đổi bài mỗi buổi"]]},
+];
+const ADJ=[
+ ["Cân trung bình không giảm 2–3 tuần VÀ tuân thủ ≥80%","Thêm 60–90 phút vận động/tuần TRƯỚC. Nếu 2 tuần nữa vẫn đứng: giảm 150–200 kcal/ngày."],
+ ["Cân không giảm nhưng tuân thủ <80%","KHÔNG giảm calo. Vấn đề ở việc thực hiện, không phải con số."],
+ ["Giảm hơn 1 kg/tuần trong 2 tuần liên tiếp","TĂNG 150–200 kcal/ngày. Giảm nhanh mất cơ và có thể kích cơn gout."],
+ ["Đói quá mức, khó tập trung","Tăng đạm và rau trong cùng mức calo trước. Vẫn đói sau 1 tuần: +100–150 kcal vào bữa sáng."],
+ ["Mất reps ở cùng mức tạ, 2 tuần liền","Kiểm tra ngủ và đạm trước. Nếu ổn: +100–150 kcal, hoặc 1 tuần ăn duy trì."],
+ ["Cân đứng yên trên 4 tuần dù tuân thủ tốt","Diet break: 1–2 tuần ăn ở mức duy trì, giữ nguyên tập luyện, rồi vào lại."],
+ ["GOUT TÁI PHÁT","Quay lại Phase 0 ngay: tăng calo về duy trì, DỪNG cardio và mọi bài chân, kê cao, chườm lạnh, LIÊN HỆ BÁC SĨ. Ghi lại 48 giờ trước đã ăn/uống gì."],
+ ["Sốt ≥38,5°C kèm khớp sưng nóng đỏ","ĐI CẤP CỨU. Có thể là nhiễm trùng khớp, rất khó phân biệt với gout nếu chỉ nhìn bên ngoài."],
+];
+
+/* Co giãn khẩu phần tinh bột để chạm mức calo của tháng đó */
+function fitDay(items,target){
+  const base=items.reduce((s,it)=>s+FOODS[it.i].k*it.q,0);
+  const sK=items.filter(it=>FOODS[it.i].cat==='tinhbot').reduce((s,it)=>s+FOODS[it.i].k*it.q,0);
+  if(sK<60) return items.map(x=>({...x}));
+  let f=Math.max(0.45,Math.min(1.9,1+(target-base)/sK));
+  return items.map(it=>FOODS[it.i].cat==='tinhbot'
+    ? {...it,q:Math.max(0.25,Math.round(it.q*f*4)/4)} : {...it});
+}
+/* Ép thực đơn nằm trong hạn mức purine ĐỘNG VẬT của giai đoạn đó (250 mg,
+   hoặc 150 mg khi đang gout cấp): hạ khẩu phần thịt/cá, bù đạm lại bằng
+   trứng và đậu hũ — hai nguồn purine gần bằng 0. */
+const isAnimalProtein=f=>f.src==='a' && ['dam','ca','mon','sup'].includes(f.cat);
+const animalPurine=arr=>arr.reduce((s,x)=>{const f=FOODS[x.i], v=purOne(f,x.q);
+  return s+((v!==null && f.src==='a')?v:0)},0);
+const proteinOf=arr=>arr.reduce((s,x)=>s+FOODS[x.i].p*x.q,0);
+function capAnimalPurine(items,budget){
+  const out=items.map(x=>({...x}));
+  const p0=proteinOf(out);
+  for(let i=0;i<250 && animalPurine(out)>budget;i++){
+    const a=out.filter(x=>isAnimalProtein(FOODS[x.i]) && x.q>0.25)
+               .sort((x,y)=>purOne(FOODS[y.i],y.q)-purOne(FOODS[x.i],x.q));
+    if(!a.length) break;
+    a[0].q=Math.max(0.25,Math.round((a[0].q-0.25)*4)/4);
+  }
+  // Bù đạm, nhưng rải đều — không dồn 5 quả trứng vào một bữa
+  let cut=p0-proteinOf(out);
+  const add=(name,per,cap)=>{const i=fi(name); if(i<0||cut<=0) return;
+    const ex=out.find(x=>x.i===i), cur=ex?ex.q:0;
+    const n=Math.min(Math.ceil(cut/per), Math.max(0,cap-cur));
+    if(n<=0) return;
+    if(ex) ex.q+=n; else out.push({i,q:n});
+    cut-=n*per;};
+  add('Trứng gà',6.3,4); add('Đậu hũ trắng',10.9,3);
+  add('Sữa chua không đường',3.5,3); add('Sữa tươi tách béo',7.5,2);
+  return out;
+}
+function dayItems(week,d){
+  const menu=MENUS[(week-1)%4][d];
+  const iso=dayISO(new Date(weekMonday(week).getTime()+d*864e5));
+  const tg=targets(iso);
+  let raw=[...menu.s,...menu.t,...menu.x,...menu.o,...menu.u].map(x=>({...x}));
+  raw=capAnimalPurine(raw,tg.purA);
+  return fitDay(raw,tg.kcal);
+}
+
+/* ===== HÌNH MÓN: vẽ theo loại món, nhìn từ trên xuống như trong bát ===== */
+const P = (d, f, x = '') => `<path d="${d}" fill="${f}" ${x}/>`, C = (x, y, r, f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`, E = (x, y, a, b, f, r = 0) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" transform="rotate(${r} ${x} ${y})"/>`, N = (d, s, w = 2.6) => `<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round"/>`;
+const LA = E(15, 15, 5, 2.4, '#3f9b57', 40) + E(33, 31, 5, 2.4, '#3f9b57', -30) + C(31, 14, 1.8, '#d4432a');
+const SOI = N('M10 26q5-6 10 0t10 0 9-1M11 33q5-6 10 0t10 0 6 0M12 19q5-6 10 0t8 0', '#fffaf0');
+const HINH = {
+  to: C(24, 24, 20, '#e39a4b') + C(24, 24, 20, '#c97b2c55') + SOI + E(30, 22, 7, 4, '#a7553f', 25) + E(20, 33, 6, 3.4, '#b9634a', -15) + LA,
+  canh: C(24, 24, 20, '#cfdc8a') + E(18, 20, 7, 4, '#5dab5b', 30) + E(31, 27, 7, 4, '#3f8f4a', -25) + E(20, 33, 5, 3, '#7cc06c', 10) + C(31, 17, 2.6, '#f2f6d5') + C(26, 35, 2, '#f2f6d5'),
+  sup: C(24, 24, 20, '#ec9a3c') + N('M14 24c2-9 18-9 18 0s-12 8-12 1 7-4 7-1', '#fff3dd', 2.4) + C(33, 34, 2, '#3f9b57') + C(15, 34, 2, '#3f9b57'),
+  com: C(24, 24, 19, '#fffdf6') + [[14, 18], [20, 13], [28, 14], [34, 20], [13, 27], [20, 22], [27, 24]].map(a => E(a[0], a[1], 2.8, 1.4, '#e4dfcb', a[0] * 9)).join('') + E(28, 32, 11, 6, '#a7553f', -12) + E(28, 31, 8, 3, '#c97a5c', -12) + E(14, 35, 5, 2.4, '#3f9b57', 25),
+  chen: C(24, 24, 18, '#fffdf6') + C(24, 24, 18, '#efead833') + [[14, 20], [20, 14], [28, 14], [34, 21], [14, 29], [20, 23], [27, 24], [33, 30], [21, 33], [28, 34]].map(a => E(a[0], a[1], 3.2, 1.6, '#ddd6bd', a[0] * 11 + a[1])).join(''),
+  cu: E(24, 26, 19, 10, '#b5563f', -22) + E(22, 23, 14, 5, '#cf7458', -22) + C(14, 29, 1.2, '#7f3425') + C(31, 24, 1.2, '#7f3425'),
+  bap: E(24, 24, 9, 19, '#f3c33c', 35) + N('M16 34l16-20M20 37l15-19M13 29l15-19', '#d99c17', 1.6) + P('M10 40q-2-12 8-14-2 10-8 14z', '#58a55c') + P('M12 42q12 1 13-9-10 1-13 9z', '#3f8f4a'),
+  banhmi: E(24, 24, 21, 9, '#d18a3b', -28) + E(23, 21, 17, 4.6, '#eab869', -28) + N('M15 27l4-6M23 23l4-6M31 19l3-5', '#a96420', 2.2) + N('M8 34q16 0 31-17', '#5dab5b', 3),
+  lat: P('M9 16q0-8 15-8t15 8q0 4-3 5v17q0 2-2 2H14q-2 0-2-2V21q-3-1-3-5z', '#c98538') + P('M12.500 16q0-5 11.500-5t11.500 5q0 3-2.500 3.500V37H15V19.500Q12.500 19 12.500 16z', '#f3d9a4'),
+  thit: P('M9 26C7 14 20 8 30 11s13 14 7 21-26 8-28-6z', '#a7473a') + P('M13 26c-1-8 8-13 16-11s9 10 4 14-19 6-20-3z', '#cf6b59') + N('M18 22q6-5 13-1M19 29q6-3 12-1', '#f2c9bb', 2) + C(33, 17, 2.4, '#fff1e6'),
+  ga: P('M29 8c9 0 13 9 9 16s-13 9-19 8l-6 6q1 4-2 5t-4-2q-4 0-3-4t5-3l5-6C12 18 19 8 29 8z', '#c9782f') + P('M30 12c6 0 8 6 5 11s-9 6-13 5c-2-8 1-16 8-16z', '#e6a354'),
+  ca: P('M5 25C12 13 28 12 36 22l8-7q-2 9 0 18l-8-6C28 36 12 36 5 25z', '#5f8fb0') + P('M5 25c7-6 21-7 31-2-8 9-24 11-31 2z', '#a9cbdc') + C(13, 23, 2, '#17261b') + N('M20 17q4 7 0 15', '#3f6d8c', 1.8),
+  cahoi: P('M8 30C8 16 26 8 40 13c2 10-4 22-18 24S8 36 8 30z', '#ef8354') + N('M14 31C15 21 26 15 37 16M19 34c2-8 10-13 18-14M26 34c2-5 6-8 10-9', '#ffd2bb', 2.2),
+  tom: N('M35 14C18 8 8 20 14 31s18 6 17 0', '#ee7a4b', 8.500) + N('M35 14C18 8 8 20 14 31s18 6 17 0', '#ffb08c', 2.4) + C(34, 13, 1.8, '#17261b') + P('M31 31l9 1-6 7z', '#d4532a') + N('M37 12q6-3 6-8M37 14q6 0 8-3', '#ee7a4b', 1.4),
+  so: P('M24 40C8 38 5 22 11 13q13-8 26 0c6 9 3 25-13 27z', '#8f7fa3') + N('M24 38V11M17 36L14 13M31 36l3-23', '#c9bfd6', 2) + C(24, 27, 5, '#f6d9c4'),
+  trung: E(24, 24, 19, 17, '#fffef9', 15) + E(24, 24, 19, 17, '#e9e4d333', 15) + C(26, 23, 8.500, '#f4a91f') + E(23, 20, 3, 2, '#ffd873', -30),
+  dauhu: P('M8 20l12-7 12 6-12 7z', '#fffbea') + P('M8 20v12l12 7V26z', '#f0e6c4') + P('M32 19v12l-12 8V26z', '#dccf9f') + P('M28 32l7-4 7 4-7 4z', '#fffbea') + P('M28 32v6l7 4v-6z', '#f0e6c4') + P('M42 32v6l-7 4v-6z', '#dccf9f'),
+  hat: E(16, 18, 8, 5, '#b9783f', 40) + E(31, 17, 8, 5, '#cf9355', -30) + E(17, 33, 8, 5, '#cf9355', -20) + E(32, 32, 8, 5, '#a5652f', 45) + N('M12 14l8 8M27 20l8-6', '#8a5324', 1.4),
+  sua: P('M15 8h18l-2 33q0 2-3 2h-8q-3 0-3-2z', '#9fc3d6') + P('M16.400 17h15.200L30 40q0 2-3 2h-6q-3 0-3-2z', '#fff') + E(24, 18, 8.200, 2, '#f5f8fa') + E(24, 8, 9, 2, '#c4d3db'),
+  hu: P('M11 17h26l-3 21q0 3-4 3H18q-4 0-4-3z', '#dfe7ea') + E(24, 17, 13, 5, '#fff') + E(24, 16.500, 9, 3, '#f0ede2') + C(20, 16, 1.8, '#a24b8d') + C(27, 17, 1.8, '#a24b8d') + C(24, 15, 1.6, '#7a3470'),
+  rau: P('M24 42C10 36 6 20 14 9c8 2 12 8 10 18z', '#3f9b57') + P('M24 42c14-6 18-20 10-33-9 2-13 10-10 20z', '#66bb6a') + N('M24 42V20M24 33l-7-8M24 30l8-9', '#d9f0d2', 1.8),
+  bong: C(15, 18, 8, '#3f8f4a') + C(25, 13, 8.500, '#4ea65a') + C(34, 19, 8, '#3f8f4a') + C(24, 21, 8, '#66bb6a') + P('M19 26h11l-2 15q-4 3-7 0z', '#a6d08e'),
+  nam: P('M7 24C7 12 16 8 24 8s17 4 17 16q-17 6-34 0z', '#b98a62') + P('M18 26h12l1 12q-7 5-14 0z', '#f2e6d3') + C(17, 16, 2.4, '#e6cdb0') + C(28, 14, 3, '#e6cdb0') + C(34, 20, 2, '#e6cdb0'),
+  qua: m => C(24, 26, 16, m) + E(18, 20, 4, 6, '#ffffff66', 35) + N('M24 12q0-5 4-7', '#6b4a24', 2.4) + E(32, 8, 5.500, 2.8, '#3f9b57', -15),
+  chuoi: P('M10 11q3 19 24 22 5 1 7 4-4 6-13 4C12 38 4 25 7 11z', '#f6c945') + P('M10 11q3 19 24 22 5 1 7 4-20 2-29-13-2-6-2-13z', '#ffe08a') + P('M6 8h5v5H7z', '#7a5a1e'),
+  dua: P('M6 18h36C41 33 33 40 24 40S7 33 6 18z', '#3f9b57') + P('M9.500 18h29C37 30 31 36 24 36S11 30 9.500 18z', '#f4f8e6') + P('M12 18h24c-1 10-6 15-12 15s-11-5-12-15z', '#ee5b4c') + C(20, 23, 1.3, '#17261b') + C(28, 23, 1.3, '#17261b') + C(24, 28, 1.3, '#17261b'),
+  ly: m => P('M13 12h22l-3 28q0 3-4 3h-8q-4 0-4-3z', '#dbe7ea') + P('M14.200 20h19.600L32 40q0 2-4 2h-8q-4 0-4-2z', m) + E(24, 20, 9.800, 2, '#ffffff55') + N('M26 24l5-19', '#d4432a', 2.4) + P('M17 24h6v6h-6z', '#ffffff66') + P('M24 30h6v6h-6z', '#ffffff55'),
+  tach: E(23, 26, 17, 15, '#fff') + E(23, 26, 17, 15, '#d8dfd055') + E(23, 25, 13, 11, '#4a2c17') + E(20, 22, 6, 3, '#7a4c2a', -20) + N('M39 22q6 3 1 9', '#cbd3c4', 3.4),
+  bia: P('M11 14h20v26q0 3-3 3H14q-3 0-3-3z', '#f0b429') + N('M31 20h5q3 0 3 3v8q0 3-3 3h-5', '#d9e2dc', 3.4) + C(14, 13, 5, '#fffdf4') + C(21, 11, 6, '#fffdf4') + C(28, 13, 5, '#fffdf4') + N('M17 24v12M24 24v12', '#ffd873', 2.4),
+  vang: P('M15 6h18c1 12-2 19-9 19S14 18 15 6z', '#e4ecee') + P('M15.500 13h17C32 20 29 24 24 24s-8-4-8.500-11z', '#8d2440') + N('M24 25v14M16 41h16', '#b8c4c6', 2.6),
+  ngot: P('M7 21L34 9q7 4 7 12z', '#f8d9b0') + P('M7 21h34v17H7z', '#c98538') + P('M7 26h34v4H7z', '#fff4df') + P('M7 21h34v3H7z', '#8d4a2b') + C(33, 13, 3.4, '#d4432a'),
+  kem: P('M15 24h18l-9 20z', '#d99a4e') + N('M19 28l8 7M29 28l-8 7', '#b0742f', 1.4) + C(17, 19, 7.500, '#f7d6c2') + C(31, 19, 7.500, '#fff3d6') + C(24, 13, 8, '#c98a68'),
+  cuon: [[16, 0], [28, 1]].map(([y, i]) => `<g transform="rotate(-18 24 24)">${E(24, y + 2, 18, 6.500, i ? '#e6d8b8' : '#f3ead2')}${E(24, y + 1, 15, 3, '#ee9a78')}${E(17, y + 2, 5, 2.4, '#5dab5b')}${E(41, y + 2, 2.6, 5.500, '#fff8e6')}</g>`).join(''),
+  gion: `<g transform="rotate(-20 24 24)">${[13, 24, 35].map(y => E(24, y, 17, 5, '#c97a2c') + E(22, y - 1.500, 12, 2, '#eaa957')).join('')}</g>`,
+  xao: C(24, 24, 19, '#f3e3bd') + N('M10 24q5-8 10 0t10 0 8-2M12 32q5-7 10 0t12-1M13 17q5-6 10 0t11 0', '#d79b45') + E(17, 27, 5, 3, '#a7553f', 20) + E(30, 20, 5, 3, '#ee7a4b', -20) + E(29, 32, 5, 2.4, '#3f9b57', 15) + E(18, 15, 4, 2, '#3f9b57', -25),
+  pizza: P('M7 13q17-9 34 0L24 43z', '#c98538') + P('M10.500 16q13.500-6 27 0L24 39z', '#f6c84f') + C(20, 20, 3.4, '#c23a1f') + C(29, 21, 3.4, '#c23a1f') + C(24, 30, 3, '#c23a1f') + E(24, 24, 2, 1.2, '#3f9b57', 30),
+  burger: P('M7 21C7 11 16 8 24 8s17 3 17 13z', '#d8923f') + P('M6 22h36q0 4-4 4l-4 3-4-3-4 3-4-3-4 3-4-3q-8 0-8-4z', '#66bb6a') + P('M8 28h32v5H8z', '#7d3a28') + P('M8 34h32q0 7-6 7H14q-6 0-6-7z', '#e0a24f') + C(17, 14, 1.1, '#fff3d6') + C(24, 12, 1.1, '#fff3d6') + C(31, 14, 1.1, '#fff3d6'),
+  sushi: [[14, 16], [32, 15], [23, 32]].map(([x, y]) => C(x, y, 9.500, '#22332a') + C(x, y, 7.500, '#fffdf6') + C(x, y, 3.400, '#ef8354') + C(x + 1.500, y - 1.500, 1.200, '#66bb6a')).join(''),
+  cari: C(24, 24, 20, '#d98a1f') + E(17, 19, 7, 4.500, '#a4531c', 20) + E(30, 26, 7, 4.500, '#a4531c', -20) + E(19, 32, 5, 4, '#f3c25c', 10) + C(31, 16, 3, '#f3c25c') + C(25, 22, 1.8, '#3f9b57') + C(13, 27, 1.6, '#3f9b57'),
+  banh: P('M9 13h26l6 6v18H15l-6-6z', '#4f9e57') + P('M9 13h26v18H9z', '#66bb6a') + N('M22 13v18M9 22h26', '#f3ead2', 2.400) + P('M35 13l6 6v18l-6-6z', '#3a7f44'),
+  dia: C(24, 24, 19, '#fff7e6') + E(18, 21, 8, 5, '#a7553f', 25) + E(29, 26, 8, 5, '#c97a5c', -20) + E(20, 33, 6, 3, '#3f9b57', 10) + E(31, 16, 5, 2.400, '#66bb6a', -25) + C(25, 18, 2, '#d4432a'),
+  gan: P('M7 25C6 13 20 8 32 12s12 14 5 15-7 9-15 11S8 36 7 25z', '#7b2f36') + P('M12 23c1-6 10-9 17-7s6 6 1 7-18 8-18 0z', '#a34a50') + C(28, 27, 1.800, '#5e2027'),
+  phomai: P('M6 26L32 9q9 6 10 17z', '#ffe08a') + P('M6 26h36v13H6z', '#f6c445') + C(17, 32, 3.4, '#dba326') + C(30, 34, 2.6, '#dba326') + C(33, 20, 2.4, '#f0bf3f'),
+  bao: P('M5 34C5 18 15 9 24 9s19 9 19 25q-19 9-38 0z', '#fff6e4') + N('M24 11q-2 6-7 9M24 11q2 6 8 9M24 11v9', '#d8c49c', 2) + P('M5 34q19 9 38 0-1 6-6 6H11q-5 0-6-6z', '#e9d9b8'),
+  carot: P('M9 40L22 15q7-3 11 4 2 5-3 8z', '#f08a2c') + N('M18 27l5 3M15 33l4 2', '#c96512', 1.8) + N('M30 16l3-10M31 18l9-8M32 20l10 0', '#3f9b57', 3),
+  chai: P('M20 5h8v8q5 3 5 9v17q0 4-4 4H19q-4 0-4-4V22q0-6 5-9z', '#a5532a') + P('M15 24h18v11H15z', '#fff3d6') + P('M19 4h10v5H19z', '#d4432a') + E(24, 29.500, 5, 3, '#e9a713')
+};
+const RIENG = [[/hummus|đậu gà|corn flakes|đậu xanh \/|granola|yến mạch cán/, 'hat'], [/^chè|tào phớ/, 'hu'], [/phô mai (lát|con|ched|mozz|feta|parm|cott)|bơ lạt/, 'phomai'], [/bánh bao/, 'bao'], [/cà rốt (sống|luộc)/, 'carot'], [/bít tết|khô bò/, 'thit'], [/^thịt viên|^heo xé|^bò (sốt|xào)|^bông cải xào|há cảo/, 'dia'], [/gà rán/, 'ga'], [/súp miso|súp gà/, 'canh'], [/^cá cơm|^cá khô|^chả cá/, 'ca'], [/gỏi bắp|^gỏi ngó/, 'rau'], [/bánh chuối|khoai mì/, 'ngot'], [/bắp xào/, 'bap'], [/quẩy|phồng tôm/, 'gion'], [/hột vịt/, 'trung'], [/^bò kho|^bò hầm|^chili/, 'cari'], [/cơm tô/, 'com'], [/sữa đậu nành|bột whey|sữa hạnh nhân/, 'sua'], [/hạt nêm/, 'chai'], [/gelato/, 'kem'], [/^cà chua$/, 'qua'], [/tôm lăn|tép rang/, 'tom'], [/bún thịt nướng chả/, 'xao']];
+const LOAI = [[/bia/, 'bia'], [/rượu vang/, 'vang'], [/rượu|margarita|mojito|gin/, 'vang'], [/^bánh mì (sandwich|nguyên|bơ|nướng)|waffle|bagel/, 'lat'], [/sandwich|bánh mì|hot dog|burrito|kẹp|quesadilla|enchilada|taco/, 'banhmi'], [/burger/, 'burger'], [/pizza|calzone/, 'pizza'], [/sushi|nigiri/, 'sushi'], [/sashimi|cá hồi/, 'cahoi'], [/cà ri/, 'cari'], [/xôi|cơm|biryani|bibimbap|paella/, 'com'], [/cháo|súp kem|súp bí|súp cà/, 'sup'], [/hủ tiếu xào|mì xào|bún xào|nui|pad thái|mì ý|lasagna|ravioli|stroganoff|phở xào|bún bò nam|bún thịt nướng|bún chả|bún đậu/, 'xao'], [/gỏi cuốn|bì cuốn|bò bía|bánh cuốn|nem nướng|bánh ướt/, 'cuon'], [/chả giò|nem rán|khoai.*chiên|cá tẩm|churros|snack|nachos|hash|quẩy|tempura|viên chiên/, 'gion'], [/phở|bún|hủ tiếu|bánh canh|mì |miến|hoành thánh|ramen/, 'to'], [/bánh chưng|bánh tét|bánh giò|bánh ít/, 'banh'], [/^canh|lẩu|rong biển/, 'canh'], [/trứng|flan/, 'trung'], [/gan |cật|tim|lòng|lưỡi|phá lấu/, 'gan'], [/tôm|tép/, 'tom'], [/nghêu|hàu|ốc|sò|vẹm|cua/, 'so'], [/^cá |cá |lươn|mực|bạch tuộc|ceviche/, 'ca'], [/đậu hũ|tàu hủ|tào phớ|chao|tempeh/, 'dauhu'], [/gà |^gà|cánh|vịt|cút|ếch/, 'ga'], [/bông cải|súp lơ/, 'bong'], [/nấm/, 'nam'], [/khoai/, 'cu'], [/bắp n|bắp m|bắp x|chè bắp|bắp r/, 'bap'], [/chuối/, 'chuoi'], [/dưa hấu/, 'dua'], [/kem /, 'kem'], [/nước mắm|xì dầu|dầu|sốt|tương/, 'chai'], [/súp/, 'sup']];
+const MAUQ = [[/cam|quýt|đu đủ|xoài|hồng|đào/, '#f08a2c'], [/cà chua|táo|cherry|dâu|lựu|mận|vải|chôm/, '#d4432a'], [/nho|việt quất|măng cụt|vú sữa/, '#6f4a94'], [/bơ|ổi|thanh long|lê|kiwi|cóc|khế|bưởi|mãng|na/, '#7cb342']];
+const MAUL = [[/cam|đào|trà đá|bò húc|red bull|thể thao/, '#f2a13b'], [/cà phê|latte|cappu|ca cao|bạc xỉu|trà sữa|trà nóng|sô/, '#a8703f'], [/coca|gừng/, '#5a2d1a'], [/trà xanh|rau má|bơ|matcha/, '#8dbb55'], [/cà chua|dâu/, '#d4553a'], [/xoài|mía|chanh|táo/, '#f0cf55'], [/lọc|dừa/, '#b7dcea']];
+const THEONHOM = { tinhbot: 'chen', dam: 'thit', ca: 'ca', noitang: 'gan', dau: 'hat', sua: 'sua', rau: 'rau', sup: 'canh', giavi: 'chai', anvat: 'ngot', mon: 'dia' };
+function hinh(f) {
+  const n = f.n.toLowerCase(), mau = (b, m) => (b.find(x => x[0].test(n)) || [0, m])[1]; let k;
+  const r = RIENG.find(x => x[0].test(n)); if (r) k = r[1]; else if (/sữa chua|kefir/.test(n)) k = 'hu'; else if (/cà phê đen|espresso/.test(n)) k = 'tach';
+  else if (f.cat === 'traicay') k = /chuối/.test(n) ? 'chuoi' : /dưa hấu/.test(n) ? 'dua' : 'qua'; else if (f.cat === 'rau') k = /bông|súp lơ/.test(n) ? 'bong' : /nấm/.test(n) ? 'nam' : 'rau';
+  else if (f.cat === 'uong') k = /bia/.test(n) ? 'bia' : /rượu|margarita|mojito|gin/.test(n) ? 'vang' : /khoai/.test(n) ? 'gion' : /flan/.test(n) ? 'trung' : /sô-cô-la đen/.test(n) ? 'ngot' : /^sữa/.test(n) ? 'sua' : 'ly';
+  else if (f.cat === 'sua') k = 'sua'; else if (/^cơm (trắng|gạo)/.test(n)) k = 'chen'; else if (/^chè|sâm bổ/.test(n)) k = 'hu'; else k = (LOAI.find(x => x[0].test(n)) || [0, THEONHOM[f.cat] || 'dia'])[1];
+  const h = HINH[k]; return `<svg viewBox="0 0 48 48" aria-hidden="true">${typeof h === 'function' ? h(k === 'qua' ? mau(MAUQ, '#e0872f') : mau(MAUL, '#d9b36a')) : h}</svg>`;
+}
+const NET = (d, s = 24) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const IC = { nha: NET('M4 11h16a8 8 0 0 1-16 0zM9 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4M8 21h8'), mon: NET('M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4'), lich: NET('M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'), tien: NET('M3 17l6-6 4 4 8-9M15 6h6v6'), sach: NET('M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zM12 6v14'), trai: NET('M15 5l-7 7 7 7'), phai: NET('M9 5l7 7-7 7'), cong: NET('M12 5v14M5 12h14'), tru: NET('M5 12h14'), dong: NET('M6 6l12 12M18 6L6 18'), xuc: NET('M4 8a8 8 0 0 1 14-3l2 2M20 3v4h-4M20 16a8 8 0 0 1-14 3l-2-2M4 21v-4h4'), but: NET('M4 20l1-4L16 5l3 3L8 19zM14 7l3 3') };
+
+const fmt=n=>Math.round(n).toLocaleString('vi-VN');
+/* ===== MÓN: món gốc giữ nguyên thứ tự (nhật ký cũ lưu theo số thứ tự), món mới dùng mã chữ ===== */
+const $ = (s, g = document) => g.querySelector(s), $$ = (s, g = document) => [...g.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const NGOC = FOODS.length;
+/* purine ước tính cho món gốc chưa có số đo: mg mỗi khẩu phần, tính từ lượng đạm (xem Cẩm nang > Khoa học) */
+const UOC = { 'Vịt': 91, 'Cá lóc': 118, 'Phở bò tái': 54, 'Phở gà': 80, 'Bún bò Huế': 54, 'Bún riêu cua': 80, 'Bún đậu mắm tôm': 70, 'Hủ tiếu Nam Vang': 80, 'Mì Quảng': 70, 'Bánh canh giò heo': 53, 'Cháo lòng': 200 };
+FOODS.forEach((f, i) => { f.id = i; f.r = f.cat === 'mon' ? 'vn' : ''; if (f.pur === null && UOC[f.n]) f.pe = UOC[f.n]; if (['Bánh flan', 'Chè đậu xanh', 'Sô-cô-la đen 70%', 'Khoai tây chiên'].includes(f.n)) f.cat = 'anvat'; if (/^(Canh|Lẩu)/.test(f.n)) f.cat = 'sup'; });
+const MOI = DL.map(x => ({ id: x[0], n: x[1], u: x[2], g: x[3], k: x[4], p: x[5], c: x[6], f: x[7], src: x[8], pur: null, pe: x[9], cat: x[10], r: x[11], ng: x[12], su: x[13], na: x[14] }));
+const KHOMOI = new Map(MOI.map(f => [f.id, f])); let RIENGTOI = [];
+const TRONG = { id: '?', n: 'Món không còn trong kho', u: '1 phần', g: null, k: 0, p: 0, c: 0, f: 0, pur: null, src: 'p', cat: 'mon', r: '' };
+const tim = i => typeof i === 'number' ? (i < NGOC ? FOODS[i] : RIENGTOI[i - NGOC]) || TRONG : i?.startsWith?.('c:') ? RIENGTOI.find(f => f.id === i) || TRONG : KHOMOI.get(i) || TRONG;
+const KHOSAN = [...FOODS, ...MOI].map((f, i) => [f.cat === 'mon' && f.r === 'vn' ? 0 : 1, i, f]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
+const tatca = () => [...RIENGTOI.filter(f => !f.deleted), ...KHOSAN];
+const NHOM = [['', 'Tất cả'], ['mon', 'Món nấu sẵn'], ['tinhbot', 'Cơm, bún, bánh mì'], ['dam', 'Thịt, trứng'], ['ca', 'Cá, hải sản'], ['rau', 'Rau'], ['sup', 'Canh, súp'], ['dau', 'Đậu, hạt'], ['sua', 'Sữa'], ['traicay', 'Trái cây'], ['uong', 'Đồ uống'], ['anvat', 'Bánh, ăn vặt'], ['noitang', 'Nội tạng'], ['giavi', 'Gia vị']];
+const VUNG = [['', 'Mọi nơi'], ['vn', 'Việt Nam'], ['tay', 'Âu Mỹ'], ['nhat', 'Nhật'], ['han', 'Hàn'], ['hoa', 'Hoa'], ['thai', 'Thái'], ['ando', 'Ấn Độ'], ['toi', 'Món của mình']];
+const BUA = { s: 'Sáng', t: 'Trưa', x: 'Xế', o: 'Tối' }, NG = { u: 'USDA FNDDS 2021–2023', n: 'Bảng tổng hợp Nutrihome 2023', f: 'FitArchive, ước theo công thức nấu' };
+const so = (n, l = 0) => Number(n || 0).toLocaleString('vi-VN', { maximumFractionDigits: l });
+const bodau = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+
+function purOne(f, q) { if (f.pe != null) return f.pe * q; if (f.pur == null) return null; return (f.g ? f.pur * f.g / 100 : f.pur) * q; }
+const CON = /^(bia|rượu|margarita|mojito|gin )/i;
+const NGOT = f => (f.cat === 'uong' || f.cat === 'anvat') && ((f.su ?? 0) >= 20 || (f.su == null && f.c >= 14 && f.cat === 'uong') || (f.su == null && f.cat === 'anvat' && f.c >= 40));
+function nhan(f) {
+  if (f.tag) return [f.tag, 'nhãn bạn tự chọn'];
+  if (CON.test(f.n)) return /vang/i.test(f.n) ? ['warn', 'có cồn'] : ['stop', 'cồn cản thải acid uric'];
+  if (f.cat === 'noitang') return ['stop', 'nội tạng, purine cao'];
+  if (NGOT(f)) return ['warn', 'nhiều đường'];
+  if (f.src !== 'a') return ['ok', f.src === 'd' ? 'sữa, trứng gần như không có purine' : 'purine thực vật, ít liên quan cơn gout'];
+  const v = f.pur != null ? (f.g ? Math.max(f.pur, 0) : f.pur) : f.pe; if (v == null) return ['warn', 'chưa có số purine'];
+  if (f.pur == null && /phở|bún|hủ tiếu|bánh canh|lẩu|mì quảng|ramen/i.test(f.n) && v < 100) return ['warn', 'chừa nước dùng'];
+  return v < 100 ? ['ok', 'purine thấp'] : v < 200 ? ['warn', 'purine vừa'] : ['stop', 'purine cao'];
+}
+const CHU = { ok: 'Nhẹ', warn: 'Vừa phải', stop: 'Hạn chế' };
+const vien = f => { const [k, l] = nhan(f); return `<span class="nhan ${k}">${CHU[k]}</span>`; };
+const nq = q => so(q, 2);
+function phan(f, q) { if (/^\d+\s*g$/.test(f.u) && f.g) return so(f.g * q) + ' g'; const m = String(f.u).match(/^1\s+(.*)$/); if (m) return nq(q) + ' ' + m[1] + (f.g ? `, ${so(f.g * q)} g` : ''); return (q === 1 ? '' : nq(q) + ' × ') + f.u; }
+
+/* ===== NGÀY: tính theo giờ máy, không theo giờ UTC ===== */
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, ngayso = s => new Date(s + 'T00:00:00'), cong = (s, n) => { const d = ngayso(s); d.setDate(d.getDate() + n); return iso(d); }, homnay = () => iso(new Date());
+const dm = s => { const d = ngayso(s); return d.getDate() + '/' + (d.getMonth() + 1); }, THU = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'], cach = (a, b) => Math.round((ngayso(b) - ngayso(a)) / 864e5);
+const DAU = '2026-09-07';
+const thangthu = d => { const n = cach(DAU, d); return n < 14 ? 0 : Math.max(1, Math.min(12, Math.ceil((n - 13) / 30.44))); };
+function targets(d) { const p = PLAN[thangthu(d)], dau = +(so_ngay(d)?.metrics?.pain || 0) >= 4; return { kcal: p.kcal, pro: p.pro, fat: Math.round(p.kcal * .27 / 9), carb: Math.round((p.kcal - p.pro * 4 - p.kcal * .27) / 4), purA: p.ph === 0 || dau ? 150 : 250, dau, phase: PHASES[p.ph], ph: p.ph }; }
+
+/* ===== LƯU ===== */
+let DB = null, LA_CHU = true;
+const LS = { get(k) { try { return JSON.parse(localStorage.getItem('gh_' + k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem('gh_' + k, JSON.stringify(v)); } catch { } }, all(p) { const o = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k?.startsWith('gh_' + p)) o.push({ id: k.slice(3 + p.length), data: JSON.parse(localStorage.getItem(k)) }); } } catch { } return o; } };
+const chep = o => o ? JSON.parse(JSON.stringify(o)) : o;
+async function luuDoc(p, d) { LS.set(p.replace('/', '_'), d); if (!DB) return true; try { await DB.doc(p).set(d); return true; } catch { return false; } }
+async function docHet(c) { if (DB) try { const q = await DB.collection(c).get(); return (q.docs || []).map(d => ({ id: d.id, data: chep(d.data()) || {} })); } catch { } return LS.all(c + '_'); }
+
+let ngay = homnay(), SO = new Map(), tab = 'hom-nay', lanluu = new Map(), hen = null, moi = new Set();
+const so_ngay = d => SO.get(d);
+const trang = () => { let e = SO.get(ngay); if (!e) { e = { items: [], metrics: {} }; SO.set(ngay, e); } e.items ||= []; e.metrics ||= {}; return e; };
+function tong(items) { const r = { k: 0, p: 0, c: 0, f: 0, pur: 0, purA: 0, uoc: false, thieu: false }; for (const it of items || []) { const f = tim(it.i), v = purOne(f, it.q); r.k += f.k * it.q; r.p += f.p * it.q; r.c += f.c * it.q; r.f += f.f * it.q; if (v == null) { if (f.src === 'a') r.thieu = true; continue; } r.pur += v; if (f.src === 'a') { r.purA += v; if (f.pe != null) r.uoc = true; } } return r; }
+function ghi() { const d = ngay, e = trang(); e.at = new Date().toISOString(); $('#luu').textContent = 'Đang lưu…'; lanluu.set(d, e); clearTimeout(hen); hen = setTimeout(xa, 700); }
+async function xa() { clearTimeout(hen); hen = null; const v = [...lanluu]; lanluu.clear(); if (!v.length) return; let ok = true; for (const [d, e] of v) ok = await luuDoc('log/' + d, chep(e)) && ok; $('#luu').textContent = ok ? `Đã lưu lúc ${new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}` : 'Chưa gửi lên được. Bản trên máy này vẫn còn, app sẽ gửi lại khi bạn sửa tiếp.'; }
+addEventListener('pagehide', xa); document.addEventListener('visibilitychange', () => document.hidden && xa());
+
+/* ===== THÔNG BÁO, SỐ CHẠY ===== */
+let tb; function bao(c, lui) { const b = BAO; $('span', b).textContent = c; const n = $('button', b); n.hidden = !lui; n.onclick = () => { b.classList.remove('co'); lui(); }; b.classList.add('co'); clearTimeout(tb); tb = setTimeout(() => b.classList.remove('co'), lui ? 5500 : 2400); const h = $('#hop'); (h.open ? h : document.body).append(b); }
+const EM = matchMedia('(prefers-reduced-motion:reduce)').matches;
+function chay(el, den) { if (!el) return; const tu = +el.dataset.v || 0; el.dataset.v = den; if (EM || tu === den || document.hidden) return el.textContent = so(den); const t0 = performance.now(); (function b(t) { const x = Math.min(1, (t - t0) / 700), y = 1 - (1 - x) ** 3; if (+el.dataset.v !== den) return; el.textContent = so(tu + (den - tu) * y); if (x < 1) requestAnimationFrame(b); })(t0); }
+const doiLai = () => { const d = ngay, cu = chep(trang()); return () => { SO.set(d, cu); if (ngay !== d) ngay = d; ghi(); veNay(); }; };
+
+/* ===== HÔM NAY ===== */
+const R = 172, CV = 2 * Math.PI * R;
+function veKhung() {
+  const hoa = Array.from({ length: 24 }, (_, i) => `<g transform="rotate(${i * 15} 190 190)"><path d="M190 41q7 6 0 13q-7-7 0-13" fill="#2b4c9b"/><circle cx="196" cy="60" r="1.600" fill="#2b4c9b" opacity=".6"/></g>`).join('');
+  $('#mam').innerHTML = `<svg viewBox="0 0 380 380" aria-hidden="true"><circle cx="190" cy="196" r="183" fill="#0e3f27"/><circle cx="190" cy="190" r="${R}" fill="none" stroke="#ffffff2e" stroke-width="15"/><circle id="vong" cx="190" cy="190" r="${R}" fill="none" stroke="#f6c64a" stroke-width="15" stroke-linecap="round" stroke-dasharray="${CV}" stroke-dashoffset="${CV}" transform="rotate(-90 190 190)"/><circle cx="190" cy="190" r="158" fill="#eef1e8"/><circle cx="190" cy="190" r="154" fill="#fdfdfb"/>${hoa}<circle cx="190" cy="190" r="127" fill="none" stroke="#2b4c9b" stroke-width="1.500"/><circle cx="190" cy="190" r="66" fill="#f0f4ea"/></svg><div id="tam"><b id="con" data-v="0">0</b><span id="conchu"></span></div><div id="bats"></div>`;
+}
+let batcu = new Set();
+function veMam() {
+  const e = trang(), t = targets(ngay), s = tong(e.items), con = Math.round(t.kcal - s.k), v = $('#vong');
+  v.style.strokeDashoffset = CV * (1 - Math.min(1, s.k / t.kcal)); v.style.stroke = con < -60 ? '#ff9c7d' : '#f6c64a'; chay($('#con'), Math.abs(con)); $('#conchu').textContent = con >= 0 ? 'kcal còn lại' : 'kcal vượt mức';
+  const gop = []; e.items.forEach((it, ix) => { const g = gop.find(x => x.i === it.i); g ? g.q += it.q : gop.push({ i: it.i, q: it.q, ix }); });
+  const hien = gop.length > 9 ? gop.slice(-8) : gop, du = gop.length - hien.length, n = Math.max(hien.length + (du ? 1 : 0), 1), c = n <= 6 ? 66 : 56, dat = k => { const g = (k / n) * 2 * Math.PI - Math.PI / 2; return `--x:${50 + 29.500 * Math.cos(g)};--y:${50 + 29.500 * Math.sin(g)};--c:${c}px`; };
+  let h = ''; if (!hien.length) h = [0, 1, 2, 3, 4].map(k => { const g = k / 5 * 2 * Math.PI - Math.PI / 2; return `<button class="bat cho" data-a="them" aria-label="Thêm món" style="--x:${50 + 29.500 * Math.cos(g)};--y:${50 + 29.500 * Math.sin(g)};--c:62px">+</button>`; }).join('');
+  hien.forEach((g, k) => { const f = tim(g.i); h += `<button class="bat${batcu.has(String(g.i)) ? '' : ' moi'}" data-a="sua" data-ix="${g.ix}" style="${dat(k)};--t:${k * .05}s" aria-label="${esc(f.n)}, ${esc(phan(f, g.q))}">${hinh(f)}${g.q > 1 ? `<em>${nq(g.q)}</em>` : ''}</button>`; });
+  if (du) h += `<button class="bat cho" data-a="cuon" style="${dat(hien.length)}" aria-label="Còn ${du} món nữa">+${du}</button>`; $('#bats').innerHTML = h; batcu = new Set(gop.map(g => String(g.i)));
+  const cp = t.purA - s.purA; let c1;
+  if (!e.items.length) c1 = ngay === homnay() ? 'Mâm hôm nay còn trống. Bấm vào một cái bát để ghi món đầu tiên.' : 'Ngày này chưa ghi món nào.';
+  else if (cp < 0) c1 = `Thịt cá hôm nay đã quá mức ${so(-cp)} mg purine. Bữa tới chọn trứng, đậu hũ, sữa chua và nhiều rau.`;
+  else if (cp < 40) c1 = 'Thịt cá hôm nay vừa đủ rồi. Phần đạm còn lại lấy từ trứng, đậu hũ, sữa.';
+  else if (con < 0) c1 = 'Đã qua mức năng lượng của ngày. Mai ăn lại bình thường, đừng nhịn bữa để bù.';
+  else c1 = `Còn ăn được khoảng ${so(Math.round(cp / 1.412 / 10) * 10)} g ức gà hoặc ${so(Math.round(cp / .909 / 10) * 10)} g thịt heo nạc trước khi chạm mức purine.`;
+  $('#loi').textContent = c1;
+}
+const ong = (v, t, m, them = 0) => { const a = Math.min(100, v / t * 100), b = Math.min(100 - a, them / t * 100); return `<div class="ong"><i style="--w:${a}%;${m ? '--m:' + m : ''}"></i>${them ? `<i style="--l:${a}%;--w:${b}%;${m ? '--m:' + m : ''}"></i>` : ''}</div>`; };
+const mauPur = (v, t) => v > t ? 'var(--ot)' : v > t * .8 ? 'var(--nghe)' : 'var(--nut)';
+const dong3 = (s, t, th = { p: 0, c: 0, f: 0 }) => `<div class="ba">${[['Đạm', 'p', t.pro, 'var(--lam)'], ['Tinh bột', 'c', t.carb, 'var(--nghe)'], ['Béo', 'f', t.fat, 'var(--ot)']].map(([l, k, m, c]) => `<div class="do"><small>${l}</small>${ong(s[k], m, c, th[k])}<span><b>${so(s[k] + th[k])}</b> <small>/ ${so(m)} g</small></span></div>`).join('')}</div>`;
+function veThuoc() {
+  const s = tong(trang().items), t = targets(ngay);
+  $('#thuoc').innerHTML = `<div class="do"><div class="hang giua"><h2>Purine từ thịt cá</h2><span><b>${s.uoc ? '≈ ' : ''}${so(s.purA)}</b> <small>/ ${t.purA} mg</small></span></div>${ong(s.purA, t.purA, mauPur(s.purA, t.purA))}${t.dau ? '<small>Đau từ 4 trở lên nên mức hôm nay hạ còn 150 mg.</small>' : ''}${s.thieu ? '<small>Có món chưa có số purine, tổng thật cao hơn.</small>' : ''}<small>Rau, nấm, đậu: ${so(Math.max(0, s.pur - s.purA))} mg, không tính vào mức này.</small></div>${dong3(s, t)}`;
+}
+function dongMon(f, q, duoi, phai, a, d) { return `<div class="mon"><button data-a="${a}" ${d} class="hinh" aria-label="Xem ${esc(f.n)}">${hinh(f)}</button><button data-a="${a}" ${d}><span class="ten">${esc(f.n)}</span><small>${duoi}</small></button>${phai}</div>`; }
+function veBua() {
+  const e = trang(), nhom = { s: [], t: [], x: [], o: [], '': [] }; e.items.forEach((it, ix) => (nhom[it.b] || nhom['']).push([it, ix]));
+  $('#bua').innerHTML = `<h2>Đã ăn gì</h2>` + Object.entries({ ...BUA, '': 'Chưa chia bữa' }).filter(([k]) => k || nhom[''].length).map(([k, ten]) => { const ds = nhom[k], kc = ds.reduce((a, [it]) => a + tim(it.i).k * it.q, 0);
+    return `<div class="bua"><div class="hang giua"><h3>${ten} ${kc ? `<small>${so(kc)} kcal</small>` : ''}</h3>${k ? `<button class="tron" data-a="them" data-b="${k}" aria-label="Thêm món bữa ${ten.toLowerCase()}">${IC.cong}</button>` : ''}</div>${ds.map(([it, ix]) => { const f = tim(it.i); return dongMon(f, it.q, `${esc(phan(f, it.q))}<br>${so(f.k * it.q)} kcal`, `<div class="sl"><button class="tron" data-a="bot" data-ix="${ix}" aria-label="Bớt ${esc(f.n)}">${IC.tru}</button><b>${nq(it.q)}</b><button class="tron" data-a="tang" data-ix="${ix}" aria-label="Thêm ${esc(f.n)}">${IC.cong}</button></div>`, 'sua', `data-ix="${ix}"`); }).join('')}</div>`; }).join('');
+}
+const MATD = ['#7cc06c', '#7cc06c', '#a4c95c', '#c9cf52', '#ecc648', '#f0b13c', '#ef9538', '#ea7a38', '#e05c36', '#cf4330', '#b5302a'];
+function matve(p) { const y = 34 - p * 1.1, d = p * .5; return `<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle id="mat" cx="32" cy="32" r="29" fill="${MATD[p]}"/><ellipse cx="22" cy="26" rx="3.400" ry="${Math.max(1.200, 4 - p * .28)}" fill="#17261b"/><ellipse cx="42" cy="26" rx="3.400" ry="${Math.max(1.200, 4 - p * .28)}" fill="#17261b"/><path d="M15 ${17 + d}l11 ${-1 + d}M49 ${17 + d}l-11 ${-1 + d}" stroke="#17261b" stroke-width="2.600" stroke-linecap="round" opacity="${p > 3 ? 1 : 0}"/><path d="M20 42Q32 ${54 - p * 2.400} 44 42" stroke="#17261b" stroke-width="3.400" fill="none" stroke-linecap="round"/></svg>`; }
+const MUCD = p => p === 0 ? 'Không đau' : p < 4 ? 'Hơi ê, vẫn đi lại được' : p < 7 ? 'Đau rõ, nghỉ khớp' : 'Đau nhiều, gọi bác sĩ';
+function veChiso() {
+  const m = trang().metrics, nuoc = +(m.water || 0), ly = Math.round(nuoc / .25), pain = m.pain === undefined || m.pain === '' ? null : +m.pain;
+  const buoc = (k, ten, v, b, dv) => `<div><h3>${ten}</h3><div class="sl"><button class="tron" data-a="buoc" data-k="${k}" data-n="${-b}" aria-label="Giảm ${ten.toLowerCase()}">${IC.tru}</button><input id="m_${k}" data-m="${k}" inputmode="decimal" value="${esc(v)}" placeholder="${dv}" aria-label="${ten}" style="text-align:center;padding:8px 4px"><button class="tron" data-a="buoc" data-k="${k}" data-n="${b}" aria-label="Tăng ${ten.toLowerCase()}">${IC.cong}</button></div></div>`;
+  $('#chiso').innerHTML = `<h2>Người hôm nay thế nào</h2>
+  <div><div class="hang" style="flex-wrap:nowrap">${matve(pain ?? 0)}<div><h3 id="muc-dau">${pain === null ? 'Khớp có đau không?' : `Đau ${pain}/10. ${MUCD(pain)}`}</h3></div></div><input type="range" id="m_pain" min="0" max="10" step="1" value="${pain ?? 0}" aria-label="Mức đau khớp từ 0 đến 10">${pain >= 7 ? '<p class="note stop">Sốt từ 38,5°C kèm khớp sưng nóng đỏ thì đi cấp cứu ngay, có thể là nhiễm trùng khớp.</p>' : ''}</div>
+  <div><div class="hang giua"><h3>Nước</h3><span><b>${so(nuoc, 2)}</b> <small>/ 3 lít</small></span></div><div class="coc">${Array.from({ length: 12 }, (_, i) => `<button data-a="nuoc" data-n="${i + 1}" class="${i < ly ? 'day' : ''}" aria-label="${i + 1} ly" aria-pressed="${i < ly}"><svg width="30" height="36" viewBox="0 0 30 36" aria-hidden="true"><path d="M4 3h22l-3 28q0 3-3 3H10q-3 0-3-3z" fill="var(--lom)" stroke="var(--phu)" stroke-width="1.600"/><path class="nuoc" d="M5.600 11h18.800L22.200 31q0 1.800-2 1.800H9.800q-2 0-2-1.800z" fill="#4aa5d8"/></svg></button>`).join('')}</div></div>
+  <div class="o2" style="gap:18px">${buoc('w', 'Cân nặng', m.w || '', .1, 'kg')}${buoc('sleep', 'Ngủ', m.sleep || '', .5, 'giờ')}</div>
+  <div><h3>Vận động</h3><select id="m_train" data-m="train" aria-label="Vận động hôm nay"><option value="">Chưa chọn</option>${[...new Set(['Nghỉ (đúng kế hoạch)', 'Nghỉ khớp — đang gout cấp', 'Đi bộ', 'Bơi / đi bộ dưới nước', 'Xe đạp tĩnh tại', 'Gym — buổi A', 'Gym — buổi B', 'Gym — full body', m.train].filter(Boolean))].map(x => `<option${x === m.train ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></div>
+  <div><h3>Ghi chú</h3><input id="m_note" data-m="note" value="${esc(m.note)}" placeholder="Chân hết sưng, ngủ ngon…" aria-label="Ghi chú"></div>`;
+}
+function veNgay() {
+  const h = homnay(); $('#tieude').textContent = ngay === h ? 'Hôm nay ăn gì' : ngay === cong(h, -1) ? 'Hôm qua' : `${ngayso(ngay).toLocaleDateString('vi-VN', { weekday: 'long' }).replace(/^./, c => c.toUpperCase())} ${dm(ngay)}`; $('#sau').disabled = ngay >= h; $('#sau').style.opacity = ngay >= h ? .35 : 1; $('#chonngay').value = ngay; $('#chonngay').max = h;
+  let cuoi = h; if (cach(ngay, h) > 6) cuoi = cong(ngay, 3); $('#bay').innerHTML = Array.from({ length: 7 }, (_, i) => { const d = cong(cuoi, i - 6), e = SO.get(d); return `<button data-a="ngay" data-d="${d}" aria-pressed="${d === ngay}" class="${e?.items?.length ? 'co' : ''}" aria-label="${dm(d)}">${THU[ngayso(d).getDay()]}<b>${ngayso(d).getDate()}</b><i></i></button>`; }).join('');
+}
+function veNay(chinhso) { veNgay(); veMam(); veThuoc(); veBua(); if (chinhso !== 0) veChiso(); }
+
+/* quay món: chọn trong phần còn lại của ngày */
+let qv = 'vn', qf = null;
+function hopNay() { const s = tong(trang().items), t = targets(ngay), kc = t.kcal - s.k, pu = t.purA - s.purA; return tatca().filter(f => f.cat === 'mon' && f.k >= 180 && f.k <= Math.max(260, Math.min(kc, 750)) && nhan(f)[0] !== 'stop' && (f.src !== 'a' || (purOne(f, 1) ?? 999) <= Math.max(pu, 0)) && (qv === 'vn' ? f.r === 'vn' : qv === 'a' ? ['nhat', 'han', 'hoa', 'thai', 'ando', 'a'].includes(f.r) : qv === 'tay' ? f.r === 'tay' : f.src !== 'a')); }
+function veQuay(tt = '') {
+  $('#quay').innerHTML = `<h2>Chưa biết ăn gì?</h2><div class="chon">${[['vn', 'Món Việt'], ['a', 'Món Á'], ['tay', 'Món Âu Mỹ'], ['chay', 'Không thịt cá']].map(([k, l]) => `<button data-a="qv" data-k="${k}" aria-pressed="${qv === k}">${l}</button>`).join('')}</div><div id="may" class="${tt}"><div class="hinh">${hinh(qf || { n: 'dĩa', cat: 'mon' })}</div><div>${qf ? `<h3>${esc(qf.n)}</h3><small>${esc(qf.u)}, ${so(qf.k)} kcal, ${so(qf.p)} g đạm</small>` : '<p>Bấm quay, app bốc một món vừa với phần kcal và purine còn lại hôm nay.</p>'}</div></div><div class="hang"><button class="nut nho${qf ? ' phu' : ''}" data-a="quay">${IC.xuc}${qf ? 'Quay lại' : 'Quay món'}</button>${qf && tt !== 'chay' ? '<button class="nut nho" data-a="quayxem">Lấy món này</button>' : ''}</div>`;
+}
+function quay() { const ds = hopNay(); if (!ds.length) { qf = null; veQuay(); return bao('Phần còn lại hôm nay không đủ cho một món kiểu này. Thử “Không thịt cá”.'); } const dich = ds[Math.random() * ds.length | 0]; if (EM) { qf = dich; return veQuay('xong'); } let n = 0; (function b() { qf = n < 11 ? ds[Math.random() * ds.length | 0] : dich; veQuay(n < 11 ? 'chay' : 'xong'); if (n++ < 11) setTimeout(b, 50 + n * n * 1.6); })(); }
+
+/* ===== HỘP THÊM MÓN ===== */
+let H = null; const hop = $('#hop');
+const dodo = f => `${bodau(f.n)} ${bodau((NHOM.find(x => x[0] === f.cat) || [])[1] || '')}`;
+function loc(q, cat, vung, nhe) { const w = bodau(q || '').split(/\s+/).filter(Boolean); let ds = tatca().filter(f => (!cat || f.cat === cat) && (!vung || (vung === 'toi' ? f.custom : f.r === vung)) && (!nhe || nhan(f)[0] === 'ok') && w.every(x => dodo(f).includes(x))); if (w.length) { const k = w.join(' '), d = f => { const n = bodau(f.n); return (n.startsWith(k) ? 0 : (' ' + n).includes(' ' + k) ? 1 : 2) + n.length / 200; }; ds.sort((a, b) => d(a) - d(b)); } return ds; }
+function hayan() { const c = new Map(); [...SO].sort((a, b) => a[0] < b[0] ? 1 : -1).slice(0, 60).forEach(([, e]) => (e.items || []).forEach(it => { const f = tim(it.i); if (f !== TRONG) c.set(f, (c.get(f) || 0) + 1); })); return [...c].sort((a, b) => b[1] - a[1]).map(x => x[0]).slice(0, 12); }
+const buaGio = () => { const h = new Date().getHours(); return h < 10 ? 's' : h < 14 ? 't' : h < 17 ? 'x' : 'o'; };
+function moHop(o) { H = { mh: 'tim', q: '', cat: '', b: buaGio(), dem: 0, ...o }; veHop(); if (!hop.open) hop.showModal(); if (H.mh === 'tim' && matchMedia('(hover:hover)').matches) $('#timo')?.focus(); }
+const dau = (t, lui) => `<div class="dau">${lui ? `<button class="tron" data-a="lui" aria-label="Quay lại">${IC.trai}</button>` : ''}<h2>${t}</h2><button class="tron" data-a="dong" aria-label="Đóng">${IC.dong}</button></div>`;
+const chips = (ds, v, a) => `<div class="chon">${ds.map(([k, l]) => `<button data-a="${a}" data-k="${k}" aria-pressed="${v === k}">${l}</button>`).join('')}</div>`;
+const dongTim = f => dongMon(f, 1, `${esc(f.u)}, ${so(f.k)} kcal ${vien(f)}`, `<button class="tron" data-a="${H?.ss ? 'xem' : 'nhanh'}" data-id="${esc(f.id)}" aria-label="Thêm ${esc(f.n)}">${H?.ss ? IC.phai : IC.cong}</button>`, 'xem', `data-id="${esc(f.id)}"`);
+function veKq() { const co = H.q || H.cat, ds = loc(H.q, H.cat, '', 0), hay = hayan(); $('#kq').innerHTML = !co && hay.length ? `<h3>Hay ăn</h3>${hay.map(dongTim).join('')}<h3 style="margin-top:18px">Món Việt quen thuộc</h3>${loc('', 'mon', 'vn').slice(0, 20).map(dongTim).join('')}` : ds.length ? ds.slice(0, 70).map(dongTim).join('') + (ds.length > 70 ? `<p class="sub">Còn ${ds.length - 70} món. Gõ thêm vài chữ để lọc.</p>` : '') : `<div class="note stack"><p>Chưa có món “${esc(H.q)}”. Thử gõ không dấu, tên ngắn hơn, hoặc tự thêm.</p><button class="nut nho" data-a="monmoi">Thêm món này</button></div>`; }
+const BAO = $('#bao');
+function veHop() {
+  document.body.append(BAO); veHop2(); if (hop.open) hop.append(BAO);
+}
+function veHop2() {
+  if (H.mh === 'tim') { hop.innerHTML = dau(H.ss ? `So với ${esc(H.ss.n)}` : 'Thêm món') + `<div class="than" id="cuonhop">${H.ss ? '' : chips(Object.entries(BUA), H.b, 'chonbua')}<input type="search" id="timo" placeholder="Gõ tên món, không dấu cũng được" value="${esc(H.q)}" autocomplete="off" aria-label="Tìm món">${chips(NHOM, H.cat, 'chonnhom')}<div id="kq"></div></div>${H.dem ? `<div class="cuoi"><button class="nut" data-a="dong">Xong, đã thêm ${H.dem} món</button></div>` : ''}`; veKq(); }
+  else if (H.mh === 'ct') veCt(); else if (H.mh === 'ss') veSs(); else if (H.mh === 'form') veForm();
+}
+function thayNhe(f) { if (f.src !== 'a' && !NGOT(f) && nhan(f)[0] === 'ok') return []; const p0 = f.src === 'a' ? purOne(f, 1) ?? 200 : 0; return tatca().filter(x => x !== f && x.cat === f.cat && nhan(x)[0] === 'ok' && Math.abs(x.k - f.k) < Math.max(60, f.k * .35) && (x.src !== 'a' || (purOne(x, 1) ?? 999) < p0 * .75)).sort((a, b) => (a.r !== f.r) - (b.r !== f.r) || b.p - a.p).slice(0, 3); }
+function veCt() {
+  const f = H.f, sua = H.ix != null, [k, l] = nhan(f), th = thayNhe(f);
+  hop.innerHTML = dau(sua ? 'Sửa món' : 'Chi tiết món', !sua) + `<div class="than"><div id="ct"><div id="ctdau"><div class="hinh">${hinh(f)}</div><div><h2>${esc(f.n)}</h2><p class="sub" id="ctphan"></p><span class="nhan ${k}">${CHU[k]}: ${esc(l)}</span></div></div>
+  ${sua ? chips(Object.entries(BUA), H.b, 'chonbua') : ''}
+  <div><div class="hang giua"><h3>Ăn bao nhiêu</h3><div class="sl"><button class="tron" data-a="q" data-n="-.25" aria-label="Bớt">${IC.tru}</button><b id="qso"></b><button class="tron" data-a="q" data-n=".25" aria-label="Thêm">${IC.cong}</button></div></div><input type="range" id="qr" min="0.25" max="4" step="0.25" value="${H.q0}" aria-label="Số phần"></div><div class="stack" id="ctso"></div>
+  ${f.note ? `<p class="note">${esc(f.note)}</p>` : ''}${/phở|bún|hủ tiếu|bánh canh|mì quảng|ramen|lẩu|cháo lòng/i.test(f.n) && f.src === 'a' && f.cat !== 'tinhbot' ? '<p class="note">Purine tan vào nước hầm mà chưa ai đo được bao nhiêu. Ăn cái, chừa nước là chắc nhất.</p>' : ''}
+  ${th.length ? `<div><h3>Đổi sang món nhẹ hơn</h3>${th.map(x => dongMon(x, 1, `${esc(x.u)}, ${so(x.k)} kcal, ${so(x.p)} g đạm`, `<button class="tron" data-a="xem" data-id="${esc(x.id)}" aria-label="Xem ${esc(x.n)}">${IC.phai}</button>`, 'xem', `data-id="${esc(x.id)}"`)).join('')}</div>` : ''}
+  <div class="hang"><button class="nut nho phu" data-a="sosanh">So với món khác</button>${f.custom ? '<button class="nut nho phu" data-a="suaform">Sửa số liệu</button>' : ''}${sua ? '<button class="nut nho phu" data-a="xoa">Bỏ món này</button>' : ''}</div>
+  <p class="sub">${f.custom ? 'Món bạn tự thêm.' : `Nguồn: ${NG[f.ng] || (f.cat === 'mon' || f.cat === 'sup' ? 'Bảng tổng hợp Nutrihome' : 'Bảng thành phần thực phẩm Việt Nam 2007, USDA')}.`} ${f.src !== 'a' ? '' : f.pe != null ? 'Purine là số ước từ lượng đạm, chưa ai đo cho món này.' : f.pur != null && !f.custom ? 'Purine theo Kaneko 2014 và USDA.' : ''}</p></div></div><div class="cuoi"><button class="nut" data-a="${sua ? 'luusua' : 'themct'}"></button></div>`; ctSo();
+}
+function ctSo() {
+  const f = H.f, q = H.q0, ds = trang().items.filter((_, i) => i !== H.ix), s = tong(ds), t = targets(ngay), v = purOne(f, q), a = f.src === 'a';
+  $('#qso').textContent = nq(q); $('#qr').value = q; $('#qr').style.setProperty('--p', (Math.min(q, 4) - .25) / 3.75 * 100 + '%'); $('#ctphan').textContent = phan(f, q);
+  const kc = f.p * 4 + f.c * 4 + f.f * 9 || 1;
+  $('#ctso').innerHTML = `<div class="do"><div class="hang giua"><span><b style="font-size:26px">${so(f.k * q)}</b> kcal</span><small>${ngay === homnay() ? 'cả ngày' : 'ngày đó'} thành ${so(s.k + f.k * q)} / ${so(t.kcal)}</small></div>${ong(s.k, t.kcal, s.k + f.k * q > t.kcal * 1.05 ? 'var(--ot)' : 'var(--nut)', f.k * q)}</div>
+  <div class="do"><div class="hang giua"><span><b>${v == null ? (a ? 'Chưa có số' : 'Không tính') : (f.pe != null && a ? '≈ ' : '') + so(v) + ' mg'}</b> purine${a ? '' : ' (không phải thịt cá)'}</span>${a ? `<small>cả ngày thành ${so(s.purA + (v || 0))} / ${t.purA}</small>` : ''}</div>${a ? ong(s.purA, t.purA, mauPur(s.purA + (v || 0), t.purA), v || 0) : ''}</div>
+  <div>${[['Đạm', f.p, 4, 'var(--lam)'], ['Tinh bột', f.c, 4, 'var(--nghe)'], ['Béo', f.f, 9, 'var(--ot)']].map(([l, g, h, m]) => `<div class="cot"><span>${l}</span>${ong(g * h, kc, m)}<span class="num"><b>${so(g * q, 1)}</b> g</span></div>`).join('')}</div>${f.su != null ? `<p class="sub">Trong đó đường ${so(f.su * q, 1)} g, natri ${so(f.na * q)} mg.</p>` : ''}`;
+  const n = $('.cuoi .nut', hop); n.textContent = H.ix != null ? 'Lưu thay đổi' : `Thêm vào bữa ${BUA[H.b].toLowerCase()}`;
+}
+function veSs() { const a = H.ss, b = H.f, o = (l, x, y, dv, kem) => { const m = Math.max(x || 0, y || 0, .1); return `<div class="ss2"><div class="hang giua"><b>${x == null ? '?' : so(x, 1)}</b><small>${l}${dv ? ', ' + dv : ''}</small><b>${y == null ? '?' : so(y, 1)}</b></div><div class="hai">${ong(x || 0, m, kem && x > y ? 'var(--ot)' : 'var(--nut)')}${ong(y || 0, m, kem && y > x ? 'var(--ot)' : 'var(--nut)')}</div></div>`; }, pu = f => f.src === 'a' ? purOne(f, 1) : 0;
+  hop.innerHTML = dau('So sánh', 1) + `<div class="than"><div class="ss">${[a, b].map(f => `<div><div class="hinh" style="width:84px;height:84px">${hinh(f)}</div><h3>${esc(f.n)}</h3><small>${esc(f.u)}</small>${vien(f)}</div>`).join('')}</div><div class="stack">${o('Năng lượng', a.k, b.k, 'kcal', 1)}${o('Purine thịt cá', pu(a), pu(b), 'mg', 1)}${o('Đạm', a.p, b.p, 'g')}${o('Tinh bột', a.c, b.c, 'g')}${o('Béo', a.f, b.f, 'g', 1)}</div><div class="ss"><button class="nut nho phu" data-a="xem" data-id="${esc(a.id)}">Chọn món này</button><button class="nut nho phu" data-a="xem" data-id="${esc(b.id)}">Chọn món này</button></div></div>`; }
+function veForm() { const f = H.f || {}, o = (id, l, v, x = '') => `<label for="${id}">${l}<input id="${id}" value="${esc(v ?? '')}" ${x}></label>`, sx = 'inputmode="decimal"';
+  hop.innerHTML = dau(H.f ? 'Sửa món của mình' : 'Thêm món của mình', 1) + `<form class="than" id="form"><p>Lấy số trên bao bì hoặc ước chừng. Bắt buộc có tên, khẩu phần và kcal.</p>${o('f_n', 'Tên món', f.n ?? H.q, 'placeholder="Bánh canh cua mẹ nấu" required')}<div class="o2">${o('f_u', 'Khẩu phần', f.u ?? '1 tô', 'required')}${o('f_g', 'Nặng mấy gram', f.g, sx + ' placeholder="không biết thì bỏ trống"')}${o('f_k', 'kcal', f.k, sx + ' required')}${o('f_p', 'Đạm (g)', f.p, sx)}${o('f_c', 'Tinh bột (g)', f.c, sx)}${o('f_f', 'Béo (g)', f.f, sx)}</div><label for="f_src">Món này là<select id="f_src">${[['a', 'Có thịt, cá, hải sản'], ['p', 'Rau, đậu, nấm, tinh bột'], ['d', 'Sữa, trứng']].map(([k, l]) => `<option value="${k}"${f.src === k ? ' selected' : ''}>${l}</option>`).join('')}</select></label><label for="f_cat">Nhóm<select id="f_cat">${NHOM.slice(1).map(([k, l]) => `<option value="${k}"${(f.cat || 'mon') === k ? ' selected' : ''}>${l}</option>`).join('')}</select></label>${o('f_pur', 'Purine (có gram thì ghi mg trên 100 g, không thì mg cả phần)', f.pur, sx + ' placeholder="không biết thì bỏ trống"')}<label for="f_tag">Nhãn<select id="f_tag">${[['', 'Tự tính từ purine'], ['ok', 'Nhẹ'], ['warn', 'Vừa phải'], ['stop', 'Hạn chế']].map(([k, l]) => `<option value="${k}"${(f.tag || '') === k ? ' selected' : ''}>${l}</option>`).join('')}</select></label>${o('f_note', 'Ghi chú', f.note)}<p id="f_loi" class="note stop" hidden></p></form><div class="cuoi">${H.f ? '<button class="nut phu" data-a="xoamon">Ẩn món</button>' : ''}<button class="nut" data-a="luumon">Lưu món</button></div>`; }
+const sothuc = s => { s = String(s).trim().replace(',', '.'); return s === '' ? null : Number(s); };
+async function luuMon() { const v = id => $('#' + id).value.trim(), loi = t => { const l = $('#f_loi'); l.hidden = false; l.textContent = t; l.scrollIntoView({ block: 'nearest' }); }, n = v('f_n'), u = v('f_u'); if (!n) return loi('Món cần có tên.'); if (!u) return loi('Ghi khẩu phần, ví dụ “1 tô” hoặc “100 g”.'); const S = {}; for (const k of ['g', 'k', 'p', 'c', 'f', 'pur']) { S[k] = sothuc(v('f_' + k)); if (S[k] !== null && !(S[k] >= 0)) return loi('Ô số chỉ nhận số từ 0 trở lên.'); } if (S.k === null) return loi('Cần số kcal.');
+  const id = H.f ? H.f.id.slice(2) : String(Date.now()), d = { n, u, g: S.g || null, k: S.k, p: S.p || 0, c: S.c || 0, f: S.f || 0, pur: S.pur, src: v('f_src'), cat: v('f_cat'), tag: v('f_tag'), note: v('f_note'), deleted: false, at: new Date().toISOString() }; const ok = await luuDoc('custom/' + id, d); napRieng([...RIENGTOI.filter(x => x.id !== 'c:' + id).map(x => ({ id: x.id.slice(2), data: x.goc })), { id, data: d }]); H = { ...H, mh: 'ct', f: tim('c:' + id), q0: H.q0 || 1, sau: null }; veHop(); veNay(0); veThuVien(); bao(ok ? `Đã lưu ${n}` : 'Đã lưu trên máy này, chưa gửi lên được'); }
+function napRieng(ds) { RIENGTOI = ds.filter(r => r.data?.n).sort((a, b) => a.id < b.id ? -1 : 1).map(({ id, data: d }) => ({ goc: d, id: 'c:' + id, n: String(d.n), u: String(d.u || '1 phần'), g: +d.g || null, k: +d.k || 0, p: +d.p || 0, c: +d.c || 0, f: +d.f || 0, pur: d.pur === '' || d.pur == null ? null : +d.pur, src: ['a', 'p', 'd'].includes(d.src) ? d.src : 'a', cat: NHOM.some(x => x[0] === d.cat) ? d.cat : 'mon', note: d.note || '', tag: ['ok', 'warn', 'stop'].includes(d.tag) ? d.tag : '', custom: true, r: '', deleted: !!d.deleted })); }
+function them(f, q, tu) { trang().items.push({ i: f.id, q, b: H?.b || buaGio() }); ghi(); if (H) H.dem++; bayToi(f, tu); veNay(0); }
+function bayToi(f, tu) { if (EM || !tu) return; const a = tu.getBoundingClientRect(), dich = $('.cuoi', hop)?.getBoundingClientRect() || { left: innerWidth / 2, top: innerHeight - 80, width: 0 }, el = document.createElement('div'); el.className = 'bay hinh'; el.innerHTML = hinh(f); el.style.left = a.left + a.width / 2 - 26 + 'px'; el.style.top = a.top + a.height / 2 - 26 + 'px'; (hop.open ? hop : document.body).append(el); const dx = dich.left + dich.width / 2 - a.left - a.width / 2, dy = dich.top + 24 - a.top; el.animate([{ transform: 'none' }, { transform: `translate(${dx * .4}px,${dy * .2 - 90}px) scale(1.300) rotate(-12deg)`, offset: .45 }, { transform: `translate(${dx}px,${dy}px) scale(.3) rotate(20deg)`, opacity: .2 }], { duration: 620, easing: 'cubic-bezier(.4,0,.5,1)' }).onfinish = () => el.remove(); }
+hop.addEventListener('close', () => { document.body.append(BAO); H = null; }); hop.addEventListener('click', e => { if (e.target === hop) hop.close(); });
+
+/* ===== THƯ VIỆN ===== */
+let TV = { q: '', cat: '', vung: '', nhe: false, xep: '', n: 40 };
+function veThuVien() { $('#v-mon-an').innerHTML = `<div class="hang giua"><h1>Kho ${so(tatca().length)} món</h1><button class="nut nho" data-a="monmoi">${IC.cong}Món của mình</button></div><div class="stack"><input type="search" id="tvq" placeholder="Phở, sushi, pizza, ức gà…" value="${esc(TV.q)}" autocomplete="off" aria-label="Tìm trong kho món"><div>${chips(VUNG, TV.vung, 'tvvung')}${chips(NHOM, TV.cat, 'tvnhom')}</div><div class="hang"><button class="nut nho phu" data-a="tvnhe" aria-pressed="${TV.nhe}" style="${TV.nhe ? 'background:var(--okn);color:var(--okc)' : ''}">Chỉ món nhẹ purine</button><select id="tvxep" aria-label="Sắp xếp" style="width:auto;flex:1;max-width:240px">${[['', 'Xếp mặc định'], ['k', 'Ít kcal trước'], ['p', 'Nhiều đạm trước'], ['u', 'Ít purine trước']].map(([k, l]) => `<option value="${k}"${TV.xep === k ? ' selected' : ''}>${l}</option>`).join('')}</select></div></div><div><p class="sub" id="tvdem"></p><div id="ds"></div><div id="tvthem" style="padding-top:14px"></div></div>`; veDs(); }
+function veDs() { let ds = loc(TV.q, TV.cat, TV.vung, TV.nhe); const X = { k: (a, b) => a.k - b.k, p: (a, b) => b.p / (b.k || 1) - a.p / (a.k || 1), u: (a, b) => (a.src === 'a' ? purOne(a, 1) ?? 1e4 : 0) - (b.src === 'a' ? purOne(b, 1) ?? 1e4 : 0) }; if (X[TV.xep]) ds = [...ds].sort(X[TV.xep]); $('#tvdem').textContent = `${so(ds.length)} món`; $('#ds').innerHTML = ds.slice(0, TV.n).map(f => dongMon(f, 1, `${esc(f.u)}, ${so(f.k)} kcal, ${so(f.p)} g đạm`, vien(f), 'xem', `data-id="${esc(f.id)}"`)).join('') || '<p class="note">Không có món nào khớp. Bớt một bộ lọc hoặc gõ tên ngắn hơn.</p>'; $('#tvthem').innerHTML = ds.length > TV.n ? '<button class="nut phu rong" data-a="tvnua">Xem thêm</button>' : ''; }
+
+/* ===== THỰC ĐƠN ===== */
+const tuanNay = () => Math.max(1, Math.min(52, Math.floor(cach(DAU, homnay()) / 7) + 1)); let tuan = tuanNay(), thu = (new Date().getDay() + 6) % 7, DOI = {};
+const ngayTuan = (w, d) => cong(DAU, (w - 1) * 7 + d);
+function thucdon(w, d) { const m = MENUS[(w - 1) % 4][d], tg = targets(ngayTuan(w, d)); let r = [['s', m.s], ['t', m.t], ['x', m.x], ['o', m.o], ['x', m.u]].flatMap(([b, a]) => a.map(x => ({ ...x, b }))); r = fitDay(capAnimalPurine(r, tg.purA), tg.kcal).filter(x => x.q > 0); return r.map((x, k) => ({ ...x, b: x.b || 'x', ...(DOI[`${w}.${d}.${k}`] || {}) })); }
+function doiMon(k) { const key = `${tuan}.${thu}.${k}`, it = thucdon(tuan, thu)[k], f = tim(it.i), kc = f.k * it.q, pu = f.src === 'a' ? purOne(f, it.q) ?? 0 : 0, ds = tatca().filter(x => x.id !== it.i && x.cat === f.cat && nhan(x)[0] !== 'stop' && x.k > 0).map(x => { const q = Math.max(.25, Math.round(kc / x.k * 4) / 4); return { x, q }; }).filter(({ x, q }) => q <= 3 && Math.abs(x.k * q - kc) < Math.max(35, kc * .2) && (x.src !== 'a' || (purOne(x, q) ?? 999) <= Math.max(pu, 5) * 1.05) && x.p * q >= f.p * it.q * .7); if (!ds.length) return bao('Chưa tìm được món cùng nhóm, cùng mức kcal.'); const c = ds[Math.random() * ds.length | 0]; DOI[key] = { i: c.x.id, q: c.q }; veThucDon(); bao(`Đổi ${f.n} thành ${c.x.n}`); }
+function veThucDon() {
+  const d = ngayTuan(tuan, thu), it = thucdon(tuan, thu), s = tong(it), t = targets(d), m = MENUS[(tuan - 1) % 4][thu], tr = trainDay(tuan, thu);
+  $('#v-thuc-don').innerHTML = `<div class="hang giua"><h1>Thực đơn tuần ${tuan}</h1><div class="hang"><button class="tron" data-a="tuan" data-n="-1" aria-label="Tuần trước"${tuan <= 1 ? ' disabled' : ''}>${IC.trai}</button><button class="nut nho phu" data-a="tuan" data-n="0">Tuần này</button><button class="tron" data-a="tuan" data-n="1" aria-label="Tuần sau"${tuan >= 52 ? ' disabled' : ''}>${IC.phai}</button></div></div>
+  <div id="thu">${[0, 1, 2, 3, 4, 5, 6].map(i => { const x = ngayTuan(tuan, i); return `<button data-a="thu" data-n="${i}" aria-pressed="${i === thu}">${THU[(i + 1) % 7]}<b>${ngayso(x).getDate()}</b></button>`; }).join('')}</div>
+  <div class="the stack"><div class="hang giua"><span><b style="font-size:26px">${so(s.k)}</b> <small>/ ${so(t.kcal)} kcal</small></span><span>${s.uoc ? '≈ ' : ''}<b>${so(s.purA)}</b> <small>/ ${t.purA} mg purine thịt cá</small></span></div>${dong3(s, t)}<button class="nut" data-a="chepngay">${IC.but}Chép vào nhật ký ngày ${dm(d)}</button></div>
+  <div id="buas">${Object.entries(BUA).map(([b, ten]) => { const ds = it.map((x, k) => [x, k]).filter(([x]) => x.b === b); return `<div class="the bua"><div class="hang giua"><h2>${ten}${b === 'x' ? ' và uống thêm' : ''}</h2><small>${so(ds.reduce((a, [x]) => a + tim(x.i).k * x.q, 0))} kcal</small></div>${ds.map(([x, k]) => { const f = tim(x.i); return dongMon(f, x.q, `${esc(phan(f, x.q))}, ${so(f.k * x.q)} kcal`, `<button class="tron" data-a="doi" data-n="${k}" aria-label="Đổi ${esc(f.n)} sang món khác">${IC.xuc}</button>`, 'xem', `data-id="${esc(f.id)}"`); }).join('')}</div>`; }).join('')}</div>
+  <div class="the"><h2>Tập hôm đó: ${esc(tr.t)}</h2><p style="margin-top:6px;max-width:70ch">${esc(tr.d)}</p></div>${m.tip ? `<p class="note"><b>Mẹo cho ngày này</b>${esc(m.tip)}</p>` : ''}
+  <details><summary>Cách dùng thực đơn này</summary><div class="stack"><p>Bốn thực đơn xoay vòng theo tuần. Khẩu phần tinh bột tự co giãn theo mức kcal của tháng. Đây là khung, không phải luật: đổi đạm lấy đạm (150 g cá, 150 g gà, 3 trứng hoặc 200 g đậu hũ), đổi tinh bột lấy tinh bột (1 chén cơm, 1 củ khoai lang hoặc 100 g bún).</p><p>Trứng, đậu hũ, sữa chua nhiều còn thịt cá vừa phải vì cần khoảng 140 g đạm mỗi ngày mà purine động vật vẫn dưới 250 mg. Muốn thêm thịt thì bớt chỗ khác, app sẽ báo khi vượt.</p><p class="note warn"><b>Lỡ ăn quá tay một bữa</b>Đừng nhịn bữa sau để bù. Nhịn là thứ kích cơn gout. Cứ quay lại ở bữa kế tiếp.</p></div></details>`;
+}
+
+/* ===== TIẾN ĐỘ ===== */
+let roBieu;
+/* ba mục tiêu: giảm cân, yên gout, giữ và tăng cơ. Mỗi dòng nói bằng số đã ghi, thiếu số thì nói thiếu */
+const moinhat = k => { const a = [...TUANS.filter(x => x.id !== weekId()), ...(TUAN ? [{ id: weekId(), data: TUAN }] : [])].filter(x => sothuc(x.data?.[k] ?? '') > 0).sort((a, b) => a.id < b.id ? 1 : -1); return a.map(x => sothuc(x.data[k])); };
+function baMuc(ls, cw, dcan) {
+  const h = homnay(), t = targets(h), p = PLAN[thangthu(h)], cu = dcan ? cach(dcan, h) : 999, b7 = ls.filter(([d]) => d > cong(h, -7)), dam = b7.map(([, e]) => tong(e.items).p).filter(Boolean), tbd = dam.length ? dam.reduce((a, b) => a + b, 0) / dam.length : null, gym = b7.filter(([, e]) => /gym/i.test(e.metrics?.train || '')).length, canGym = t.ph >= 2 ? 3 : t.ph === 1 ? 2 : 0, dau30 = ls.filter(([d, e]) => d > cong(h, -30) && +(e.metrics?.pain || 0) >= 4).length, ghi30 = ls.filter(([d, e]) => d > cong(h, -30) && (e.metrics?.pain ?? '') !== '').length, ur = moinhat('uric'), ta = moinhat('ta');
+  const o = (ten, k, n, chu) => `<div><div class="hang giua"><h3>${ten}</h3><span class="nhan ${k}">${n}</span></div><p>${chu}</p></div>`;
+  return `<div class="the stack" id="ba"><h2>Ba mục tiêu đang tới đâu</h2>${cw && cu <= 14 ? o('Giảm cân', cw <= p.w + 1 ? 'ok' : 'warn', cw <= p.w + 1 ? 'Đúng đường' : 'Chậm hơn kế hoạch', `${so(cw, 1)} kg, kế hoạch lúc này khoảng ${so(p.w, 1)} kg.`) : o('Giảm cân', 'warn', 'Thiếu số', cw ? `Lần cân gần nhất đã ${cu} ngày trước. Cân lại buổi sáng rồi ghi ở mục Hôm nay.` : 'Cân buổi sáng rồi ghi ở mục Hôm nay.')}${ur.length ? o('Yên gout', ur[0] < 6 && !dau30 ? 'ok' : 'stop', ur[0] < 6 ? (dau30 ? 'Còn đau' : 'Đạt mức') : 'Chưa đạt', `Acid uric ${so(ur[0], 1)} mg/dL, mốc thường nhắm khi điều trị là dưới 6. ${dau30 ? `${dau30} ngày đau từ 4/10 trong 30 ngày qua. ` : ''}${ur[0] >= 6 ? 'Mang số này hỏi bác sĩ.' : ''}`) : o('Yên gout', dau30 ? 'stop' : 'warn', dau30 ? 'Còn đau' : 'Thiếu xét nghiệm', `${ghi30 ? (dau30 ? `${dau30} ngày đau từ 4/10 trong 30 ngày qua.` : 'Không có ngày đau nào đã ghi trong 30 ngày qua.') : 'Tháng này chưa ghi mức đau.'} Hết đau chưa có nghĩa là hết gout. Cần xét nghiệm acid uric máu mới biết.`)}${o('Giữ và tăng cơ', tbd == null ? 'warn' : tbd >= t.pro * .9 && gym >= canGym ? 'ok' : 'warn', tbd == null ? 'Thiếu số' : tbd >= t.pro * .9 && gym >= canGym ? 'Đủ điều kiện' : 'Chưa đủ', `Đạm ${tbd == null ? 'chưa ghi' : `trung bình ${so(tbd)} g`} (cần ${t.pro} g). Tập tạ ${gym}/${canGym} buổi trong 7 ngày.${ta.length > 1 ? ` Đẩy ngực từ ${so(ta.at(-1), 1)} lên ${so(ta[0], 1)} kg.` : ''}`)}</div>`;
+}
+function veTienDo() {
+  const ls = [...SO].filter(([, e]) => e.items?.length || Object.values(e.metrics || {}).some(Boolean)).sort((a, b) => a[0] < b[0] ? 1 : -1), can = ls.filter(([, e]) => +e.metrics?.w), h7 = cong(homnay(), -6), g = ls.filter(([d]) => d >= h7), tb = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null, cw = can[0] ? +can[0][1].metrics.w : null, t = targets(homnay()), kk = tb(g.map(([, e]) => tong(e.items).k).filter(Boolean)), w7 = tb(g.filter(([, e]) => +e.metrics?.w).map(([, e]) => +e.metrics.w)), dau4 = ls.filter(([, e]) => +(e.metrics?.pain || 0) >= 4).length, w = TUAN || {};
+  const o = (v, l, n) => `<div><b>${v}</b><p>${l}</p><small>${n}</small></div>`, ph = t.ph;
+  $('#v-tien-do').innerHTML = `<h1>${cw ? (cw < 107 ? `Đã giảm ${so(107 - cw, 1)} kg từ mốc 107` : `${cach(can[0][0], homnay()) > 14 ? `Lần cân ngày ${dm(can[0][0])}:` : 'Đang ở'} ${so(cw, 1)} kg`) : 'Ghi cân nặng để thấy đường đi'}</h1><div class="so">${o(cw ? so(cw, 1) : '–', 'kg, lần cân gần nhất', cw ? `BMI ${so(cw / 1.75 / 1.75, 1)}, ngày ${dm(can[0][0])}` : 'chưa có')}${o(w7 ? so(w7, 1) : '–', 'kg, trung bình 7 ngày', 'nhìn số này, đừng nhìn từng ngày')}${o(kk ? so(kk) : '–', 'kcal mỗi ngày, 7 ngày qua', `mức đang nhắm ${so(t.kcal)}`)}${o(dau4, 'ngày đau từ 4/10', dau4 ? 'xem lại 48 giờ trước đó ăn gì' : 'chưa có ngày nào')}</div>
+  ${baMuc(ls, cw, can[0]?.[0])}
+  <div class="the" id="bieu"><h2>Cân nặng so với kế hoạch</h2><p class="sub" id="bieuchu">Nét đứt là kế hoạch. Chạm vào chấm để xem ngày.</p><svg role="img" aria-label="Biểu đồ cân nặng 12 tháng"></svg></div>
+  <div class="the stack"><h2>Đo tuần này</h2><div class="o2 o3">${[['waist', 'Vòng eo (cm)'], ['bp', 'Huyết áp, ví dụ 138/88'], ['adh', 'Ăn đúng kế hoạch (%)'], ['uric', 'Acid uric (mg/dL), khi có xét nghiệm'], ['ta', 'Đẩy ngực máy (kg, 10 cái)']].map(([k, l]) => `<label for="w_${k}">${l}<input id="w_${k}" data-w="${k}" value="${esc(w[k])}"></label>`).join('')}</div><p class="sub" id="wluu">${w.at ? 'Tuần này đã có số đo.' : 'Gõ xong là tự lưu.'}</p></div>
+  <div><h2 style="margin-bottom:14px">Lộ trình 107 xuống 82 kg</h2><ol id="chang">${PHASES.map((p, i) => `<li class="${i < ph ? 'qua' : i === ph ? 'nay' : ''}"><div><h3>${p.t}${i === ph ? ' <span class="nhan warn">đang ở đây</span>' : ''}</h3><p>${p.d}</p><small>${p.w}</small></div></li>`).join('')}</ol></div>
+  <details><summary>Bảng kcal và cân nặng từng tháng</summary><div class="scroll"><table><thead><tr><th>Tháng</th><th class="num">kcal</th><th class="num">Đạm</th><th class="num">kg/tuần</th><th class="num">Cân đích</th></tr></thead><tbody>${PLAN.map(p => `<tr><td>${p.m || 'Đầu'}${p.brk ? '<br><small>nghỉ ăn kiêng 1 tuần</small>' : ''}</td><td class="num">${so(p.kcal)}</td><td class="num">${p.pro} g</td><td class="num">${so(p.wk, 2)}</td><td class="num">${so(p.w, 1)}</td></tr>`).join('')}</tbody></table></div><p class="sub">Tính bằng Mifflin–St Jeor nhân hệ số thực tế 0,72. Đây là đường tham chiếu, không phải lời hứa. Có số cân thật sau 4 tuần thì tin số thật hơn.</p></details>
+  <details><summary>Khi nào cần chỉnh</summary><div>${ADJ.map(a => `<div style="padding:12px 0;border-top:1px solid var(--ke)"><h4>${a[0]}</h4><p>${a[1]}</p></div>`).join('')}</div></details>
+  <div class="the"><h2>Nhật ký</h2>${ls.slice(0, 60).map(([d, e]) => { const s = tong(e.items), m = e.metrics || {}; return `<div class="mon" style="grid-template-columns:52px minmax(0,1fr) auto"><b>${dm(d)}</b><button data-a="mongay" data-d="${d}"><span class="ten">${s.k ? `${so(s.k)} kcal, ${so(s.p)} g đạm` : 'Chỉ ghi chỉ số'}</span><small>${[m.w && so(+m.w, 1) + ' kg', s.purA && so(s.purA) + ' mg purine', m.train && esc(m.train)].filter(Boolean).join(', ')}</small></button>${m.pain !== undefined && m.pain !== '' ? `<span class="nhan ${+m.pain >= 4 ? 'stop' : +m.pain ? 'warn' : 'ok'}">đau ${esc(m.pain)}</span>` : ''}</div>`; }).join('') || '<p class="sub">Chưa có ngày nào. Ghi món đầu tiên ở mục Hôm nay.</p>'}</div>`;
+  const svg = $('#bieu svg'), ve = () => { const W = svg.clientWidth, Hh = 280; if (!W) return; const X = m => 38 + (W - 54) * m / 12, Y = v => 16 + 226 * (112 - v) / 34, pt = can.map(([d, e]) => [cach('2026-09-08', d) / 30.44, +e.metrics.w, d]).filter(a => a[0] >= -.3 && a[0] <= 12).reverse(); svg.setAttribute('viewBox', `0 0 ${W} ${Hh}`);
+    svg.innerHTML = [80, 90, 100, 110].map(v => `<line x1="38" x2="${W - 16}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--ke)"/><text x="30" y="${Y(v) + 5}" text-anchor="end" font-size="13" fill="var(--phu)">${v}</text>`).join('') + [0, 3, 6, 9, 12].map(m => `<text x="${X(m)}" y="272" text-anchor="middle" font-size="13" fill="var(--phu)">${m ? 'T' + m : 'Đầu'}</text>`).join('') + `<polyline points="${PLAN.map(p => X(p.m) + ',' + Y(p.w)).join(' ')}" fill="none" stroke="var(--phu)" stroke-width="2" stroke-dasharray="5 6"/>` + (pt.length > 1 ? `<polyline points="${pt.map(a => X(a[0]) + ',' + Y(a[1])).join(' ')}" fill="none" stroke="var(--nut)" stroke-width="3" stroke-linejoin="round"/>` : '') + pt.map((a, i) => `<circle cx="${X(a[0])}" cy="${Y(a[1])}" r="${i === pt.length - 1 ? 7 : 5}" fill="var(--nut)" stroke="var(--mat)" stroke-width="2"/><circle cx="${X(a[0])}" cy="${Y(a[1])}" r="20" fill="transparent" data-t="Ngày ${dm(a[2])}: ${so(a[1], 2)} kg" style="cursor:pointer"/>`).join('') + `<circle cx="${X(Math.min(12, Math.max(0, cach('2026-09-08', homnay()) / 30.44)))}" cy="246" r="4" fill="var(--nghe)"/>`; };
+  svg.onclick = e => { if (e.target.dataset.t) $('#bieuchu').textContent = e.target.dataset.t; }; roBieu?.disconnect(); roBieu = new ResizeObserver(ve); roBieu.observe(svg); ve();
+}
+let TUAN = null, TUANS = []; const weekId = () => { const d = new Date(), t = new Date(d.getFullYear(), 0, 1); return d.getFullYear() + '-W' + String(Math.ceil(((d - t) / 864e5 + t.getDay() + 1) / 7)).padStart(2, '0'); };
+
+/* ===== CẨM NANG ===== */
+let cn = 'cach';
+function veCamNang() {
+  $('#v-cam-nang').innerHTML = `<h1>Cẩm nang</h1>${chips([['cach', 'Ăn sao cho lành'], ['tap', 'Tập luyện'], ['khoa', 'Khoa học']], cn, 'cn')}<div class="stack" id="cnthan"></div>`;
+  if (cn === 'tap') { $('#cnthan').innerHTML = '<div id="trainblocks" class="stack"></div>'; renderTrain(); }
+  else if (cn === 'khoa') { $('#cnthan').innerHTML = '<div class="stack" id="scibody"></div>'; renderSci(); $('#scibody').insertAdjacentHTML('afterbegin', NGUONMOI); }
+  else { const nh = (t, l, k) => `<div class="the"><h2>${t}</h2><p class="sub">${l}</p>${k.map(n => tim(FOODS.findIndex(f => f.n === n))).filter(f => f !== TRONG).map(f => dongMon(f, 1, `${esc(f.u)}, ${so(f.k)} kcal`, vien(f), 'xem', `data-id="${f.id}"`)).join('')}</div>`;
+    $('#cnthan').innerHTML = `<div class="stack" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">${nh('Ăn thoải mái', 'Trứng, sữa, đậu hũ, rau, kể cả nấm và rau bina.', ['Trứng gà', 'Sữa chua không đường', 'Đậu hũ trắng', 'Rau muống luộc', 'Nấm rơm / nấm mỡ', 'Cà phê đen không đường'])}${nh('Ăn có chừng', 'Mỗi ngày tổng cộng khoảng 100 tới 150 g thịt cá.', ['Ức gà (bỏ da, áp chảo)', 'Thịt heo nạc thăn (luộc)', 'Thịt bò thăn (nạc)', 'Cá thu', 'Tôm (luộc/hấp)', 'Phở bò tái'])}${nh('Để dành dịp hiếm', 'Đang đau thì tránh hẳn.', ['Bia (1 lon 330 ml)', 'Gan heo', 'Cá khô / cá cơm khô', 'Tôm khô', 'Lẩu hải sản (phần ăn)', 'Coca-Cola thường'])}</div>
+    <p class="note"><b>Vì sao chỉ tính purine thịt cá?</b>Ở người đang có gout, ăn nhiều purine động vật làm nguy cơ lên cơn tăng khoảng 2,4 lần, thực vật chỉ khoảng 1,4 lần (Zhang 2012). Rau giàu purine không làm tăng nguy cơ mắc gout (Choi, NEJM 2004). Nên không cần cắt rau, nấm hay đậu hũ.</p><p class="note"><b>Đừng nhịn ăn</b>Nhịn 7 ngày làm acid uric máu tăng từ 5,9 lên 12,5 mg/dL (Metabolism 1976). Đi chậm là điều kiện để không bùng cơn.</p>`; }
+  if (WEB && cn === 'cach') $('#cnthan').insertAdjacentHTML('afterbegin', khungMay());
+  $('#cnthan').insertAdjacentHTML('beforeend', '<p class="note stop"><b>App này không thay bác sĩ</b>Không chẩn đoán, không kê thuốc, không tự dùng thuốc theo app. Sốt từ 38,5°C kèm khớp sưng nóng đỏ thì đi cấp cứu.</p>');
+}
+const NGUONMOI = `<div class="note"><b>Số ước tính lấy từ đâu</b>Món có dấu ≈ chưa ai đo purine. App lấy lượng đạm từ thịt cá trong món nhân với tỷ lệ purine trên đạm của chính loại thịt đó, suy từ bảng Kaneko 2014 và USDA (mg purine mỗi gram đạm: heo 3,5; bò 4,1; gà, vịt 4,8; cá 6,5; tôm 6,9; cua 7,2; mực 9; nghêu sò 11; gan 15). Số này để so món nặng nhẹ, sai lệch có thể lớn, và chưa tính phần tan vào nước dùng.</div><div class="note"><b>Nguồn dinh dưỡng</b>Món Âu Mỹ và châu Á: USDA FNDDS 2021–2023, khẩu phần quy theo bảng của USDA hoặc cỡ phần thường gặp. Món Việt: bảng tổng hợp của Nutrihome 2023, thêm vài món ước theo công thức của FitArchive. Nguyên liệu: Bảng thành phần thực phẩm Việt Nam 2007 và USDA. Tô ngoài tiệm lệch 15 tới 30% là bình thường.</div>`;
+
+/* ===== BẢN WEB: cài lên máy, sao lưu và nạp lại (bản trên claude.ai lưu theo tài khoản nên không cần) ===== */
+const WEB = document.documentElement.dataset.ban === 'web'; let moiCai = null;
+if (WEB) { addEventListener('beforeinstallprompt', e => { e.preventDefault(); moiCai = e; if (tab === 'cam-nang') veCamNang(); }); addEventListener('appinstalled', () => { moiCai = null; bao('Đã cài. Mở app từ màn hình chính.'); }); navigator.serviceWorker?.register('./sw.js').catch(() => { }); navigator.storage?.persist?.().catch(() => { }); }
+const daCai = () => matchMedia('(display-mode:standalone)').matches || navigator.standalone;
+const khungMay = () => `${daCai() ? '' : `<div class="the stack"><h2>Cài thành app</h2>${moiCai ? '<button class="nut" data-a="cai">Cài lên máy này</button>' : '<p>iPhone: mở bằng Safari, bấm nút Chia sẻ, chọn “Thêm vào MH chính”. Android: mở bằng Chrome, bấm menu ba chấm, chọn “Thêm vào màn hình chính”.</p>'}</div>`}<div class="the stack"><h2>Dữ liệu của bạn</h2><p>Sổ chỉ nằm trên máy này. Đổi máy hoặc xóa dữ liệu trình duyệt là mất, nên thỉnh thoảng tải một bản sao.</p><div class="hang"><button class="nut nho" data-a="xuat">Tải bản sao</button><label class="nut nho phu" for="nap" style="display:inline-flex">Nạp bản sao<input type="file" id="nap" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0"></label></div></div>`;
+function xuatSo() { const j = { app: 'so-gout', v: 1, luc: new Date().toISOString(), log: LS.all('log_'), custom: LS.all('custom_'), weekly: LS.all('weekly_') }, a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(j)], { type: 'application/json' })); a.download = `so-gout-${homnay()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); bao('Đã tải bản sao'); }
+async function napSo(tep) { try { const j = JSON.parse(await tep.text()); if (j.app !== 'so-gout' || !Array.isArray(j.log)) throw 0; let n = 0, giu = 0; for (const c of ['custom', 'weekly', 'log']) for (const { id, data } of j[c] || []) { if (!/^[\w-]{1,40}$/.test(id) || !data || typeof data !== 'object') continue; const cu = LS.get(c + '_' + id); if (cu?.at && (!data.at || cu.at > data.at)) { giu++; continue; } LS.set(c + '_' + id, data); n += c === 'log'; } nap(LS.all('log_'), LS.all('custom_')); TUANS = LS.all('weekly_'); TUAN = LS.get('weekly_' + weekId()); batcu = new Set(); veNay(); sang(tab, 1); bao(`Đã nạp ${n} ngày${giu ? `, giữ ${giu} mục mới hơn trên máy` : ''}`); } catch { bao('File này không phải bản sao của Sổ Gout.'); } }
+
+/* ===== ĐIỀU HƯỚNG ===== */
+const MUC = [['hom-nay', 'Hôm nay', IC.nha], ['mon-an', 'Món ăn', IC.mon], ['thuc-don', 'Thực đơn', IC.lich], ['tien-do', 'Tiến độ', IC.tien], ['cam-nang', 'Cẩm nang', IC.sach]], VE = { 'mon-an': veThuVien, 'thuc-don': veThucDon, 'tien-do': veTienDo, 'cam-nang': veCamNang, 'hom-nay': veNay };
+$('#menu').innerHTML = `<div id="hieu">Sổ Gout &amp; Chuyển Hóa</div>${MUC.map(([k, l, i]) => `<button data-a="muc" data-k="${k}">${i}<span>${l}</span></button>`).join('')}<div id="chan">Công cụ hỗ trợ, không thay bác sĩ điều trị.</div>`;
+function sang(k, giu) { if (!VE[k]) k = 'hom-nay'; tab = k; $$('#menu button').forEach(b => b.dataset.k === k ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')); $$('.muc').forEach(s => s.classList.toggle('co', s.id === 'v-' + k)); $('#tren').hidden = k !== 'hom-nay'; VE[k](); if (!giu) scrollTo(0, 0); if (location.hash.slice(1) !== k) try { history.replaceState(null, '', '#' + k); } catch { } }
+addEventListener('hashchange', () => { const k = location.hash.slice(1); if (VE[k] && k !== tab) sang(k); });
+function toiNgay(d) { if (d > homnay()) return; ngay = d; batcu = new Set(); veNay(); }
+
+const A = {
+  muc: e => sang(e.dataset.k), them: e => moHop({ b: e.dataset.b || buaGio() }), dong: () => hop.close(), ngay: e => toiNgay(e.dataset.d), cuon: () => $('#bua').scrollIntoView({ behavior: EM ? 'auto' : 'smooth' }),
+  mongay: e => { ngay = e.dataset.d; batcu = new Set(); sang('hom-nay'); },
+  sua: e => { const ix = +e.dataset.ix, it = trang().items[ix]; if (it) moHop({ mh: 'ct', f: tim(it.i), ix, q0: it.q, b: it.b || buaGio() }); },
+  tang: e => { const it = trang().items[+e.dataset.ix]; it.q = Math.round((it.q + .5) * 100) / 100; ghi(); veNay(0); },
+  bot: e => { const ix = +e.dataset.ix, it = trang().items[ix], l = doiLai(); if (it.q > .5) it.q = Math.round((it.q - .5) * 100) / 100; else { trang().items.splice(ix, 1); bao(`Đã bỏ ${tim(it.i).n}`, l); } ghi(); veNay(0); },
+  xoa: () => { const l = doiLai(), n = H.f.n; trang().items.splice(H.ix, 1); ghi(); hop.close(); veNay(0); bao(`Đã bỏ ${n}`, l); },
+  luusua: () => { const it = trang().items[H.ix]; it.q = H.q0; it.b = H.b; if (H.f.id !== tim(it.i).id) it.i = H.f.id; ghi(); hop.close(); veNay(0); bao('Đã lưu'); },
+  chonbua: e => { H.b = e.dataset.k; $$('[data-a=chonbua]', hop).forEach(x => x.setAttribute('aria-pressed', x === e)); if (H.mh === 'ct') ctSo(); }, chonnhom: e => { H.cat = e.dataset.k; $$('[data-a=chonnhom]', hop).forEach(x => x.setAttribute('aria-pressed', x === e)); veKq(); },
+  nhanh: e => { const f = lay(e.dataset.id), l = doiLai(), dau = !H.dem; if (dau) $('#cuonhop').insertAdjacentHTML('afterend', '<div class="cuoi"><button class="nut" data-a="dong"></button></div>'); them(f, 1, e); $('.cuoi .nut', hop).textContent = `Xong, đã thêm ${H.dem} món`; bao(`Đã thêm ${f.n}`, () => { l(); if (H) { H.dem--; const n = $('.cuoi .nut', hop); if (n) n.textContent = H.dem ? `Xong, đã thêm ${H.dem} món` : 'Đóng'; } }); },
+  xem: e => { const f = lay(e.dataset.id); if (H?.ss && H.mh === 'tim') { H = { ...H, mh: 'ss', f }; return veHop(); } const o = { mh: 'ct', f, q0: 1, ss: null, ix: H?.ix ?? null }; if (H) { if (H.mh !== 'ct') H.sau = H.mh === 'ss' ? null : H.mh; Object.assign(H, o); veHop(); } else moHop({ ...o, le: 1 }); hop.querySelector('.than').scrollTop = 0; },
+  lui: () => { if (H.mh === 'ct' && H.le && !H.sau) return hop.close(); if (H.mh === 'form' && H.f) H.mh = 'ct'; else if (H.mh === 'form' && H.le) return hop.close(); else if (H.mh === 'ss') { H.mh = 'ct'; H.f = H.ss; H.ss = null; } else if (H.mh === 'tim' && H.ss) { H.mh = 'ct'; H.f = H.ss; H.ss = null; } else { H.mh = 'tim'; H.ss = null; } veHop(); },
+  q: e => { H.q0 = Math.max(.25, Math.min(10, H.q0 + +e.dataset.n)); ctSo(); }, themct: e => { const l = doiLai(), f = H.f; if (ngay !== homnay() && H.le) { } them(f, H.q0, $('#ctdau .hinh')); const le = H.le; setTimeout(() => { if (!H) return; if (le) hop.close(); else { H.mh = 'tim'; H.q = ''; veHop(); } }, EM ? 0 : 420); bao(`Đã thêm ${f.n}`, l); },
+  sosanh: () => { H = { ...H, ss: H.f, mh: 'tim', q: '', cat: H.f.cat, ix: null }; veHop(); }, monmoi: () => { if (H) { H.mh = 'form'; H.f = null; veHop(); } else moHop({ mh: 'form', f: null, le: 1 }); }, suaform: () => { H.mh = 'form'; veHop(); }, luumon: luuMon,
+  xoamon: async () => { const f = H.f, d = { ...f.goc, deleted: true, at: new Date().toISOString() }; await luuDoc('custom/' + f.id.slice(2), d); f.deleted = true; f.goc = d; hop.close(); if (tab === 'mon-an') veThuVien(); bao(`Đã ẩn ${f.n}. Ngày cũ vẫn giữ nguyên.`, async () => { const g = { ...d, deleted: false }; await luuDoc('custom/' + f.id.slice(2), g); f.deleted = false; f.goc = g; if (tab === 'mon-an') veThuVien(); }); },
+  nuoc: e => { const m = trang().metrics, n = +e.dataset.n, ly = Math.round(+(m.water || 0) / .25); const moi = n === ly ? n - 1 : n; m.water = moi ? String(moi * .25) : ''; ghi(); $$('.coc button').forEach((b, i) => { b.classList.toggle('day', i < moi); b.setAttribute('aria-pressed', i < moi); b.firstElementChild.lastElementChild.style.transitionDelay = Math.abs(i - ly) * .03 + 's'; }); $('.coc').previousElementSibling.querySelector('b').textContent = so(moi * .25, 2); if (moi === 12) bao('Đủ 3 lít nước rồi'); },
+  buoc: e => { const k = e.dataset.k, m = trang().metrics, gan = [...SO].filter(([d, x]) => d <= ngay && +x.metrics?.[k]).sort((a, b) => a[0] < b[0] ? 1 : -1)[0], v = sothuc(m[k] || '') ?? (gan ? +gan[1].metrics[k] : k === 'w' ? 107 : 7), co = m[k]; m[k] = String(Math.max(0, Math.round((v + (co ? +e.dataset.n : 0)) * 100) / 100)); $('#m_' + k).value = m[k]; ghi(); },
+  qv: e => { qv = e.dataset.k; qf = null; veQuay(); }, quay, quayxem: () => moHop({ mh: 'ct', f: qf, q0: 1, le: 1 }),
+  tvvung: e => { TV.vung = e.dataset.k; TV.n = 40; tvChip(e); }, tvnhom: e => { TV.cat = e.dataset.k; TV.n = 40; tvChip(e); }, tvnhe: () => { TV.nhe = !TV.nhe; veThuVien(); }, tvnua: () => { TV.n += 40; veDs(); },
+  tuan: e => { const n = +e.dataset.n; if (n) tuan = Math.max(1, Math.min(52, tuan + n)); else { tuan = tuanNay(); thu = (new Date().getDay() + 6) % 7; } veThucDon(); }, thu: e => { thu = +e.dataset.n; veThucDon(); }, doi: e => doiMon(+e.dataset.n),
+  chepngay: () => { const d = ngayTuan(tuan, thu); if (d > homnay()) return bao(`Ngày ${dm(d)} chưa tới. Tới hôm đó mở lại rồi chép nhé.`); ngay = d; const l = doiLai(); trang().items = thucdon(tuan, thu).map(x => ({ i: x.i, q: x.q, b: x.b })); ghi(); batcu = new Set(); sang('hom-nay'); bao('Đã chép thực đơn vào nhật ký', l); },
+  xuat: xuatSo, cai: async () => { const m = moiCai; if (!m) return; moiCai = null; m.prompt(); await m.userChoice; veCamNang(); },
+  cn: e => { cn = e.dataset.k; veCamNang(); }
+};
+function tvChip(e) { $$(`[data-a=${e.dataset.a}]`, $('#v-mon-an')).forEach(x => x.setAttribute('aria-pressed', x === e)); veDs(); }
+const lay = id => tim(/^\d+$/.test(id) ? +id : id);
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) A[b.dataset.a]?.(b); });
+document.addEventListener('input', e => { const t = e.target; if (t.id === 'timo') { H.q = t.value; veKq(); } else if (t.id === 'tvq') { TV.q = t.value; TV.n = 40; veDs(); } else if (t.id === 'qr') { H.q0 = +t.value; ctSo(); } else if (t.id === 'm_pain') { const m = trang().metrics, p = +t.value; m.pain = String(p); ghi(); const s = t.previousElementSibling; s.firstElementChild.outerHTML = matve(p); $('#muc-dau').textContent = `Đau ${p}/10. ${MUCD(p)}`; veThuoc(); veMam(); } else if (t.dataset.m) { trang().metrics[t.dataset.m] = t.dataset.m === 'note' || t.dataset.m === 'train' ? t.value : t.value.replace(',', '.'); ghi(); } else if (t.dataset.w) { TUAN = { ...(TUAN || {}), [t.dataset.w]: t.value, at: new Date().toISOString() }; clearTimeout(A.h); A.h = setTimeout(async () => { const ok = await luuDoc('weekly/' + weekId(), TUAN); if ($('#wluu')) $('#wluu').textContent = ok ? 'Đã lưu số đo tuần này. Mở lại mục này để cập nhật ba mục tiêu.' : 'Chưa gửi lên được, bản trên máy vẫn còn.'; }, 700); } });
+document.addEventListener('change', e => { const t = e.target; if (t.id === 'nap' && t.files[0]) return napSo(t.files[0]).then(() => { t.value = ''; }); if (t.id === 'tvxep') { TV.xep = t.value; TV.n = 40; veDs(); } else if (t.id === 'chonngay' && t.value) { t.hidden = true; toiNgay(t.value > homnay() ? homnay() : t.value); } else if (t.id === 'm_pain') veChiso(); });
+document.addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'form') luuMon(); });
+$('#truoc').innerHTML = IC.trai; $('#sau').innerHTML = IC.phai; $('#lich').innerHTML = IC.lich; $('#themto').innerHTML = IC.cong + 'Thêm món'; $('#themto').onclick = () => moHop({}); $('#truoc').onclick = () => toiNgay(cong(ngay, -1)); $('#sau').onclick = () => toiNgay(cong(ngay, 1)); $('#lich').onclick = () => { const i = $('#chonngay'); i.hidden = !i.hidden; if (!i.hidden) { i.focus(); try { i.showPicker(); } catch { } } };
+
+/* ===== MỞ APP ===== */
+function nap(log, rieng) { napRieng(rieng); for (const { id, data } of log) if (/^\d{4}-\d\d-\d\d$/.test(id) && !lanluu.has(id)) { data.items = Array.isArray(data.items) ? data.items.filter(x => x && +x.q > 0).map(x => ({ ...x, q: +x.q })) : []; data.metrics ||= {}; SO.set(id, data); } }
+veKhung(); nap(LS.all('log_'), LS.all('custom_')); TUAN = LS.get('weekly_' + weekId()); TUANS = LS.all('weekly_'); veQuay(); sang(location.hash.slice(1) || 'hom-nay');
+let ngaymo = homnay(); setInterval(() => { const h = homnay(); if (h !== ngaymo) { if (ngay === ngaymo && !hop.open) toiNgay(h); ngaymo = h; } }, 60000);
+window.claude?.hot?.snapshot?.(() => ({ tab, ngay }));
+(async () => {
+  let db = null, chu = null; try { db = await window.claude?.use('db'); } catch { } if (!db) { $('#luu').textContent = 'Đang lưu trên máy này.'; return; }
+  try { const u = await window.claude.use('user'); if (u) chu = await u.isOwner(); } catch { }
+  /* không biết ai đang mở (chu = null): coi là khách, trừ khi chính chủ đã bấm nút nhận sổ trên máy này */
+  if (chu === null && LS.get('chu')) chu = true;
+  if (!chu) { LA_CHU = false; $('#khach').hidden = false; $('#luu').textContent = 'Đang lưu trên trình duyệt này.'; $('#nhanso').hidden = chu === false; $('#nhanso').onclick = () => { LS.set('chu', 1); $('#khach').hidden = true; noi(db); }; return; }
+  noi(db);
+})();
+async function noi(db) {
+  DB = db; const [log, rieng] = [await docHet('log'), await docHet('custom')]; nap(log, rieng); if (lanluu.size) xa();
+  TUANS = await docHet('weekly'); TUAN = TUANS.find(x => x.id === weekId())?.data || TUAN;
+  $('#luu').textContent = 'Mọi thay đổi tự lưu.'; if (!hop.open) sang(tab, 1);
+}
+
+function renderTrain(){
+  $('#trainblocks').innerHTML =
+   TRAIN.map(b=>`<div><h3 style="margin-bottom:6px">${b.h}</h3>
+     <div class="note ${b.kind==='stop'?'stop':''}" style="margin-bottom:10px">${b.cond}</div>
+     <div class="card scroll" style="padding:0"><table><tbody>${
+       b.rows.map(r=>`<tr><td style="width:34%"><b>${r[0]}</b></td><td style="width:24%">${r[1]}</td><td class="sub">${r[2]}</td></tr>`).join('')
+     }</tbody></table></div></div>`).join('')
+   + `<h3 style="margin-top:8px">Chương trình phòng tập</h3>`
+   + GYM.map(g=>`<div class="wk"><h4>${g.t}</h4><div class="scroll"><table>
+       <thead><tr><th>Bài tập</th><th class="num">Hiệp</th><th class="num">Reps</th><th>Ghi chú</th></tr></thead>
+       <tbody>${g.r.map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td class="num">${r[2]}</td><td class="sub">${r[3]}</td></tr>`).join('')}</tbody>
+     </table></div></div>`).join('')
+   + `<div class="note"><b>Cách tăng tải — double progression</b>
+      Chọn mức tạ làm được 10 rep ở RPE 6. Mỗi tuần cố thêm 1 rep, giữ nguyên tạ. Khi đạt 15 rep cả 3 hiệp với kỹ thuật tốt → tăng 2,5–5 kg và quay về 10 rep. Trong 3 tháng đầu, không tăng tạ ở cùng một bài hai tuần liên tiếp.</div>`
+   + `<div class="note stop"><b>Quy tắc vàng: đau tăng → giảm hoặc dừng</b>
+      Đau 0–3/10 khi tập và hết trong 24 giờ: chấp nhận được, giữ nguyên mức. Đau 4–5/10 hoặc còn đau sau 24 giờ: lùi về mức tuần trước. Đau trên 5/10, hoặc khớp sưng nóng đỏ trở lại: dừng hẳn và liên hệ bác sĩ. Mỏi cơ lan tỏa hai bên sau 24–48 giờ là bình thường; đau khu trú một khớp kèm sưng nóng thì không.</div>`
+   + `<div class="note warn"><b>Nếu huyết áp hoặc mạch cao</b>
+      Không nín thở khi gắng sức — luôn thở ra ở pha dùng sức. Tránh gắng sức tối đa (1 rep max) trong 6 tháng đầu. Chóng mặt, đau đầu dữ dội, đau ngực hoặc nhìn mờ khi tập: dừng ngay và đi khám. Nên báo bác sĩ rằng bạn dự định tập kháng lực.</div>`;
+}
+function renderSci(){
+  const S=(t,rows,foot)=>`<div><h3 style="margin-bottom:10px">${t}</h3>
+    <div class="card scroll" style="padding:0"><table><thead><tr><th>Yếu tố</th><th class="num">Nguy cơ</th><th>Nguồn</th></tr></thead>
+    <tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td class="num"><b>${r[1]}</b></td><td class="sub">${r[2]}</td></tr>`).join('')}</tbody></table></div>
+    ${foot?`<p class="sub" style="margin-top:8px">${foot}</p>`:''}</div>`;
+  $('#scibody').innerHTML =
+  `<div class="note"><b>Ba điều làm app này khác các app đếm calo thông thường</b>
+   Nó tính purine, không chỉ calo. Nó phân biệt purine động vật với purine thực vật, vì bằng chứng cho thấy hai loại không tương đương. Và nó cố tình giữ tốc độ giảm cân chậm, vì với người đang có gout thì giảm nhanh là yếu tố kích cơn.</div>`
+  + S('Purine thực vật KHÔNG tương đương purine động vật',[
+     ['Thịt (tứ phân vị cao nhất)','RR 1,41','Choi và cs., NEJM 2004 · 47.150 nam, 12 năm'],
+     ['Hải sản (tứ phân vị cao nhất)','RR 1,51','Choi và cs., NEJM 2004'],
+     ['<b>Rau giàu purine</b> (đậu, nấm, rau bina, súp lơ)','<b>RR 0,96 · p = 0,97</b>','Choi và cs., NEJM 2004 — hoàn toàn không có liên hệ'],
+     ['Purine động vật, 2 ngày trước cơn','OR 2,41','Zhang và cs., Ann Rheum Dis 2012 · 633 bệnh nhân gout'],
+     ['Purine thực vật, 2 ngày trước cơn','OR 1,39','Zhang 2012 — có ý nghĩa nhưng chỉ ~1/3 tác động'],
+     ['Đậu nành và chế phẩm → gout','OR 0,85','Li và cs., meta-analysis 2018 · 19 nghiên cứu'],
+    ],'Đây là lý do hạn mức chính trong app là <b>purine động vật</b> (250 mg/ngày, 150 mg khi đang có cơn cấp), còn tổng purine chỉ hiển thị để đối chiếu với mức trần 400 mg của Kaneko. Nói cách khác: app sẽ không bao giờ bảo bạn bỏ bông cải xanh hay đậu hũ để “tiết kiệm” purine. Kaneko giải thích cơ chế: rau chứa purine ít hơn thịt 3–4 lần, và trên 60% là adenine + guanine — mà guanine không được ghi nhận làm tăng acid uric. Lưu ý trung thực: mức 250 mg động vật là con số làm việc suy ra từ dữ liệu trên, KHÔNG phải ngưỡng chính thức của bất kỳ hướng dẫn nào.')
+  + S('Sữa là nhóm duy nhất nên ăn NHIỀU hơn',[
+     ['Tổng sữa (tứ phân vị cao nhất)','RR 0,56','Choi, NEJM 2004'],
+     ['Sữa ít béo','RR 0,58','Choi, NEJM 2004'],
+     ['Sữa nhiều béo','RR 1,00','Choi, NEJM 2004 — không có tác dụng'],
+     ['Uống sữa cấp tính → acid uric máu','−10%','Dalbeth và cs., Ann Rheum Dis 2010 · RCT chéo'],
+    ],'Hai cơ chế: casein làm tăng thải urat qua thận; glycomacropeptide ức chế IL-1β ở bước tinh thể urat. Sữa và trứng gần như không chứa purine (0,0 mg/100 g theo Kaneko).')
+  + S('Fructose — thứ cần cắt trước cả thịt',[
+     ['Nước ngọt có đường ≥2 lon/ngày','RR 1,85','Choi & Curhan, BMJ 2008 · 46.393 nam'],
+     ['<b>Nước ngọt ăn kiêng (zero)</b>','<b>không liên hệ · p = 0,99</b>','Choi & Curhan, BMJ 2008'],
+     ['Nước ép trái cây ≥2 ly/ngày','RR 1,81','Choi & Curhan, BMJ 2008'],
+     ['Fructose (tứ phân vị cao nhất)','RR 2,02','Choi & Curhan, BMJ 2008'],
+    ],'Cơ chế: fructokinase phosphoryl hóa fructose mà không có ức chế ngược, làm cạn ATP → AMP → IMP → hypoxanthine → acid uric. Đó là lý do nước ngọt zero hoàn toàn vô can, còn nước mía và nước ép thì không.')
+  + S('Rượu bia — bia tệ nhất, vang không tăng nguy cơ',[
+     ['Bia ≥2 lon/ngày','RR 2,51','Choi và cs., Lancet 2004'],
+     ['Bia — mỗi lon/ngày','RR 1,49','Choi, Lancet 2004'],
+     ['Rượu mạnh — mỗi shot/ngày','RR 1,15','Choi, Lancet 2004'],
+     ['Rượu vang — mỗi ly/ngày','RR 1,04 · p = 0,66','Choi, Lancet 2004 — không có ý nghĩa'],
+    ],'Bia chứa 8,5 mg purine/100 ml từ men bia (USDA Purine DB 2.0) — một chai 500 ml ≈ 42 mg. Nhưng rượu mạnh gần như không có purine mà vẫn tăng nguy cơ, nên phần lớn tác hại đến từ chính ethanol: nó làm tăng phân giải nucleotide adenine và cản thải urat qua thận.')
+  + S('Cà phê — bằng chứng bảo vệ',[
+     ['Cà phê 4–5 ly/ngày','RR 0,60','Choi và cs., Arthritis Rheum 2007'],
+     ['Cà phê ≥6 ly/ngày','RR 0,41','Choi 2007'],
+     ['Cà phê ≥6 ly/ngày (UK Biobank)','HR 0,60','Rheumatology 2023 · 447.658 người'],
+     ['Cà phê KHÔNG caffeine 1–3 ly','RR 0,67','Choi 2007'],
+     ['Caffeine từ mọi nguồn','không liên hệ','Choi 2007'],
+    ],'Vì cà phê decaf cũng có tác dụng còn caffeine thì không, hoạt chất không phải caffeine — acid chlorogenic là ứng viên hàng đầu. Nhưng phải là cà phê ĐEN không đường; cà phê sữa đá đưa fructose vào, triệt tiêu lợi ích.')
+  + S('Giảm cân nhanh và nhịn ăn — vì sao lộ trình này đi chậm',[
+     ['Nhịn ăn 7 ngày → acid uric máu','5,9 → 12,5 mg/dL','Metabolism 1976 · 15 bệnh nhân béo phì'],
+     ['Độ thanh thải urat khi nhịn ăn','5,5 → 1,8 mL/phút','Metabolism 1976'],
+     ['Cơn gout cấp trong tháng đầu sau phẫu thuật giảm béo','17,9%','BMC Surg 2024 · 71 bệnh nhân gout'],
+     ['Acid uric 1 tháng sau phẫu thuật giảm béo','489 → 532 µmol/L (tăng)','Obes Surg 2021 · 165 bệnh nhân'],
+     ['Chế độ ketogenic → acid uric','+0,26 mg/dL · không có ý nghĩa','Sci Rep 2023, meta-analysis RCT'],
+     ['Chế độ DASH → acid uric','−0,25 mg/dL · p < 0,01','Sci Rep 2023'],
+    ],'Ceton là anion hữu cơ cạnh tranh với urat ở ống thận. Điểm quan trọng: nguy cơ nằm ở GIAI ĐOẠN CHUYỂN TIẾP, không phải ở đích — ketogenic ổn định không làm tăng urat, nhưng những tuần đầu thì có. Lưu ý trung thực: KHÔNG hướng dẫn nào (ACR 2020, EULAR 2016) quy định tốc độ giảm cân cụ thể cho bệnh nhân gout. Mốc 0,5–0,75 kg/tuần trong app này là suy luận từ y học béo phì tổng quát cộng với dữ liệu phẫu thuật giảm béo ở trên — hãy hiểu đúng vị thế của nó.')
+  + `<div><h3 style="margin-bottom:10px">Ngưỡng phân loại purine đang dùng</h3>
+     <div class="card scroll" style="padding:0"><table>
+     <thead><tr><th>Nhóm</th><th class="num">mg/100 g</th><th>Ví dụ trong bảng</th></tr></thead><tbody>
+     <tr><td>Rất thấp</td><td class="num">&lt; 50</td><td class="sub">Trứng (0), sữa (0), cơm chín (5,9), đậu hũ (31)</td></tr>
+     <tr><td>Thấp</td><td class="num">50 – 100</td><td class="sub">Thịt heo nạc (91), thịt bò thăn (98), lươn (92)</td></tr>
+     <tr><td>Trung bình</td><td class="num">100 – 200</td><td class="sub">Ức gà (141), cá thu (139), tôm (167), cá rô phi (186)</td></tr>
+     <tr><td>Cao</td><td class="num">200 – 300</td><td class="sub">Cá basa (205), cá trích (210), gan bò (220)</td></tr>
+     <tr><td>Rất cao</td><td class="num">&gt; 300</td><td class="sub">Gan gà (312), cá cơm khô (1.109), tôm khô (749)</td></tr>
+     </tbody></table></div>
+     <p class="sub" style="margin-top:8px">Nguồn: Kaneko và cs., Biol Pharm Bull 2014;37(5):709–721 (HPLC, 270 thực phẩm) — ngưỡng của Hội Gout và Chuyển hóa Acid Nucleic Nhật Bản, kèm mức trần <b>400 mg purine/ngày</b>. Cần biết: cả ACR 2020 lẫn EULAR 2016 đều KHÔNG xác nhận bất kỳ ngưỡng mg/100 g nào; ACR chỉ khuyến cáo “hạn chế purine” ở mức <i>có điều kiện, độ chắc chắn thấp</i>.</p></div>`
+  + `<div><h3 style="margin-bottom:10px">Những chỗ dữ liệu chưa chắc chắn — nói thẳng</h3>
+     <div class="card stack" style="gap:10px">
+     <div><b>Ức gà: 141 hay 289 mg?</b><div class="sub">Kaneko 2014 (Nhật, HPLC) đo 141,2. USDA 2024 (Mỹ, HILIC-MS/MS) đo 289,0 sống và 368,6 khi đã nấu. Cả hai đều bình duyệt. Chênh lệch hệ thống 1,7–2,0× ở thịt nạc giữa hai phòng thí nghiệm chưa được giải quyết, một phần do điều kiện thủy phân khác nhau, một phần do nấu chín làm cô đặc purine. App dùng số của Kaneko; nếu dùng số USDA thì ức gà rơi vào nhóm “cao”.</div></div>
+     <div><b>Nước dùng phở: chưa ai đo</b><div class="sub">Không có phép đo HPLC nào trên nước phở hay nước hầm xương hầm lâu. Nhưng cơ chế đã được chứng minh: luộc cá 3 phút làm purine ở phần bụng giảm 64,6% vì purine chuyển vào nước luộc (Wu, PeerJ 2019); luộc 40 phút loại 46,4% purine sinh urat khỏi cá rô phi (Chen 2001). Nên quy tắc “ăn cái, chừa nước” là có cơ sở, dù con số cụ thể thì chưa có.</div></div>
+     <div><b>Cá lóc: không có số liệu</b><div class="sub">Không tìm được phép đo purine nào cho cá lóc (<i>Channa striata</i>) trong tài liệu bình duyệt. Các loài tương tự đã đo: cá chép 103,2 · cá chạch 136,0 · cá rô phi 185,8. App chỉ hiện số ước theo lượng đạm, có dấu ≈.</div></div>
+     <div><b>Món Việt hoàn chỉnh</b><div class="sub">Calo và macro của các món trong nhóm “Món Việt” lấy từ bảng tổng hợp của Nutrihome, không phải bảng thành phần quốc gia, và không nguồn nào có natri cho món ăn hoàn chỉnh. Chúng đủ tốt để ước lượng hằng ngày, nhưng sai số ±15% là bình thường — với người nấu ở nhà, cân nguyên liệu rồi cộng từ nhóm “Nguyên liệu” sẽ chính xác hơn nhiều.</div></div>
+     </div></div>`
+  + `<div class="note stop"><b>Giới hạn cuối cùng</b>
+     App này không chẩn đoán, không kê thuốc và không thay bác sĩ. Nó là một cách có tổ chức để bạn ghi lại điều mình làm và mang số liệu thật đi tái khám. Quyết định về allopurinol, statin, thuốc huyết áp hay bất cứ thuốc nào đều thuộc về bác sĩ điều trị của bạn — người đã trực tiếp khám và kết luận gout cấp.</div>`;
+}
+
+
+}</script></body></html>
