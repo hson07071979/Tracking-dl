@@ -25,17 +25,23 @@ const IL = '01-08 01-09 01-11 01-13 01-15 01-16 01-18 01-20 01-22 01-23 01-24 01
 const BU = ['2027-01-17', '2027-01-31', '2027-02-14', '2027-02-28'];
 const W = 'hoc/', IE = D.ielts.map(([n, ten, v]) => ({ n, ten, v: v.map(([k, ky, t, p, h]) => ({ id: 'ie:' + k, k, ky, t, p, u: W + 'ielts/' + h })) }));
 const ZH = D.zh.flatMap(([n, ten, mt, v]) => v.filter(x => x[0] !== 'm20-7-1').map(([k, ky, t, p, h]) => ({ id: 'zh:' + k, k, ky, w: n, t: k === 'm19-2-4' ? 'Mở Sẵn sàng thi, chốt đợt 26/6. Hạn đăng ký thi máy là 16/6' : t, p, u: h[0] === '#' ? W + 'hsk4/' + h : h })));
-const CF = D.cfa.map((L, i) => ({ id: 'cf:' + (i + 1), n: i + 1, t: L.map(l => `${l[0]}: ${l[2]}`).join(' · '), p: 120, u: W + 'cfa/' + L[0][1], bai: L.map(l => ({ m: l[0], h: l[1], t: l[2], vi: l[3], p: l[4], ph: l[5] })) }));
+/* giờ mỗi môn CFA: môn đã học ở đại học thì đi nhanh, môn chưa học hoặc nặng điểm thì kéo dài */
+const HESO = { econ: .6, corp: .6, der: .65, quant: .7, eq: .8, pc: .9, alt: 1, fsa: 1.15, fi: 1.15, eth: 1.15 };
+const CF = (() => { const B = []; for (const l of D.cfa.flat()) { const c = B.find(x => x.h === l[1]); c ? c.p += l[4] : B.push({ m: l[0], h: l[1], t: l[2], vi: l[3], p: l[4] }); }
+  for (const b of B) { const g = HESO[b.h.split('-')[1]]; b.p = Math.max(20, Math.round(b.p * g / 5) * 5); b.nh = g < .75 ? 'Đã học ở trường, đi nhanh' : g > 1 ? 'Môn nặng, học kỹ' : ''; }
+  const O = [[]]; let c = 120; for (const b of B) { let con = b.p, cat = 0; while (con > 0) { if (c < 15) { O.push([]); c = 120; } let k = Math.min(con, c); if (con - k > 0 && con - k < 15) k = con - k + k <= c + 10 ? con : k; O.at(-1).push({ m: b.m, h: b.h, t: b.t, vi: (b.nh ? b.nh + '. ' : '') + b.vi, p: k, ph: con - k > 0 && !cat ? 'phần đầu' : cat ? 'tiếp' : '' }); c -= k; con -= k; cat = 1; } }
+  return O.filter(x => x.length).map((bai, i) => ({ id: 'cf:' + (i + 1), n: i + 1, t: bai.map(l => `${l.m}: ${l.t}`).join(' · '), p: 120, u: W + 'cfa/' + bai[0].h, bai })); })();
 const CFON = D.cfaOn.flatMap((t, i) => [1, 2, 3].map(j => ({ id: `cf:on${i + 1}-${j}`, t: `${t} (buổi ${j}/3)`, p: 120, u: W + 'cfa/#' + (i < 5 ? 'luyen-trongtam-20' : 'thi'), on: 1 })));
 
 const VM = D.vimo.map((x, i) => ({ id: 'vm:' + (i + 1), n: i + 1, ...x, p: 75, u: '#vi-mo-' + (i + 1) }));
 /* giữa lúc học xong bài và vòng ôn: mỗi buổi một môn, làm câu chính thức của viện, vì trang chỉ có 447 câu */
 const LES = [['Fixed Income', 'fi'], ['FSA', 'fsa'], ['Equity', 'eq'], ['Quant', 'quant'], ['Ethics', 'eth'], ['Derivatives', 'der'], ['Portfolio', 'pc'], ['Corporate và Alternatives', 'corp'], ['Economics', 'econ'], ['FSA lần hai', 'fsa']], LES_TU = '2027-01-21';
 /* luyện thêm 15:30: xoay vòng theo thứ, nghe là kỹ năng thấp điểm nhất nên có mặt nhiều hơn */
-const THEM = { 1: [['Nghe một bài, chép lại câu sai', 35, 'ielts/#nghe'], ['Chép chính tả', 25, 'ielts/#chepta']], 2: [['Lập dàn ý hai đề Task 2', 40, 'ielts/#khung-viet'], ['Sửa câu', 20, 'ielts/#suacau']], 3: [['Nghe một bài, chép lại câu sai', 35, 'ielts/#nghe'], ['Chép chính tả', 25, 'ielts/#chepta']], 5: [['Viết một bài Task 1, 20 phút, rồi tự chấm', 40, 'ielts/#viet-1'], ['Ghép câu', 20, 'ielts/#ghepcau']] };
-const MOC = [['2027-01-08', 'Chặng 1 bắt đầu: IELTS, mở bằng bài thi chẩn đoán', 'ielts'], ['2027-01-20', 'Hạn đăng ký CFA tháng 8 với phí sớm 1.140 USD. Đăng ký xong mới mở được LES', 'cfa', W + 'cfa/#lich'], ['2027-02-04', 'Nghỉ Tết tới hết 10/2, chỉ giữ tiếng Trung và ôn thẻ', 'nghi'], ['2027-02-17', 'Thi thử IELTS số 3. Đủ 7.0 thì đặt ngày thi thật', 'ielts'], [IELTS_THI, 'Thi IELTS, ngày dự kiến', 'ielts'], ['2027-03-07', 'Chặng 2 bắt đầu: tiếng Trung dày nhất, CFA 12 giờ mỗi tuần', 'zh'], ['2027-04-29', 'Hạn chót đăng ký CFA tháng 8, phí 1.490 USD', 'cfa', W + 'cfa/#lich'], ['2027-06-16', 'Hạn đăng ký HSK 4 thi máy, đợt 26/6. Điểm thi có thể đóng sớm hơn', 'zh', 'https://hsk.hcmue.edu.vn'], [HSK_THI, 'Thi HSK 4. Lỡ thì còn đợt 18/7', 'zh'], ['2027-06-27', 'Chặng 3 bắt đầu: dồn cho CFA, thi thử', 'cfa'], ['2027-07-25', 'Mở bảng Sẵn sàng: cần đạt đủ 5 mốc, thiếu mốc nào thì 4 tuần cuối dồn vào đó', 'cfa', W + 'cfa/#san-sang'], [CFA_THI, 'Thi CFA Level I, đợt 15–22/8', 'cfa'], ['2027-08-23', 'Chặng 4 bắt đầu: viết báo cáo mẫu, học nốt vĩ mô, nộp đơn', 'vimo']].map(([d, t, k, u]) => ({ d, t, k, u }));
+const CAU = d => [{ id: 'them:' + d + ':1', t: '30 câu môn đang học, ưu tiên câu trong LES, chữa ngay câu sai', p: 60, u: W + 'cfa/#luyen-trongtam-20' }];
+const THEM = { 4: [['Nói một chủ đề Part 2, thu âm, nghe lại', 35, 'ielts/#noi'], ['Luyện phát âm chỗ vừa vấp', 25, 'ielts/#phat-am']], 1: [['Nghe một bài, chép lại câu sai', 35, 'ielts/#nghe'], ['Chép chính tả', 25, 'ielts/#chepta']], 2: [['Lập dàn ý hai đề Task 2', 40, 'ielts/#khung-viet'], ['Sửa câu', 20, 'ielts/#suacau']], 3: [['Nghe một bài, chép lại câu sai', 35, 'ielts/#nghe'], ['Chép chính tả', 25, 'ielts/#chepta']], 5: [['Viết một bài Task 1, 20 phút, rồi tự chấm', 40, 'ielts/#viet-1'], ['Ghép câu', 20, 'ielts/#ghepcau']] };
+const MOC = [['2027-01-08', 'Chặng 1 bắt đầu: IELTS, mở bằng bài thi chẩn đoán', 'ielts'], ['2027-01-20', 'Hạn đăng ký CFA tháng 8 với phí sớm 1.140 USD. Đăng ký xong mới mở được LES', 'cfa', W + 'cfa/#lich'], ['2027-01-27', 'Cửa kiểm IELTS 1: thi thử số 2 từ 6.5', 'ielts'], ['2027-02-04', 'Nghỉ Tết tới hết 10/2, chỉ giữ tiếng Trung và ôn thẻ', 'nghi'], ['2027-02-17', 'Cửa kiểm IELTS 2: thi thử số 3 từ 7.0 thì đặt ngày thi thật', 'ielts'], [IELTS_THI, 'Thi IELTS, ngày dự kiến', 'ielts'], ['2027-03-07', 'Chặng 2 bắt đầu: tiếng Trung và CFA cùng tăng', 'zh'], ['2027-04-29', 'Hạn chót đăng ký CFA tháng 8, phí 1.490 USD', 'cfa', W + 'cfa/#lich'], ['2027-05-02', 'Cửa kiểm HSK: đề thử từ 210/300 thì thi luôn đợt 16/5, hạn đăng ký 6/5', 'zh', W + 'hsk4/#de'], ['2027-05-30', 'Cửa kiểm CFA 1: nửa đề 90 câu từ 60%', 'cfa', W + 'cfa/#thi'], ['2027-06-16', 'Hạn đăng ký HSK 4 thi máy, đợt 26/6. Điểm thi có thể đóng sớm hơn', 'zh', 'https://hsk.hcmue.edu.vn'], [HSK_THI, 'Thi HSK 4. Lỡ thì còn đợt 18/7', 'zh'], ['2027-06-27', 'Chặng 3 bắt đầu: dồn cho CFA, thi thử', 'cfa'], ['2027-07-25', 'Cửa kiểm CFA 2: đề đủ từ 65%, mở bảng Sẵn sàng xem còn thiếu mốc nào', 'cfa', W + 'cfa/#san-sang'], ['2027-08-08', 'Cửa kiểm CFA 3: hai đề gần nhất đều từ 70%', 'cfa', W + 'cfa/#san-sang'], [CFA_THI, 'Thi CFA Level I, đợt 15–22/8', 'cfa'], ['2027-08-23', 'Chặng 4 bắt đầu: viết báo cáo mẫu, học nốt vĩ mô, nộp đơn', 'vimo']].map(([d, t, k, u]) => ({ d, t, k, u }));
 
-const LINK = { live: 'https://www.youtube.com/live_dashboard', yt: 'https://studio.youtube.com', tt: 'https://www.tiktok.com/tiktokstudio/upload', bao: 'https://cafef.vn', tim: 'https://www.linkedin.com/jobs/' };
+const LINK = { live: 'https://www.youtube.com/live_dashboard', yt: 'https://studio.youtube.com', tt: 'https://www.tiktok.com/tiktokstudio/upload', bao: 'https://cafef.vn', tim: 'https://www.linkedin.com/jobs/', quay: '#clip' };
 const on = (id, t, p, u) => ({ id, t, p, u: W + u });
 const BC = (d, p) => [{ id: 'bc:' + d, t: 'Viết báo cáo phân tích mẫu: luận điểm, mô hình, rủi ro', p, u: '#vi-mo-37' }];
 /* bốn chặng: 1 IELTS · 2 tiếng Trung và CFA · 3 dồn CFA · 4 ứng tuyển */
@@ -44,14 +50,14 @@ function base(d) {
   const w = dow(d), o = [], b = (key, s, dur, kind, t, x) => o.push({ key, s: m(s), dur, kind, t, ...x });
   const c = chang(d), pvp = c === 0, tet = d >= '2027-02-04' && d <= '2027-02-10', le = d === '2027-01-01', thi = { [IELTS_THI]: ['Thi IELTS, ngày dự kiến', 210], [HSK_THI]: ['Thi HSK 4, đợt 26/6', 210], [CFA_THI]: ['Thi CFA Level I, đợt 15–22/8', 330] }[d];
   /* ngày có live: live 07:45, đọc báo 08:45, việc chính 09:15 */
-  const lv = !le && !tet && !thi && [1, 3, 4, 5].includes(w), nang = w === 1 || w === 3 || w === 5, sang = lv ? '09:15' : '08:30', dai = lv && (pvp || (nang && (c === 2 || c === 4 || IL.includes(d))));
+  const lv = !le && !tet && !thi && [1, 3, 4, 5].includes(w), nang = w === 1 || w === 3 || w === 5, sang = lv ? '09:15' : '08:30', dai = lv;
   b('khoa1', '16:30', 150, 'lock', 'Giờ riêng'); b('khoa2', '22:00', 120, 'lock', 'Về nhà, nghỉ');
-  b('antoi', '19:00', 45, 'an', 'Ăn tối'); b('zh', '19:45', [60, 90, 120, 30, 45][c], 'zh', 'Tiếng Trung HSK 4');
+  b('antoi', '19:00', 45, 'an', 'Ăn tối'); b('zh', '19:45', c === 2 && w === 0 ? 60 : [60, 90, 120, 30, 45][c], 'zh', 'Tiếng Trung HSK 4');
   if (pvp) b('pv2', '20:45', 45, 'pv2', 'Phỏng vấn, đọc nhẹ');
   else if (c === 1) b('on', '21:15', 30, 'on', 'Ôn nhẹ IELTS', { units: [on('on:' + d + ':1', 'Thẻ từ vựng đến hạn', 15, 'ielts/#tu'), on('on:' + d + ':2', 'Chữa sổ lỗi', 15, 'ielts/#soloi')] });
-  else if (c === 2) b('on', '21:45', 15, 'on', 'Thẻ CFA', { units: [on('on:' + d + ':1', 'Thẻ nhớ đến hạn', 15, 'cfa/#the-hom')] });
-  else if (c === 3) b('on', '20:15', 30, 'on', 'Ôn nhẹ CFA', { units: [on('on:' + d + ':1', 'Thẻ và công thức đến hạn', 15, 'cfa/#the-hom'), on('on:' + d + ':2', 'Chữa sổ lỗi', 15, 'cfa/#soloi')] });
-  if (thi) { b('thi', '08:00', thi[1], 'thi', thi[0]); return o; }
+  else if (c === 2) b('on', w === 0 ? '20:45' : '21:45', 15, 'on', 'Thẻ CFA', { units: [on('on:' + d + ':1', 'Thẻ nhớ đến hạn', 15, 'cfa/#the-hom')] });
+  else if (c === 3) b('on', '20:15', 45, 'on', 'Ôn nhẹ CFA', { units: [on('on:' + d + ':1', 'Thẻ và công thức đến hạn', 30, 'cfa/#the-hom'), on('on:' + d + ':2', 'Chữa sổ lỗi', 15, 'cfa/#soloi')] });
+  if (thi) { b('thi', '08:00', thi[1], 'thi', thi[0]); dang(b, 'tt3', '14:30'); return o; }
   if (w !== 2) b('trua', dai ? '12:15' : '11:30', dai ? 45 : 90, 'an', 'Ăn trưa, chợp mắt 20 phút'); else { b('trua', '11:30', 30, 'an', 'Ăn trưa'); b('t3', '12:00', 210, 'fix', 'Lịch cố định thứ Ba'); }
   if (tet) return o;
   if (lv) { b('cb', '07:15', 30, 'an', 'Dậy, xem số liệu, chuẩn bị live'); b('live', '07:45', 60, 'live', 'Livestream sáng'); }
@@ -59,24 +65,30 @@ function base(d) {
   if (pvp) {
     const T = { '2026-12-29': [['08:30', 180]], '2026-12-30': [['08:30', 180], ['13:00', 60]], '2026-12-31': [['08:30', 180]], '2027-01-01': [['09:00', 90]], '2027-01-02': [['08:30', 180], ['13:00', 60]], '2027-01-03': [['09:00', 120]], '2027-01-04': [['08:30', 180], ['13:00', 60]], '2027-01-05': [['08:30', 180]], '2027-01-06': [['08:30', 180], ['13:00', 60]] }[d];
     T.forEach(([s, n], i) => b('pv' + 'ab'[i], s === '08:30' ? sang : s, n, 'pv', 'Ôn phỏng vấn'));
-    const C = { '2026-12-30': ['tt1', '14:30'], '2026-12-31': ['yt1', '13:00'], '2027-01-01': ['tt2', '14:00'], '2027-01-02': ['tt3', '14:30'], '2027-01-03': ['yt2', '14:00'], '2027-01-04': ['tt1', '14:30'], '2027-01-06': ['tt2', '14:30'] }[d];
-    if (C) clip(b, ...C);
+    if (d === '2026-12-30') b('tt1', '14:30', 90, 'tt', 'Clip TikTok 1');
+    if (d === '2026-12-31') quay(b, 'yt', '13:00'); if (d === '2027-01-02') quay(b, 'tt', '14:00');
+    const Z = { '2027-01-01': ['14:15', 90], '2027-01-03': ['14:15', 120], '2027-01-04': ['14:15', 120], '2027-01-05': ['15:30', 60], '2027-01-06': ['14:15', 120] }[d]; if (Z) b('zh2', Z[0], Z[1], 'zh', 'Tiếng Trung HSK 4');
+    if (d === '2027-01-01') dang(b, 'yt1', '14:00'); if (d === '2027-01-03') dang(b, 'yt2', '14:00'); if (d === '2027-01-06') dang(b, 'tt1', '14:00');
   } else {
-    const i = IL.indexOf(d), tim = s => b('tim', s, 45, 'tim', 'Tìm việc, trả lời nhà tuyển dụng'), cf = (k, s, x) => b(k, s, 120, 'cfa', 'CFA Level I', x), zh = (k, s, n) => b(k, s, n, 'zh', 'Tiếng Trung HSK 4'), bc = (s, n) => b('bc', s, n, 'bc', 'Báo cáo phân tích mẫu', { units: BC(d, n) });
+    const i = IL.indexOf(d), tim = (s, n) => b('tim', s, n, 'tim', 'Tìm việc, trả lời nhà tuyển dụng'), cf = (k, s, x) => b(k, s, 120, 'cfa', 'CFA Level I', x), zh = (k, s, n) => b(k, s, n, 'zh', 'Tiếng Trung HSK 4'), bc = (s, n) => b('bc', s, n, 'bc', 'Báo cáo phân tích mẫu', { units: BC(d, n) }), cau = (k, s) => b(k, s, 60, 'them', 'Luyện câu CFA', { units: CAU(d + (k === 'them' ? '' : k)) });
     if (i >= 0) b('ielts', sang, 180, 'ielts', '', { n: i + 1 }); else if (BU.includes(d)) b('ielts', '08:30', 180, 'ielts', '', { bu: 1 });
-    if (w === 2) { clip(b, 'yt1', '08:30'); tim('10:45'); }
-    if (w === 4) { clip(b, 'yt2', sang); if (c < 4) cf('cfa', '13:00'); else bc('13:00', 120); tim('15:15'); }
-    if (nang) { if (c === 2 || c === 3) cf('cfa', sang); if (c === 2) zh('zh2', '11:15', 60); if (c === 4) b('vimo', sang, 150, 'vimo', 'Vĩ mô và mô hình kinh doanh'); clip(b, 'tt' + (w + 1) / 2, '13:00'); tim('14:45'); if (c === 4) bc('15:30', 60); if ((c === 2 || c === 3) && w === 3) bc('15:30', 60); }
-    if (w === 6) { if (c === 2 || c === 3) cf('cfa', '08:30'); if (c === 2) zh('zh2', '10:30', 60); clip(b, 'tt4', '13:00', 1); b('vimo', '14:30', 75, 'vimo', 'Vĩ mô và mô hình kinh doanh'); }
-    if (w === 0) { if (c < 4 && i < 0) cf('cfa', '09:00', BU.includes(d) ? { neuBu: 1 } : {}); if (d === '2027-01-10') clip(b, 'yt1', '14:00'); /* bù vì sáng 5/1 dành ôn phỏng vấn */ else if (c === 1) zh('zh2', '14:00', 120); else if (c === 2) zh('zh2', '14:00', 120); }
+    if (w === 2) { quay(b, 'tt', '08:30'); tim('11:00', 30); if (c === 2) zh('zh2', '15:30', 60); if (c === 3) cau('them', '15:30'); }
+    if (w === 4) { quay(b, 'yt', sang); if (c < 4) cf('cfa', '13:00'); else bc('13:00', 120); dang(b, 'tt2', '15:00'); if (c === 2 || c === 3) cau('them', '15:30'); }
+    if (nang) { if (c === 2 || c === 3 || (c === 1 && i < 0)) cf('cfa', sang); if (c === 2) zh('zh2', '11:15', 60); if (c === 3) cau('them2', '11:15'); if (c === 4) b('vimo', sang, 150, 'vimo', 'Vĩ mô và mô hình kinh doanh');
+      if (c === 1 || c === 2) zh('zh3', '13:00', 90); if (c === 3) { if (w === 5) b('nghi', '13:00', 90, 'an', 'Nghỉ, để đầu óc trống'); else cf('cfa2', '13:00'); } if (c === 4) bc('13:00', 90);
+      if (w === 3) dang(b, 'tt1', c === 3 ? '15:00' : '14:30'); if (w === 5) dang(b, 'yt1', '14:30'); tim(c === 3 && w !== 5 ? '15:15' : '14:45', c === 3 && w !== 5 ? 30 : 45); if (c === 2 && w !== 5) cau('them', '15:30'); if ((c === 2 || c === 3) && w === 5) bc('15:30', 60); }
+    if (w === 6) { if (c === 2 || c === 3) cf('cfa', '08:30'); if (c === 2) zh('zh2', '10:30', 60); if (c === 3) cau('them', '10:30'); dang(b, 'tt3', '13:00'); b('vimo', '13:15', 75, 'vimo', 'Vĩ mô và mô hình kinh doanh'); if (c === 1 || c === 2) cf('cfa2', '14:30'); }
+    if (w === 0) { if (c < 4 && i < 0) cf('cfa', '09:00', BU.includes(d) ? { neuBu: 1 } : {}); dang(b, 'yt2', '13:45'); if (c === 1 || c === 2) zh('zh2', '14:00', 120); }
     if (c === 1 && THEM[w]) b('them', '15:30', 60, 'them', 'Luyện thêm IELTS', { units: THEM[w].map(([t, p, u], i) => on('them:' + d + ':' + (i + 1), t, p, u)) });
   }
   if (w === 0) b('tong', '13:15', 30, 'tong', 'Xem lại tuần, chọn chủ đề clip tuần sau');
   return o;
 }
-function clip(b, key, s, phu) { const yt = key[0] === 'y'; b(key, s, yt ? 120 : 90, yt ? 'yt' : 'tt', yt ? 'Clip YouTube ' + key[2] : 'Clip TikTok ' + key[2], { phu }); }
+/* quay dồn một buổi, đăng rải trong tuần */
+const quay = (b, k, s) => b('q' + k, s, k === 'yt' ? 180 : 150, 'quay', k === 'yt' ? 'Quay dồn 2 clip YouTube' : 'Quay dồn 3 clip TikTok');
+const dang = (b, key, s) => b(key, s, 15, key.slice(0, 2), (key[0] === 'y' ? 'Đăng YouTube ' : 'Đăng TikTok ') + key[2]);
 
-const CUNG = { pv: 1, pv2: 1, ielts: 1, zh: 1, cfa: 1, live: 1, yt: 1, tt: 1, on: 1, them: 1, bc: 1, vimo: 1, bao: 1, tim: 1, tong: 1 };   // việc tick được
+const CUNG = { pv: 1, pv2: 1, ielts: 1, zh: 1, cfa: 1, live: 1, yt: 1, tt: 1, on: 1, them: 1, bc: 1, quay: 1, vimo: 1, bao: 1, tim: 1, tong: 1 };   // việc tick được
 function build(S, today) {
   const days = {}, all = [], done = id => S.done[id];
   for (let d = START; d <= END; d = add(d, 1)) days[d] = [];
@@ -107,8 +119,8 @@ function build(S, today) {
     toi.forEach((b, k) => { if (i < con.length) return b.units = [con[i++]]; const j = k - con.length; if (j < dem2) { const g = LES[j % LES.length]; b.units = [{ id: 'cf:les:' + b.id, t: `${g[0]}: 30 câu trong LES, chữa kỹ cả câu đoán đúng`, p: 120, u: W + 'cfa/#mon-' + g[1] }]; } else b.units = onCon[j - Math.max(0, dem2)] ? [onCon[j - Math.max(0, dem2)]] : []; });
     for (const b of A) if (b.d < today) b.units = cu[b.d] || [];
     du.cfa = con.length - i; du.cfaXong = i ? A.filter(b => b.units && b.units.some(u => u.n)).pop()?.d : ''; }
-  for (const b of all) if (b.d >= today && b.units && !b.units.length) { if (b.kind === 'zh') { const de = b.d < HSK_THI, dai = b.dur >= 120; b.t = de ? 'Tiếng Trung, làm đề' : 'Tiếng Trung, giữ nhịp'; b.units = [de ? { id: 'zh:nhip:' + b.id, t: dai ? 'Làm một đề HSK 4 có bấm giờ, chữa từng câu sai' : 'Vá từ và ngữ pháp sai ở đề vừa làm', p: b.dur, u: W + 'hsk4/#' + (dai ? 'de' : 'san-sang') } : { id: 'zh:nhip:' + b.id, t: 'Ôn thẻ đến hạn, nghe một bài ngắn', p: b.dur, u: W + 'hsk4/#tu' }]; } else if (b.kind === 'vimo') b.an = 1; }
-  for (const d in days) { days[d] = days[d].filter(b => !b.an); for (const b of days[d]) { if (!b.units && CUNG[b.kind]) { const k = b.kind; b.units = [{ id: 'b:' + b.id, t: S.topic[b.id] || { live: 'Mở phòng live', yt: 'Kịch bản, quay, dựng, đăng', tt: 'Kịch bản, quay, dựng, đăng', bao: 'Đọc tin sáng, chọn 1 tin làm clip', tim: 'Xem tin mới và trả lời email', tong: 'Đếm clip, live, buổi học; chọn chủ đề' }[k], p: b.dur, u: S.link[k] || LINK[k] || '#clip', o1: 1 }]; } b.xong = b.units && b.units.length ? b.units.every(u => done(u.id)) : false; } }
+  for (const b of all) if (b.d >= today && b.units && !b.units.length) { if (b.kind === 'zh' && b.d < HSK_THI && b.key !== 'zh' && dow(b.d) !== 0) b.an = 1; /* học hết bài rồi thì ban ngày để trống làm giờ bù */ else if (b.kind === 'zh') { const de = b.d < HSK_THI, dai = b.dur >= 120; b.t = de ? 'Tiếng Trung, làm đề' : 'Tiếng Trung, giữ nhịp'; b.units = [de ? { id: 'zh:nhip:' + b.id, t: dai ? 'Làm một đề HSK 4 có bấm giờ, chữa từng câu sai' : 'Vá từ và ngữ pháp sai ở đề vừa làm', p: b.dur, u: W + 'hsk4/#' + (dai ? 'de' : 'san-sang') } : { id: 'zh:nhip:' + b.id, t: 'Ôn thẻ đến hạn, nghe một bài ngắn', p: b.dur, u: W + 'hsk4/#tu' }]; } else if (b.kind === 'vimo') b.an = 1; }
+  for (const d in days) { days[d] = days[d].filter(b => !b.an); for (const b of days[d]) { if (!b.units && CUNG[b.kind]) { const k = b.kind; b.units = [{ id: 'b:' + b.id, t: S.topic[b.id] || { live: 'Mở phòng live', quay: 'Mở danh sách clip, quay hết trong một buổi', yt: b.dur > 15 ? 'Kịch bản, quay, dựng, đăng' : 'Đăng clip và trả lời bình luận', tt: b.dur > 15 ? 'Kịch bản, quay, dựng, đăng' : 'Đăng clip và trả lời bình luận', bao: 'Đọc tin sáng, chọn 1 tin làm clip', tim: 'Xem tin mới và trả lời email', tong: 'Đếm clip, live, buổi học; chọn chủ đề' }[k], p: b.dur, u: S.link[k] || LINK[k] || '#clip', o1: 1 }]; } b.xong = b.units && b.units.length ? b.units.every(u => done(u.id)) : false; } }
   return { days, du };
 }
 /* chỗ trống đầu tiên trong ngày, không bao giờ đè lên khung khác */
