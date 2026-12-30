@@ -1,5 +1,5 @@
 /* Sổ Gout: có mạng thì lấy bản mới, mất mạng thì dùng bản đã lưu. Chỉ đụng cache của chính app này. */
-const TEN = "so-gout-", CACHE = TEN + "ceb34d05", CORE = ["./", "./manifest.webmanifest", "./icons/192.png"];
+const TEN = "so-gout-", CACHE = TEN + "01ad4c9d", CORE = ["./", "./manifest.webmanifest", "./icons/192.png"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith(TEN) && x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {
