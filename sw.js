@@ -1,7 +1,7 @@
 /* Sơn Study OS — service worker.
    Network-first cho file của chính site (luôn lấy bản mới khi có mạng, offline thì dùng bản đã lưu).
    Không đụng tới request sang domain khác (đồng bộ cloud, API, font). */
-const CACHE = "study-os-2027-1230b";
+const CACHE = "study-os-2027-1231a";
 const CORE = ["./", "./index.html", "./app.css", "./app.js", "./lo-trinh.js", "./ke-hoach.js", "./hoc/ielts/index.html", "./hoc/hsk4/index.html", "./hoc/cfa/index.html", "./hoc/hinh/may.js", "./hoc/hinh/hinh.css", "./hoc/hinh/vimo.js", "./hoc/hinh/cfa-1.js", "./hoc/hinh/cfa-2.js", "./hoc/hinh/cfa-3.js", "./kit.js", "./manifest.webmanifest", "./if-50.html", "./on-thi-if.html", "./study/bfn/BM_Final_Tat_ca_dang_bai.docx", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener("install", e => {
